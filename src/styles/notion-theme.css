@@ -599,6 +599,156 @@
   color: var(--n-ink-muted);
 }
 
+/* ---------- Todo enhancements: drag, priority, due date ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item {
+  min-height: 38px;
+  padding: 5px 4px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-drag {
+  width: 20px;
+  height: 28px;
+  color: var(--n-ink-faint);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item:hover .todo-drag,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-drag:focus-visible {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.is-dragging {
+  opacity: 0.4;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.drop-before::before,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.drop-after::after {
+  background: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--n-surface);
+  color: var(--n-ink-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due.today {
+  background: var(--n-accent-soft);
+  color: var(--n-accent-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due.soon {
+  background: var(--n-warn-bg);
+  color: var(--n-warn-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due.overdue {
+  background: var(--n-danger-bg);
+  color: var(--n-danger-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-high { color: var(--n-danger); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-medium { color: var(--n-warn); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-low { color: var(--n-accent); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-none { color: var(--n-ink-faint); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-date-set.set { color: var(--n-ink-muted); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn.todo-focus:hover,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn.todo-focus.active {
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn.todo-focus:hover {
+  background: var(--n-hover);
+}
+
+/* ---------- Pomodoro ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar {
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  padding: 12px 14px 15px;
+  background: var(--n-callout);
+  border: 0;
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-dot {
+  background: var(--n-accent);
+  box-shadow: 0 0 0 4px var(--n-accent-soft);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break {
+  background: var(--n-surface);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-dot {
+  background: var(--n-warn);
+  box-shadow: 0 0 0 4px var(--n-warn-bg);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-label {
+  color: var(--n-warn-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-task {
+  font-size: 13px;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-clock {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-progress {
+  height: 3px;
+  background: var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-progress-bar {
+  background: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-progress {
+  background: var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-progress-bar {
+  background: var(--n-warn);
+}
+
+/* ---------- Todo history ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-history {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-date {
+  margin: 10px 0 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-count {
+  color: var(--n-ink-faint);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-item {
+  padding: 4px 6px;
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-item:hover {
+  background: var(--n-hover);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag {
+  background: var(--n-border-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-high { background: var(--n-danger); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-medium { background: var(--n-warn); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-low { background: var(--n-accent); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-none { background: var(--n-border-strong); }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-text {
+  font-size: 13px;
+  color: var(--n-ink-faint);
+  text-decoration-color: var(--n-border-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-btn {
+  width: 26px;
+  height: 26px;
+  opacity: 0.6;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .history-item:hover .history-btn {
+  opacity: 1;
+}
+
 /* ---------- Summary (Notion callout + quote) ---------- */
 :is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary {
   padding: 20px 24px;
@@ -614,7 +764,7 @@
 }
 :is(html[data-theme="notion"], html[data-theme="dark"]) .summary-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 :is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card {
@@ -625,7 +775,7 @@
   padding: 0 14px 0 0;
   border-right: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card:nth-child(3) {
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card:nth-child(4) {
   border-right: 0;
 }
 :is(html[data-theme="notion"], html[data-theme="dark"]) .stat-label {
@@ -959,6 +1109,7 @@
 
 /* ---------- Footer ---------- */
 :is(html[data-theme="notion"], html[data-theme="dark"]) .footer {
+  flex-wrap: wrap;
   margin-top: 0;
   padding: 20px 0 0;
   border-top: 1px solid var(--n-border);
@@ -972,6 +1123,15 @@
 :is(html[data-theme="notion"], html[data-theme="dark"]) .footer-right {
   font-size: 12px;
   color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-action {
+  gap: 5px;
+  font-size: 12px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .backup-msg {
+  margin-right: 6px;
+  font-size: 12px;
+  color: var(--n-accent);
 }
 
 /* ---------- In-page reader ---------- */
@@ -1170,6 +1330,11 @@
     width: 100%;
   }
   :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-delete,
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag,
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-date-set,
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-focus,
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-drag,
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .history-btn,
   :is(html[data-theme="notion"], html[data-theme="dark"]) .link-remove {
     opacity: 1;
   }

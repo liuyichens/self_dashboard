@@ -1,0 +1,109 @@
+<script setup lang="ts">
+import { useBackup } from '../../composables/useBackup'
+
+const { backupMsg, fileInput, pickBackupFile, exportBackup, onImportFile } = useBackup()
+</script>
+
+<template>
+  <footer class="footer">
+    <p class="footer-left">
+      <span class="footer-brand">个人工作台</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span class="footer-muted">数据保存在本地浏览器</span>
+    </p>
+    <div class="footer-right">
+      <span v-if="backupMsg" class="backup-msg" role="status">{{ backupMsg }}</span>
+      <button
+        class="btn-ghost btn-ghost-small footer-action"
+        type="button"
+        title="把待办、便签、快捷入口等导出为 JSON 备份"
+        @click="exportBackup"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        导出备份
+      </button>
+      <button
+        class="btn-ghost btn-ghost-small footer-action"
+        type="button"
+        title="从备份文件恢复数据"
+        @click="pickBackupFile"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        导入备份
+      </button>
+      <input
+        ref="fileInput"
+        class="sr-only"
+        type="file"
+        accept="application/json,.json"
+        tabindex="-1"
+        aria-hidden="true"
+        @change="onImportFile"
+      />
+      <span class="footer-right-note footer-muted">愿你今天顺利。</span>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 22px 4px 0;
+  margin-top: 20px;
+  border-top: 1px solid #e6ddd0;
+  font-size: 13px;
+}
+.footer-left {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-brand {
+  color: #5b635f;
+  font-weight: 500;
+}
+.footer-sep {
+  color: #b8bdb8;
+}
+.footer-muted {
+  color: #868d89;
+}
+.footer-right {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+.footer-action {
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #6f7773;
+}
+.footer-right-note {
+  margin-left: 6px;
+}
+.backup-msg {
+  margin-right: 6px;
+  font-size: 12px;
+  color: #3f6a5a;
+}
+
+@media (max-width: 720px) {
+    .footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+}
+</style>

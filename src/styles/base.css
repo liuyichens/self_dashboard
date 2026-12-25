@@ -1,0 +1,287 @@
+/* =========================================================
+   Base reset + shared primitives (warm theme look)
+   Notion / dark overrides live in notion-theme.css
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #dcebe5;
+  color: #1f3a32;
+}
+
+/* Utility */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Panel base */
+.panel {
+  background: #fffdf9;
+  border: 1px solid #e7ddd0;
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 4px 14px rgba(55, 42, 20, 0.035);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.panel-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.panel-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.panel-icon-todo { background: #eaf1ed; color: #4f7f6d; }
+.panel-icon-links { background: #f2ece2; color: #9a7a52; }
+.panel-icon-notes { background: #edf0f2; color: #6b7f8f; }
+.panel-icon-news { background: #f3ece6; color: #a06858; }
+.panel-icon-summary { background: #eef0ea; color: #72806a; }
+
+.panel-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2d3330;
+  line-height: 1.25;
+}
+.panel-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #7e857f;
+}
+.panel-meta {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.meta-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #f5f1ea;
+  border: 1px solid #eae1d5;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #6e7a72;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Buttons / inputs */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 20px;
+  height: 42px;
+  background: #3f7a67;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+  box-shadow: 0 1px 2px rgba(40, 60, 50, 0.1);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #366a5a;
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible,
+.icon-btn:focus-visible,
+.text-input:focus-visible,
+.notes-area:focus-visible,
+.filter-pill:focus-visible,
+.todo-checkbox:focus-visible + .todo-check-ui {
+  outline: 2px solid #a9c8ba;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: transparent;
+  color: #6f7772;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #f5f0e8;
+  color: #4f5a55;
+}
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-ghost-small {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+.btn-ghost-icon {
+  font-size: 15px;
+  line-height: 1;
+  color: #7a8a80;
+}
+
+.input-wrap {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9aa29c;
+  pointer-events: none;
+}
+.text-input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px 0 40px;
+  background: #fbf9f6;
+  border: 1px solid #ddd3c6;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #2f3532;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+.text-input::placeholder {
+  color: #a5a9a4;
+}
+.text-input:hover {
+  border-color: #cfc2af;
+}
+.text-input:focus {
+  outline: none;
+  border-color: #9fbeaF;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(79, 127, 109, 0.08);
+}
+.text-input-sm {
+  height: 40px;
+  padding-left: 12px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #a7aca7;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 160ms ease;
+}
+.icon-btn:hover {
+  background: #f3ece6;
+  color: #b06a5e;
+}
+
+/* 顶栏主题切换器（覆盖 Notion / 暗色时由 notion-theme.css 接管） */
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--t-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    .btn-primary {
+      width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .panel {
+      padding: 18px 16px;
+    }
+}

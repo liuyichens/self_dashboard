@@ -5,12 +5,16 @@
 ## 功能
 
 - **时间/日期**：实时时钟与问候语
-- **今日待办**：添加/完成/删除任务，本地自动保存
+- **今日待办**：添加 / 完成 / 删除；拖拽排序；优先级（高 / 中 / 低）；截止日期与逾期提示；归档已完成并查看历史；连续完成天数
+- **专注计时器**：点待办右侧 ▶ 开始 25 分钟番茄钟；页面标题倒计时；结束提示音与浏览器通知；5 分钟休息；今日专注统计
 - **快捷入口**：常用网站快捷方式，可自定义
 - **便签**：随手记录，自动保存
 - **热点资讯**：聚合最近 24–48 小时的中文科技 / AI / 开发资讯（IT之家、InfoQ、少数派、OSCHINA、奇客Solidot）
   - 点击任意资讯可在**本页面内阅读全文**，不跳转原站点（正文由服务端接口提取并清洗）
-- **主题**：默认 Notion 极简风格，右上角可切换「原版」暖色与「暗色」，选择保存在本地浏览器
+- **今日概览**：待办进度、今日专注、快捷入口、资讯数量与每日一句
+- **主题**：默认 Notion 风格（暗色为官方深色体系），顶栏可切换「原版」暖色、暗色与「自动（跟随系统）」
+- **数据安全**：页脚可导出 / 导入 JSON 备份（覆盖所有 `dashboard.*` 本地数据）
+- **PWA**：可安装到桌面 / 主屏，Service Worker 缓存页面外壳、静态资源与最近一次资讯，离线也能打开
 
 ## 本地运行
 
@@ -19,7 +23,7 @@ npm install
 npm run dev
 ```
 
-开发端口默认 `24678`（若被占用会自动顺延）。
+开发端口默认 `24678`（若被占用会自动顺延）。Service Worker 仅在生产构建中注册，`npm run preview` 可验证 PWA。
 
 ## 构建
 
@@ -28,6 +32,54 @@ npm run build
 npm run preview
 ```
 
+## 目录结构
+
+```
+src/
+├─ main.ts                 # 应用入口：挂载 App、引入样式、注册 Service Worker
+├─ App.vue                 # 仅负责布局编排：侧栏 + 主内容 + 弹层
+├─ types/index.ts          # 领域类型（Todo、NewsItem、ThemePref…）
+├─ utils/                  # 纯工具函数（无状态）
+│  ├─ date.ts              # 本地日期 key、友好日期
+│  ├─ storage.ts           # localStorage key 常量与 JSON 读写
+│  ├─ notify.ts            # 提示音（Web Audio）与通知
+│  ├─ dom.ts               # 滚动定位
+│  └─ id.ts
+├─ composables/            # 模块级单例状态（跨组件共享、自动持久化）
+│  ├─ useTheme.ts          # 主题偏好 / 自动模式解析
+│  ├─ useClock.ts          # 每秒时钟、问候语、todayKey
+│  ├─ useTodos.ts          # 待办 CRUD、优先级、截止日期、归档、拖拽排序
+│  ├─ usePomodoro.ts       # 番茄钟状态机、标题倒计时、每日统计
+│  ├─ useLinks.ts / useNotes.ts / useNews.ts
+│  ├─ useBackup.ts         # 导出 / 导入备份
+│  └─ useDailyQuote.ts
+├─ components/
+│  ├─ layout/              # AppSidebar、AppHeader、PageHero、AppFooter
+│  ├─ ui/                  # ThemeSwitch、BackToTop
+│  ├─ todo/                # TodoPanel、TodoItem、PomodoroBar、TodoHistory
+│  ├─ links/               # LinksPanel、LinkForm
+│  ├─ notes/               # NotesPanel
+│  ├─ news/                # NewsPanel、NewsReader
+│  └─ summary/             # SummaryPanel
+└─ styles/
+   ├─ tokens.css           # 三套主题的设计令牌（warm / notion / dark）
+   ├─ base.css             # Reset + 原版暖色共享原语（面板、按钮、输入框…）
+   └─ notion-theme.css     # Notion / 暗色的全局覆盖层（按 html[data-theme] 生效）
+public/
+├─ sw.js                   # Service Worker（离线外壳 + 运行时缓存）
+├─ manifest.webmanifest    # PWA 清单
+└─ icons/                  # 192 / 512 / maskable / apple-touch 图标
+api/                       # Vercel Serverless Functions（/api/news、/api/article）
+lib/news-core.mjs          # RSS 聚合、过滤、正文提取与清洗
+```
+
+### 约定
+
+- **状态**：每个 composable 在模块顶层创建单例 `ref` / `watch`，组件直接调用即可共享状态，无需 props 逐层透传。
+- **持久化**：所有本地数据使用 `dashboard.*` 版本化 key，便于备份与后续迁移。
+- **样式分层**：令牌 → 基础原语 → 组件 scoped 样式（原版暖色外观）→ `notion-theme.css` 覆盖层；组件内不写主题判断。
+- **组件**：只负责展示与交互，业务逻辑放在 composable，纯函数放在 `utils/`。
+
 ## 部署
 
-项目已包含 `vercel.json` 及 `api/` 下的服务端接口（`/api/news`、`/api/article`），可直接导入 Vercel 部署（Framework: Vite，Output: `dist`）。Vercel 会自动将 `api/` 目录部署为 Serverless Functions，无需额外配置。
+项目已包含 `vercel.json` 及 `api/` 下的服务端接口（`/api/news`、`/api/article`），可直接导入 Vercel 部署（Framework: Vite，Output: `dist`）。Vercel 会自动将 `api/` 目录部署为 Serverless Functions，无需额外配置；`public/` 下的 PWA 文件会随静态资源一起发布。
