@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { handleArticle, handleNews } from './api/_lib'
+// @ts-ignore -- plain ESM module shared with Vercel Functions
+import { handleArticle, handleNews } from './lib/news-core.mjs'
 
 function devApiPlugin(): Plugin {
   const middleware = async (req: any, res: any, next: any) => {

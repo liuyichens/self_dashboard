@@ -1,6 +1,6 @@
-import { handleArticle } from './_lib'
+import { handleArticle } from '../lib/news-core.mjs'
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req, res) {
   try {
     const url = new URL(req.url || '', 'http://localhost')
     const target = url.searchParams.get('url') || ''
@@ -15,7 +15,7 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
     res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1800')
     res.end(JSON.stringify(data))
-  } catch (e: any) {
+  } catch (e) {
     res.statusCode = 400
     res.setHeader('Content-Type', 'application/json; charset=utf-8')
     res.end(JSON.stringify({ error: e?.message || '读取正文失败' }))
