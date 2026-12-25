@@ -1,4 +1,4 @@
-import { parseHTML } from 'linkedom'
+import { JSDOM } from 'jsdom'
 import { Readability } from '@mozilla/readability'
 
 export type NewsItem = {
@@ -221,7 +221,8 @@ export async function handleNews() {
 }
 
 function sanitizeContent(html: string, baseUrl: string): string {
-  const { document } = parseHTML(`<div id="root">${html}</div>`)
+  const dom = new JSDOM(`<div id="root">${html}</div>`)
+  const document = dom.window.document
   const root = document.getElementById('root')
   if (!root) return ''
   const BLOCKED = new Set(['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'svg', 'video', 'audio', 'canvas', 'noscript', 'link', 'meta'])
@@ -292,7 +293,8 @@ export async function handleArticle(rawUrl: string): Promise<ArticleResult> {
   })
   if (!res.ok) throw new Error(`源站返回 ${res.status}，暂时无法读取正文`)
   const html = await res.text()
-  const { document } = parseHTML(html)
+  const dom = new JSDOM(html)
+  const document = dom.window.document
   const reader = new Readability(document as any)
   const parsed = reader.parse()
   if (!parsed || !parsed.content) {
