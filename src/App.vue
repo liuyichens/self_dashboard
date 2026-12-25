@@ -10,9 +10,18 @@ type NewsItem = {
   url: string
   source: string
   sourceLabel: string
+  summary: string
   points: number
   publishedAt: number
   category: Exclude<NewsCategory, 'all'>
+}
+type Article = {
+  title: string
+  byline: string
+  siteName: string
+  url: string
+  content: string
+  textContent: string
 }
 
 const STORAGE = {
@@ -211,8 +220,14 @@ const newsLoading = ref(false)
 const newsError = ref('')
 const newsFilter = ref<NewsCategory>('all')
 const newsUpdatedAt = ref<Date | null>(null)
+const newsSources = ref<string[]>([])
 
-const NEWS_WINDOW_HOURS = 48
+// In-page reader
+const readerOpen = ref(false)
+const readerLoading = ref(false)
+const readerError = ref('')
+const readerArticle = ref<Article | null>(null)
+const readerFallback = ref<NewsItem | null>(null)
 
 function hoursAgo(tsSec: number) {
   const diff = Date.now() / 1000 - tsSec
@@ -226,126 +241,62 @@ function hoursAgo(tsSec: number) {
   return `${d} 天前`
 }
 
-function categorize(title: string): Exclude<NewsCategory, 'all'> {
-  const t = title.toLowerCase()
-  const aiKw = ['ai', 'llm', 'gpt', 'claude', 'gemini', 'openai', 'anthropic', '大模型', '模型', '智能体', '机器学习', '深度学习', 'aigc', '生成式', 'copilot', 'chatgpt', 'rag', 'transformer', '算力', '具身', '文生', '多模态', '推理模型', 'sora', 'midjourney']
-  const devKw = ['代码', '编程', '开发', '程序员', '开源', 'github', 'git', 'api', '框架', '前端', '后端', '全栈', '数据库', 'sql', 'linux', '架构', 'bug', '调试', '编译', 'rust', 'python', 'javascript', 'typescript', 'react', 'vue', 'node', 'java', 'golang', 'go语言', '云原生', 'docker', 'k8s', 'kubernetes', '运维', '测试', '工程', 'sdk', 'ide', '插件', '版本', '仓库', '低代码']
-  const aiHit = aiKw.some((k) => t.includes(k))
-  const devHit = devKw.some((k) => t.includes(k))
-  if (aiHit && !devHit) return 'ai'
-  if (devHit && !aiHit) return 'dev'
-  if (aiHit && devHit) return 'ai'
-  return 'tech'
-}
-
-function isRelevant(title: string): boolean {
-  const t = title.toLowerCase()
-  const kw = [
-    'ai', 'llm', 'gpt', 'claude', 'gemini', 'openai', 'anthropic', 'agent', '模型', '大模型', '智能', '机器学习', '深度学习', 'aigc', '算力', '芯片', '机器人',
-    '代码', '编程', '开发', '程序', '开源', 'github', 'api', '框架', '前端', '后端', '数据库', '架构', '工程', '软件', '系统', '应用', 'app',
-    '科技', '互联网', '云', '安全', '网络', '数据', '芯片', '半导体', '苹果', '华为', '小米', '微软', '谷歌', '阿里', '腾讯', '百度', '字节', '美团',
-    '手机', '电脑', '操作系统', '浏览器', '服务器', '算法', '自动驾驶', '数码', '智能手机', '鸿蒙', '安卓', 'ios', 'windows', 'mac'
-  ]
-  return kw.some((k) => t.includes(k))
-}
-
-type FeedSource = { name: string; url: string }
-
-const FEED_SOURCES: FeedSource[] = [
-  { name: '36氪', url: 'https://36kr.com/feed' },
-  { name: 'InfoQ', url: 'https://www.infoq.cn/feed' },
-  { name: '少数派', url: 'https://sspai.com/feed' },
-  { name: 'IT之家', url: 'https://www.ithome.com/rss/' },
-]
-
-function parseDateToTs(value: any): number {
-  if (!value) return 0
-  if (typeof value === 'number') return value > 1e12 ? Math.floor(value / 1000) : Math.floor(value)
-  const s = String(value).trim()
-  if (!s) return 0
-  // handle "2026-04-16 10:20:30" format
-  const normalized = s.includes(' ') && !s.includes('T') ? s.replace(' ', 'T') + '+08:00' : s
-  const t = Date.parse(normalized)
-  if (!Number.isNaN(t)) return Math.floor(t / 1000)
-  const t2 = Date.parse(s)
-  if (!Number.isNaN(t2)) return Math.floor(t2 / 1000)
-  return 0
-}
-
-async function fetchRSSSource(src: FeedSource, cutoff: number): Promise<NewsItem[]> {
-  const endpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}&count=20`
-  const res = await fetch(endpoint)
-  if (!res.ok) throw new Error(`${src.name} 请求失败`)
-  const data = await res.json()
-  const items = Array.isArray(data.items) ? data.items : []
-  const result: NewsItem[] = []
-  for (const it of items) {
-    if (!it || !it.title || !it.link) continue
-    const title = String(it.title).trim()
-    if (!title) continue
-    const publishedAt = parseDateToTs(it.pubDate || it.published || it.created)
-    if (publishedAt && publishedAt < cutoff) continue
-    // keep only relevant tech/ai/dev items
-    if (!isRelevant(title)) continue
-    const url = String(it.link)
-    result.push({
-      id: `${src.name}-${publishedAt}-${title.slice(0, 30)}`,
-      title,
-      url,
-      source: src.name,
-      sourceLabel: src.name,
-      points: 0,
-      publishedAt: publishedAt || Math.floor(Date.now() / 1000),
-      category: categorize(title),
-    })
-  }
-  return result
-}
-
 async function loadNews() {
   newsLoading.value = true
   newsError.value = ''
-  const cutoff = Math.floor(Date.now() / 1000) - NEWS_WINDOW_HOURS * 3600
   try {
-    const results = await Promise.allSettled(FEED_SOURCES.map((s) => fetchRSSSource(s, cutoff)))
-    const merged: NewsItem[] = []
-    const seen = new Set<string>()
-    const push = (item: NewsItem) => {
-      const key = item.title.toLowerCase().replace(/[\s\p{P}]+/gu, '').slice(0, 60)
-      if (!key || seen.has(key)) return
-      seen.add(key)
-      merged.push(item)
-    }
-
-    let successCount = 0
-    for (const r of results) {
-      if (r.status === 'fulfilled') {
-        successCount++
-        r.value.forEach(push)
-      }
-    }
-
-    // keep within 48h (with small grace)
-    const strictCutoff = Math.floor(Date.now() / 1000) - 48 * 3600
-    const filtered = merged.filter((n) => n.publishedAt >= strictCutoff - 3600)
-    filtered.sort((a, b) => b.publishedAt - a.publishedAt)
-    news.value = filtered.slice(0, 24)
-    newsUpdatedAt.value = new Date()
-
-    if (successCount === 0) {
-      newsError.value = '暂时无法获取资讯，请检查网络后重试。'
-    } else if (news.value.length === 0) {
+    const res = await fetch('/api/news')
+    const data = await res.json()
+    if (!res.ok) throw new Error(data?.error || '获取资讯失败')
+    const items = Array.isArray(data.items) ? (data.items as NewsItem[]) : []
+    if (items.length === 0) {
       newsError.value = '最近 48 小时内暂无匹配的中文科技资讯，稍后再试。'
     }
+    news.value = items
+    newsSources.value = Array.isArray(data.sources) ? data.sources : []
+    newsUpdatedAt.value = data.updatedAt ? new Date(data.updatedAt) : new Date()
   } catch (e: any) {
-    newsError.value = '获取资讯时出了点问题，请稍后重试。'
+    newsError.value = '暂时无法获取资讯，请检查网络后重试。'
   } finally {
     newsLoading.value = false
   }
 }
 
+async function openArticle(item: NewsItem) {
+  readerOpen.value = true
+  readerFallback.value = item
+  readerArticle.value = null
+  readerError.value = ''
+  readerLoading.value = true
+  try {
+    const res = await fetch(`/api/article?url=${encodeURIComponent(item.url)}`)
+    const data = await res.json()
+    if (!res.ok) throw new Error(data?.error || '暂时无法读取正文')
+    readerArticle.value = data as Article
+  } catch (e: any) {
+    readerError.value = e?.message || '暂时无法读取正文，可稍后重试。'
+  } finally {
+    readerLoading.value = false
+  }
+}
+
+function closeReader() {
+  readerOpen.value = false
+  readerArticle.value = null
+  readerFallback.value = null
+  readerError.value = ''
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && readerOpen.value) closeReader()
+}
+
 onMounted(() => {
   loadNews()
+  window.addEventListener('keydown', onKeydown)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
 })
 
 const filteredNews = computed(() => {
@@ -387,50 +338,32 @@ const dailyQuote = computed(() => {
 </script>
 <template>
   <div class="page">
-    <div class="ambient ambient-a"></div>
-    <div class="ambient ambient-b"></div>
-
     <div class="shell">
       <header class="topbar">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-              <rect x="3" y="3" width="8" height="8" rx="2.2" fill="#3F7A67" />
-              <rect x="13" y="3" width="8" height="4.5" rx="1.5" fill="#D7C5A6" />
-              <rect x="13" y="9.5" width="8" height="11.5" rx="2.2" fill="#EAE1D5" />
-              <rect x="3" y="13" width="8" height="8" rx="2.2" fill="#C9DAD2" />
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="#1a1a1a" />
+              <rect x="13" y="3" width="8" height="4" rx="1.5" fill="#c8c4be" />
+              <rect x="13" y="9" width="8" height="12" rx="2" fill="#e5e3df" />
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="#c8c4be" />
             </svg>
           </div>
-          <div class="brand-name">
-            <span class="brand-title">个人工作台</span>
-            <span class="brand-sub">把重要的事放在一处</span>
-          </div>
+          <span class="brand-title">个人工作台</span>
         </div>
 
         <div class="topbar-right">
-          <p class="date-pill">
-            <span class="date-dot" aria-hidden="true"></span>
-            {{ dateLabel }}
-          </p>
+          <p class="date-label">{{ dateLabel }}</p>
         </div>
       </header>
 
       <section class="hero">
-        <div class="hero-main">
-          <p class="greeting-eyebrow">{{ greetingEyebrow }}</p>
-          <h1 class="greeting">
-            {{ greeting }}，<span class="greeting-name">今天也从容一点</span>
-          </h1>
-          <p class="hero-note">
-            这里是你的个人空间。记录要做的事，收好常用入口，随手记下灵感，也看看外面的世界在发生什么。
-          </p>
-        </div>
+        <h1 class="greeting">
+          {{ greeting }}，<span class="greeting-name">今天也从容一点</span>
+        </h1>
         <div class="hero-clock" aria-label="当前时间">
-          <div class="clock-time">
-            <span class="clock-hhmm">{{ timeHM }}</span>
-            <span class="clock-sec">{{ timeSec }}</span>
-          </div>
-          <p class="clock-caption">本地时间</p>
+          <span class="clock-hhmm">{{ timeHM }}</span>
+          <span class="clock-sec">{{ timeSec }}</span>
         </div>
       </section>
 
@@ -688,24 +621,24 @@ const dailyQuote = computed(() => {
 
             <ul v-else-if="filteredNews.length > 0" class="news-list">
               <li v-for="item in filteredNews" :key="item.id" class="news-item">
-                <a class="news-link" :href="item.url" target="_blank" rel="noopener noreferrer">
+                <button class="news-link" type="button" @click="openArticle(item)">
                   <div class="news-main">
                     <p class="news-title">{{ item.title }}</p>
+                    <p v-if="item.summary" class="news-summary">{{ item.summary }}</p>
                     <div class="news-meta">
                       <span class="news-tag" :class="'tag-' + item.category">{{ categoryLabel(item.category) }}</span>
                       <span class="news-source">{{ item.sourceLabel }}</span>
                       <span class="news-dot-sep" aria-hidden="true">·</span>
                       <span class="news-time">{{ hoursAgo(item.publishedAt) }}</span>
-                      <span class="news-dot-sep" aria-hidden="true" v-if="item.points > 0">·</span>
-                      <span class="news-points" v-if="item.points > 0">{{ item.points }} 热度</span>
+                      <span class="news-read-hint">页内阅读</span>
                     </div>
                   </div>
                   <span class="news-arrow" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-                      <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                   </span>
-                </a>
+                </button>
               </li>
             </ul>
 
@@ -714,7 +647,7 @@ const dailyQuote = computed(() => {
               <p class="news-empty-desc">这个分类下暂时没有 48 小时内的热点。</p>
             </div>
           </div>
-          <p class="news-footnote">数据来源：36氪 / InfoQ / 少数派 / IT之家（中文资讯）· 48 小时内 · 按时间排序</p>
+          <p class="news-footnote">数据来源：IT之家 / InfoQ / 少数派 / OSCHINA / 奇客Solidot · 48 小时内 · 点击可在页内阅读全文</p>
         </section>
 
         <!-- Summary -->
@@ -783,6 +716,52 @@ const dailyQuote = computed(() => {
         <p class="footer-right footer-muted">愿你今天顺利。</p>
       </footer>
     </div>
+
+    <!-- In-page reader -->
+    <Teleport to="body">
+      <div v-if="readerOpen" class="reader-overlay" @click.self="closeReader" role="dialog" aria-modal="true" :aria-label="readerArticle?.title || readerFallback?.title || '资讯阅读'">
+        <div class="reader-dialog">
+          <div class="reader-head">
+            <div class="reader-head-main">
+              <p class="reader-eyebrow">
+                <span v-if="readerFallback">{{ readerFallback.sourceLabel }}</span>
+                <span v-if="readerFallback" class="reader-sep" aria-hidden="true">·</span>
+                <span v-if="readerFallback">{{ hoursAgo(readerFallback.publishedAt) }}</span>
+                <span v-if="readerArticle?.byline" class="reader-sep" aria-hidden="true">·</span>
+                <span v-if="readerArticle?.byline">{{ readerArticle.byline }}</span>
+              </p>
+              <h2 class="reader-title">{{ readerArticle?.title || readerFallback?.title }}</h2>
+            </div>
+            <button class="reader-close icon-btn" type="button" @click="closeReader" aria-label="关闭阅读窗口" title="关闭 (Esc)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="reader-body">
+            <div v-if="readerLoading" class="reader-state">
+              <div class="reader-spinner" aria-hidden="true"></div>
+              <p>正在读取正文…</p>
+            </div>
+
+            <div v-else-if="readerArticle" class="reader-content" v-html="readerArticle.content"></div>
+
+            <div v-else class="reader-state">
+              <p class="reader-state-title">正文暂不可用</p>
+              <p class="reader-state-desc">{{ readerError }}</p>
+              <p v-if="readerFallback?.summary" class="reader-fallback-summary">{{ readerFallback.summary }}</p>
+              <button class="btn-primary btn-sm" type="button" @click="readerFallback && openArticle(readerFallback)">重试</button>
+            </div>
+          </div>
+
+          <div class="reader-foot">
+            <span class="reader-foot-note">在页内阅读 · 不跳转原站点</span>
+            <a v-if="readerArticle" class="reader-origin" :href="readerArticle.url" target="_blank" rel="noopener noreferrer">打开原网页</a>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 <style scoped>
@@ -1606,8 +1585,12 @@ const dailyQuote = computed(() => {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
+  width: 100%;
   padding: 14px 4px;
   min-width: 0;
+  background: transparent;
+  border: none;
+  text-align: left;
   transition: background-color 160ms ease;
 }
 .news-link:hover {
@@ -1630,6 +1613,30 @@ const dailyQuote = computed(() => {
 }
 .news-link:hover .news-title {
   color: #3f6a5a;
+}
+.news-summary {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #777f7a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-read-hint {
+  margin-left: 2px;
+  font-size: 11px;
+  color: #5e8b78;
+  background: #eef4f0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.news-link:hover .news-read-hint,
+.news-link:focus-visible .news-read-hint {
+  opacity: 1;
 }
 .news-meta {
   display: flex;
@@ -1942,6 +1949,217 @@ const dailyQuote = computed(() => {
   }
   .news-meta {
     gap: 6px;
+  }
+}
+
+/* In-page reader */
+.reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(33, 36, 34, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+}
+.reader-dialog {
+  width: min(820px, 100%);
+  max-height: min(88vh, 900px);
+  background: #fffdf9;
+  border: 1px solid #e6dccf;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(28, 24, 18, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.reader-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid #ebe2d7;
+}
+.reader-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.reader-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #858d88;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reader-sep {
+  color: #c2c7c3;
+}
+.reader-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #2b322f;
+  letter-spacing: -0.1px;
+}
+.reader-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+.reader-close:hover {
+  opacity: 1;
+}
+.reader-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 34px 32px;
+}
+.reader-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  color: #7b827d;
+  font-size: 14px;
+}
+.reader-state-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #4a524e;
+}
+.reader-state-desc {
+  margin: 0;
+  font-size: 13px;
+  color: #8b918d;
+}
+.reader-fallback-summary {
+  max-width: 620px;
+  margin: 6px 0 10px;
+  padding: 16px 18px;
+  background: #faf7f2;
+  border: 1px solid #ece3d7;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #4e5652;
+  text-align: left;
+}
+.reader-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid #e3e9e5;
+  border-top-color: #5f8d79;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.reader-content {
+  font-size: 16px;
+  line-height: 1.95;
+  color: #333a36;
+}
+.reader-content :deep(p) {
+  margin: 0 0 1.2em;
+}
+.reader-content :deep(h1),
+.reader-content :deep(h2),
+.reader-content :deep(h3) {
+  margin: 1.5em 0 0.7em;
+  line-height: 1.45;
+  color: #26302c;
+}
+.reader-content :deep(h1) { font-size: 22px; }
+.reader-content :deep(h2) { font-size: 19px; }
+.reader-content :deep(h3) { font-size: 17px; }
+.reader-content :deep(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.reader-content :deep(a) {
+  color: #3f7a67;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.reader-content :deep(blockquote) {
+  margin: 1.2em 0;
+  padding: 4px 16px;
+  border-left: 3px solid #c8d8cf;
+  background: #f8f6f1;
+  color: #5b655f;
+}
+.reader-content :deep(ul),
+.reader-content :deep(ol) {
+  padding-left: 1.5em;
+  margin: 0 0 1.2em;
+}
+.reader-content :deep(pre) {
+  background: #f4f1eb;
+  padding: 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.reader-content :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.reader-content :deep(td),
+.reader-content :deep(th) {
+  border: 1px solid #e5dcd0;
+  padding: 8px 10px;
+}
+.reader-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 26px;
+  border-top: 1px solid #ebe2d7;
+  background: #faf7f2;
+  font-size: 12px;
+  color: #8a918c;
+}
+.reader-origin {
+  color: #628875;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.reader-origin:hover {
+  color: #3f6a5a;
+}
+
+@media (max-width: 720px) {
+  .reader-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .reader-dialog {
+    max-height: 94vh;
+    border-radius: 16px 16px 0 0;
+  }
+  .reader-head {
+    padding: 18px 18px 14px;
+  }
+  .reader-title {
+    font-size: 18px;
+  }
+  .reader-body {
+    padding: 18px 18px 26px;
+  }
+  .reader-foot {
+    padding: 12px 18px;
   }
 }
 </style>
