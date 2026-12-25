@@ -28,6 +28,30 @@ const STORAGE = {
   todos: 'dashboard.todos.v1',
   links: 'dashboard.links.v1',
   notes: 'dashboard.notes.v1',
+  theme: 'dashboard.theme.v1',
+}
+
+type Theme = 'notion' | 'warm' | 'dark'
+const themeOptions: { value: Theme; label: string }[] = [
+  { value: 'notion', label: 'Notion' },
+  { value: 'warm', label: '原版' },
+  { value: 'dark', label: '暗色' },
+]
+const savedTheme = loadJSON<string>(STORAGE.theme, 'notion')
+const theme = ref<Theme>(
+  savedTheme === 'warm' || savedTheme === 'dark' ? savedTheme : 'notion',
+)
+watch(
+  theme,
+  (v) => {
+    document.documentElement.dataset.theme = v
+    saveJSON(STORAGE.theme, v)
+  },
+  { immediate: true },
+)
+
+function jumpTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function uid() {
@@ -338,38 +362,101 @@ const dailyQuote = computed(() => {
 </script>
 <template>
   <div class="page">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <aside class="sidebar" aria-label="工作区导航">
+      <div class="sidebar-brand">
+        <span class="sidebar-avatar" aria-hidden="true">个</span>
+        <div class="sidebar-workspace">
+          <strong>个人空间</strong>
+          <span>Private</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="sidebar-label">页面目录</p>
+        <button class="sidebar-link" type="button" @click="jumpTo('sec-todo')">今日待办</button>
+        <button class="sidebar-link" type="button" @click="jumpTo('sec-notes')">便签</button>
+        <button class="sidebar-link" type="button" @click="jumpTo('sec-links')">快捷入口</button>
+        <button class="sidebar-link" type="button" @click="jumpTo('sec-news')">热点资讯</button>
+        <button class="sidebar-link" type="button" @click="jumpTo('sec-summary')">今日概览</button>
+      </nav>
+
+      <p class="sidebar-note">内容自动保存在本地</p>
+    </aside>
+
     <div class="shell">
       <header class="topbar">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-              <rect x="3" y="3" width="8" height="8" rx="2" fill="#1a1a1a" />
-              <rect x="13" y="3" width="8" height="4" rx="1.5" fill="#c8c4be" />
-              <rect x="13" y="9" width="8" height="12" rx="2" fill="#e5e3df" />
-              <rect x="3" y="13" width="8" height="8" rx="2" fill="#c8c4be" />
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="2.2" fill="#3F7A67" />
+              <rect x="13" y="3" width="8" height="4.5" rx="1.5" fill="#D7C5A6" />
+              <rect x="13" y="9.5" width="8" height="11.5" rx="2.2" fill="#EAE1D5" />
+              <rect x="3" y="13" width="8" height="8" rx="2.2" fill="#C9DAD2" />
             </svg>
           </div>
-          <span class="brand-title">个人工作台</span>
+          <div class="brand-name">
+            <span class="brand-title">个人工作台</span>
+            <span class="brand-sub">把重要的事放在一处</span>
+          </div>
         </div>
 
         <div class="topbar-right">
-          <p class="date-label">{{ dateLabel }}</p>
+          <p class="date-pill">
+            <span class="date-dot" aria-hidden="true"></span>
+            {{ dateLabel }}
+          </p>
+          <div class="theme-switch" role="group" aria-label="界面主题">
+            <button
+              v-for="opt in themeOptions"
+              :key="opt.value"
+              type="button"
+              :aria-pressed="theme === opt.value"
+              @click="theme = opt.value"
+            >
+              {{ opt.label }}
+            </button>
+          </div>
         </div>
       </header>
 
       <section class="hero">
-        <h1 class="greeting">
-          {{ greeting }}，<span class="greeting-name">今天也从容一点</span>
-        </h1>
+        <div class="hero-main">
+          <div class="page-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+              <rect x="4" y="4" width="24" height="24" rx="5" fill="currentColor" opacity="0.1" />
+              <rect x="4.5" y="4.5" width="23" height="23" rx="4.5" stroke="currentColor" stroke-opacity="0.28" />
+              <rect x="10" y="10" width="12" height="3" rx="1" fill="currentColor" />
+              <rect x="10" y="16" width="9" height="2.4" rx="1" fill="currentColor" opacity="0.55" />
+              <rect x="10" y="20.5" width="11" height="2.4" rx="1" fill="currentColor" opacity="0.35" />
+            </svg>
+          </div>
+          <p class="greeting-eyebrow">{{ greetingEyebrow }}</p>
+          <h1 class="greeting">
+            {{ greeting }}，<span class="greeting-name">今天也从容一点</span>
+          </h1>
+          <p class="hero-note">
+            这里是你的个人空间。记录要做的事，收好常用入口，随手记下灵感，也看看外面的世界在发生什么。
+          </p>
+        </div>
         <div class="hero-clock" aria-label="当前时间">
-          <span class="clock-hhmm">{{ timeHM }}</span>
-          <span class="clock-sec">{{ timeSec }}</span>
+          <svg class="clock-glyph" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="clock-time">
+            <span class="clock-hhmm">{{ timeHM }}</span>
+            <span class="clock-sec">{{ timeSec }}</span>
+          </div>
+          <p class="clock-caption">本地时间</p>
         </div>
       </section>
 
       <main class="grid">
         <!-- Todo -->
-        <section class="panel panel-todo">
+        <section id="sec-todo" class="panel panel-todo">
           <div class="panel-head">
             <div class="panel-title-wrap">
               <span class="panel-icon panel-icon-todo" aria-hidden="true">
@@ -458,7 +545,7 @@ const dailyQuote = computed(() => {
         </section>
 
         <!-- Quick Links -->
-        <section class="panel panel-links">
+        <section id="sec-links" class="panel panel-links">
           <div class="panel-head">
             <div class="panel-title-wrap">
               <span class="panel-icon panel-icon-links" aria-hidden="true">
@@ -521,7 +608,7 @@ const dailyQuote = computed(() => {
         </section>
 
         <!-- Notes -->
-        <section class="panel panel-notes">
+        <section id="sec-notes" class="panel panel-notes">
           <div class="panel-head">
             <div class="panel-title-wrap">
               <span class="panel-icon panel-icon-notes" aria-hidden="true">
@@ -560,7 +647,7 @@ const dailyQuote = computed(() => {
         </section>
 
         <!-- News -->
-        <section class="panel panel-news">
+        <section id="sec-news" class="panel panel-news">
           <div class="panel-head panel-head-news">
             <div class="panel-title-wrap">
               <span class="panel-icon panel-icon-news" aria-hidden="true">
@@ -651,7 +738,7 @@ const dailyQuote = computed(() => {
         </section>
 
         <!-- Summary -->
-        <section class="panel panel-summary">
+        <section id="sec-summary" class="panel panel-summary">
           <div class="panel-head">
             <div class="panel-title-wrap">
               <span class="panel-icon panel-icon-summary" aria-hidden="true">

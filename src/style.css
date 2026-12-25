@@ -1,44 +1,20 @@
 :root {
-  /* Surface */
-  --canvas: #ffffff;
-  --surface: #f6f5f4;
-  --surface-soft: #fafaf9;
-  --hairline: #e5e3df;
-  --hairline-strong: #c8c4be;
-
-  /* Ink */
-  --ink: #1a1a1a;
-  --ink-secondary: #37352f;
-  --ink-muted: #5d5b54;
-  --ink-faint: #6e6b64;
-  --on-primary: #ffffff;
-
-  /* Action & semantic */
-  --primary: #111111;
-  --primary-press: #242424;
-  --success: #1aae39;
-  --danger: #e03131;
-
-  /* Type scale: 1.200 on 16px base, 4 visible tiers: 13 / 16 / 20 / 32 */
-  --fs-display: 32px;
-  --fs-title: 20px;
-  --fs-body: 16px;
-  --fs-caption: 13px;
-
-  /* Spacing: 4 / 8 / 16 / 24 / 32 / 48 */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --space-5: 32px;
-  --space-6: 48px;
-
-  /* Radius: 3 tiers only */
-  --radius-control: 8px;
-  --radius-card: 12px;
-  --radius-pill: 9999px;
-
-  --transition: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bg: #f6f3ee;
+  --bg-warm: #efe8dd;
+  --paper: #fffdf9;
+  --paper-2: #fbf7f1;
+  --ink: #2a2f2d;
+  --muted: #6f7773;
+  --line: #e6ddd1;
+  --line-strong: #d6cabb;
+  --accent: #3f7a67;
+  --accent-soft: #e7f1ed;
+  --accent-2: #c89b5d;
+  --danger: #b85f52;
+  --shadow: 0 8px 24px rgba(48, 40, 28, 0.06);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 *,
@@ -55,11 +31,10 @@ body,
 }
 
 body {
-  font-family: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: var(--fs-body);
-  line-height: 1.65;
-  color: var(--ink-secondary);
-  background: var(--canvas);
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -87,15 +62,11 @@ a {
 }
 
 ::selection {
-  background: var(--hairline);
-  color: var(--ink);
+  background: #dcebe5;
+  color: #1f3a32;
 }
 
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
+/* Utility */
 .sr-only {
   position: absolute !important;
   width: 1px;
@@ -107,3 +78,126 @@ a {
   white-space: nowrap;
   border: 0;
 }
+
+/* =========================================================
+   Theme tokens
+   warm: 原版暖色（保留既有 App.vue 基础样式）
+   notion / dark: Notion 工作区骨架，共用 --n-* 令牌换肤
+   ========================================================= */
+:root,
+:root[data-theme="warm"] {
+  --t-canvas: #fbf7f1;
+  --t-surface: #fbf7f1;
+  --t-hairline: #e7ddd0;
+  --t-ink: #2a2f2d;
+  --t-ink-faint: #7a817d;
+  --t-primary: #3f7a67;
+  --t-on-primary: #ffffff;
+  --t-radius-control: 9999px;
+}
+
+/* 原版顶栏主题切换器（Notion / 暗色下由侧栏承担，顶栏切换器隐藏） */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--t-surface);
+  border: 1px solid var(--t-hairline);
+  border-radius: var(--t-radius-control);
+}
+.theme-switch button {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--t-radius-control);
+  background: transparent;
+  color: var(--t-ink-faint);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background 150ms ease, color 150ms ease;
+}
+.theme-switch button:hover {
+  color: var(--t-ink);
+}
+.theme-switch button[aria-pressed="true"] {
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+}
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--t-primary);
+  outline-offset: 2px;
+}
+
+/* Notion 官方浅色体系 */
+:root[data-theme="notion"] {
+  color-scheme: light;
+  --n-canvas: #ffffff;
+  --n-sidebar: #f7f7f5;
+  --n-surface: #f7f7f5;
+  --n-callout: #f1f6fb;
+  --n-hover: #f1f1ef;
+  --n-active: #e8e8e5;
+  --n-border: #e9e9e7;
+  --n-border-strong: #d3d1cb;
+  --n-ink: #37352f;
+  --n-ink-strong: #1f1e1c;
+  --n-ink-muted: #787774;
+  --n-ink-faint: #9b9a97;
+  --n-accent: #2383e2;
+  --n-accent-hover: #1a6fc4;
+  --n-accent-soft: #e8f3fb;
+  --n-accent-ink: #164a7a;
+  --n-success: #2f7d4f;
+  --n-danger: #d44c47;
+  --n-shadow: 0 12px 40px rgba(15, 15, 15, 0.12), 0 2px 8px rgba(15, 15, 15, 0.05);
+  --n-overlay: rgba(15, 15, 15, 0.45);
+  --n-tag-ai-bg: #e3f0f8;
+  --n-tag-ai-ink: #1f5b85;
+  --n-tag-dev-bg: #eee8f7;
+  --n-tag-dev-ink: #624691;
+  --n-tag-tech-bg: #e9f1e5;
+  --n-tag-tech-ink: #456d43;
+  --n-radius: 6px;
+  --n-radius-lg: 10px;
+}
+
+/* Notion 官方暗色体系（非反色，降低纯黑/纯白对比） */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --n-canvas: #191919;
+  --n-sidebar: #202020;
+  --n-surface: #252525;
+  --n-callout: #1d2832;
+  --n-hover: #2a2a2a;
+  --n-active: #343434;
+  --n-border: #2f2f2f;
+  --n-border-strong: #454545;
+  --n-ink: #d4d4d4;
+  --n-ink-strong: #f0f0ef;
+  --n-ink-muted: #9b9b9b;
+  --n-ink-faint: #8a8a8a;
+  --n-accent: #529cca;
+  --n-accent-hover: #6bb2dd;
+  --n-accent-soft: #203241;
+  --n-accent-ink: #9dcbec;
+  --n-success: #4dab82;
+  --n-danger: #ff7369;
+  --n-shadow: 0 14px 44px rgba(0, 0, 0, 0.52), 0 2px 10px rgba(0, 0, 0, 0.32);
+  --n-overlay: rgba(0, 0, 0, 0.68);
+  --n-tag-ai-bg: #1e3040;
+  --n-tag-ai-ink: #8cc3e8;
+  --n-tag-dev-bg: #2d253c;
+  --n-tag-dev-ink: #b9a3e0;
+  --n-tag-tech-bg: #223026;
+  --n-tag-tech-ink: #8fc79a;
+  --n-radius: 6px;
+  --n-radius-lg: 10px;
+}
+

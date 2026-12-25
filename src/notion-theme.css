@@ -1,0 +1,1147 @@
+/* =========================================================
+   Notion Workspace — light & dark
+   原版暖色保留 App.vue 基础样式；本文件仅在 notion / dark 下生效
+   ========================================================= */
+
+/* 仅 Notion 工作区使用的结构元素，在暖色主题下隐藏 */
+.sidebar,
+.page-icon,
+.clock-glyph {
+  display: none;
+}
+
+:is(html[data-theme="notion"], html[data-theme="dark"]) body {
+  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  background: var(--n-canvas);
+  color: var(--n-ink);
+  line-height: 1.55;
+}
+
+:is(html[data-theme="notion"], html[data-theme="dark"]) ::selection {
+  background: var(--n-accent-soft);
+  color: var(--n-accent-ink);
+}
+
+:is(html[data-theme="notion"], html[data-theme="dark"]) button:focus-visible,
+:is(html[data-theme="notion"], html[data-theme="dark"]) a:focus-visible {
+  outline: 2px solid var(--n-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Shell ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .page {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  background: var(--n-canvas);
+  overflow: visible;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .ambient {
+  display: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .shell {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0 232px;
+  padding: 0 clamp(28px, 5vw, 88px) 80px;
+  max-width: none;
+  min-width: 0;
+  flex: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .topbar,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .hero,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .grid,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .footer {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Sidebar ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .sidebar {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 232px;
+  padding: 14px 10px 16px;
+  background: var(--n-sidebar);
+  border-right: 1px solid var(--n-border);
+  z-index: 30;
+  overflow-y: auto;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 18px;
+}
+.sidebar-avatar {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: var(--n-ink-strong);
+  color: var(--n-canvas);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.sidebar-workspace {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  min-width: 0;
+}
+.sidebar-workspace strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--n-ink);
+}
+.sidebar-workspace span {
+  font-size: 11px;
+  color: var(--n-ink-muted);
+}
+.sidebar-label {
+  margin: 0;
+  padding: 10px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--n-ink-faint);
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--n-radius);
+  background: transparent;
+  color: var(--n-ink-muted);
+  font-size: 13px;
+  text-align: left;
+  transition: background 120ms ease, color 120ms ease;
+}
+.sidebar-link::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-right: 10px;
+  border-radius: 1px;
+  background: var(--n-border-strong);
+  flex-shrink: 0;
+}
+.sidebar-link:hover {
+  background: var(--n-hover);
+  color: var(--n-ink);
+}
+.sidebar-note {
+  margin: auto 8px 0;
+  padding-top: 12px;
+  font-size: 11px;
+  color: var(--n-ink-faint);
+}
+
+/* ---------- Breadcrumb topbar ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .topbar {
+  align-items: center;
+  min-height: 45px;
+  padding: 8px 0;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--n-border);
+  gap: 12px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .brand {
+  gap: 8px;
+  min-width: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-mark {
+  display: none;
+}
+/* 顶栏主题切换器：三套主题固定同一位置 */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--n-surface);
+  border: 0;
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--n-ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background 120ms ease, color 120ms ease;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button:hover {
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button[aria-pressed="true"] {
+  background: var(--n-canvas);
+  color: var(--n-ink-strong);
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.1);
+}
+:is(html[data-theme="dark"]) .theme-switch button[aria-pressed="true"] {
+  background: var(--n-active);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-name {
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--n-ink);
+  letter-spacing: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-title::before {
+  content: "个人空间 / ";
+  color: var(--n-ink-faint);
+  font-weight: 400;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-sub {
+  font-size: 12px;
+  color: var(--n-ink-faint);
+  letter-spacing: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .topbar-right {
+  display: flex;
+  align-items: center;
+  padding-top: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .date-pill {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 12px;
+  color: var(--n-ink-muted);
+  white-space: nowrap;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .date-dot {
+  background: var(--n-accent);
+}
+
+/* ---------- Page header ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .hero {
+  align-items: flex-start;
+  gap: 24px;
+  padding: 40px 0 30px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .hero-main {
+  flex: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .page-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .greeting-eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--n-accent);
+  text-transform: uppercase;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .greeting {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .greeting-name {
+  color: var(--n-ink-muted);
+  font-weight: 500;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .hero-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--n-ink-muted);
+  max-width: 600px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .hero-clock {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--n-surface);
+  border-radius: var(--n-radius);
+  text-align: left;
+  flex-shrink: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-glyph {
+  display: block;
+  grid-row: 1 / span 2;
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-time {
+  justify-content: flex-start;
+  gap: 4px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-hhmm {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-sec {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--n-ink-muted);
+  min-width: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-caption {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--n-ink-faint);
+  text-align: left;
+}
+
+/* ---------- Block layout (no cards) ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .grid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding-top: 12px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--n-border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 30px 0;
+  min-height: 0;
+  scroll-margin-top: 24px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel:last-child {
+  border-bottom: 0;
+  padding-bottom: 16px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-todo    { order: 1; }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary { order: 2; }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-notes   { order: 3; }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-links   { order: 4; }
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-news    { order: 5; }
+
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-head {
+  align-items: center;
+  margin-bottom: 14px;
+  position: relative;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-head::before {
+  content: "⋮⋮";
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  letter-spacing: -4px;
+  color: var(--n-ink-faint);
+  opacity: 0;
+  transition: opacity 140ms ease;
+  pointer-events: none;
+  user-select: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel:hover > .panel-head::before {
+  opacity: 0.85;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-title-wrap {
+  align-items: center;
+  gap: 10px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-todo,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-links,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-notes,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-news,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-summary {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  color: var(--n-ink-muted);
+  border-radius: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .meta-badge {
+  padding: 3px 8px;
+  background: var(--n-surface);
+  border: 0;
+  border-radius: var(--n-radius);
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+
+/* ---------- Controls ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--n-accent);
+  border: 0;
+  border-radius: var(--n-radius);
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary:hover:not(:disabled) {
+  background: var(--n-accent-hover);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary:active:not(:disabled) {
+  transform: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary:disabled {
+  background: var(--n-active);
+  color: var(--n-ink-faint);
+  opacity: 1;
+  cursor: not-allowed;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost-small,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-sm {
+  height: 28px;
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--n-radius);
+  box-shadow: none;
+  color: var(--n-ink-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost:hover:not(:disabled),
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost-small:hover:not(:disabled) {
+  background: var(--n-hover);
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost-icon {
+  color: var(--n-accent);
+  font-size: 15px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input-sm {
+  height: 34px;
+  padding: 0 10px;
+  background: var(--n-surface);
+  border: 1px solid transparent;
+  border-radius: var(--n-radius);
+  box-shadow: none;
+  color: var(--n-ink);
+  font-size: 14px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input::placeholder,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area::placeholder {
+  color: var(--n-ink-faint);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input:hover {
+  border-color: var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input:focus,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input-sm:focus {
+  background: var(--n-canvas);
+  border-color: var(--n-accent);
+  box-shadow: 0 0 0 3px var(--n-accent-soft);
+  outline: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .input-icon {
+  left: 10px;
+  color: var(--n-ink-faint);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .field-label {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .form-error {
+  font-size: 12px;
+  color: var(--n-danger);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn {
+  width: 28px;
+  height: 28px;
+  color: var(--n-ink-faint);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn:hover {
+  background: var(--n-hover);
+  color: var(--n-ink);
+}
+
+/* ---------- Todo (Notion to-do blocks) ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-input-row {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-input-row .text-input {
+  padding-left: 34px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-list {
+  min-height: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-list.is-empty {
+  min-height: 120px;
+  background: var(--n-surface);
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item {
+  min-height: 36px;
+  padding: 6px 4px;
+  border-bottom-color: var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item:hover {
+  background: var(--n-hover);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-check {
+  align-items: flex-start;
+  gap: 10px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-check-ui {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border: 1.5px solid var(--n-border-strong);
+  border-radius: 3px;
+  background: var(--n-canvas);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-check:hover .todo-check-ui {
+  border-color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-checkbox:checked + .todo-check-ui {
+  background: var(--n-accent);
+  border-color: var(--n-accent);
+  color: #ffffff;
+}
+:is(html[data-theme="dark"]) .todo-checkbox:checked + .todo-check-ui {
+  color: var(--n-canvas);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--n-ink);
+  padding-top: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.done .todo-text {
+  color: var(--n-ink-faint);
+  text-decoration-color: var(--n-border-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-delete {
+  opacity: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item:hover .todo-delete,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-delete:focus-visible {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-hint {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-illu svg circle {
+  fill: var(--n-surface);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-illu svg path {
+  stroke: var(--n-border-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-desc {
+  font-size: 13px;
+  color: var(--n-ink-muted);
+}
+
+/* ---------- Summary (Notion callout + quote) ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary {
+  padding: 20px 24px;
+  background: var(--n-callout);
+  border: 0;
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary .panel-head {
+  margin-bottom: 14px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary .panel-head::before {
+  display: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 14px 0 0;
+  border-right: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card:nth-child(3) {
+  border-right: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-label {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-value {
+  margin: 4px 0;
+  align-items: baseline;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-num {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-denom {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .progress-track {
+  height: 4px;
+  background: var(--n-border);
+  border-radius: 2px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .progress-bar {
+  background: var(--n-accent);
+  border-radius: 2px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-hint,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .muted-hint {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card-quote {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  padding: 12px 0 0 14px;
+  border-right: 0;
+  border-top: 1px solid var(--n-border);
+  border-left: 3px solid var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .quote-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--n-ink);
+}
+
+/* ---------- Notes (Notion callout block) ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .save-indicator {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .save-dot {
+  background: var(--n-success);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .save-indicator.saving .save-dot {
+  background: var(--n-border-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-wrap {
+  background: var(--n-surface);
+  border: 0;
+  border-radius: var(--n-radius);
+  box-shadow: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area {
+  background: transparent;
+  color: var(--n-ink);
+  font-size: 14px;
+  line-height: 1.75;
+  padding: 16px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area:hover {
+  background: transparent;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area:focus {
+  background: var(--n-canvas);
+  box-shadow: inset 0 0 0 1px var(--n-accent), 0 0 0 3px var(--n-accent-soft);
+  outline: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-footer {
+  border-top-color: var(--n-border);
+  padding: 6px 12px 6px 16px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-count {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+
+/* ---------- Quick links (Notion bookmark rows) ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-form {
+  background: var(--n-surface);
+  border: 0;
+  border-radius: var(--n-radius);
+  padding: 14px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 20px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--n-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-main {
+  gap: 10px;
+  padding: 8px 28px 8px 6px;
+  border: 0;
+  border-radius: var(--n-radius);
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-main:hover {
+  background: var(--n-hover);
+  border: 0;
+  border-radius: var(--n-radius);
+  transform: none;
+  box-shadow: none;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-favicon {
+  width: 28px;
+  height: 28px;
+  background-color: var(--n-active) !important;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  color: var(--n-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-host {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-arrow,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-card:hover .link-arrow {
+  opacity: 0;
+  color: var(--n-ink-muted);
+  transition: opacity 140ms ease;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-main:hover .link-arrow {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-remove {
+  top: 6px;
+  right: 2px;
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  opacity: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-card:hover .link-remove,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .link-remove:focus-visible {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .links-empty {
+  margin: 0;
+  padding: 18px;
+  background: var(--n-surface);
+  border: 0;
+  border-radius: var(--n-radius);
+  font-size: 13px;
+  color: var(--n-ink-muted);
+  text-align: left;
+}
+
+/* ---------- News (Notion database list) ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-updated {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-filters {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--n-ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill:hover {
+  background: var(--n-hover);
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill.active {
+  background: transparent;
+  border-bottom-color: var(--n-accent);
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-count {
+  font-size: 12px;
+  color: var(--n-ink-faint);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-dot,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .dot-ai,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .dot-dev,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .dot-tech {
+  background: var(--n-border-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill.active .filter-dot {
+  background: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-list {
+  display: block;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-item {
+  border-bottom: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 8px;
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover {
+  background: var(--n-hover);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover .news-title {
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-summary {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--n-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-meta {
+  margin-top: 6px;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-tag {
+  padding: 1px 7px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .tag-ai {
+  background: var(--n-tag-ai-bg);
+  color: var(--n-tag-ai-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .tag-dev {
+  background: var(--n-tag-dev-bg);
+  color: var(--n-tag-dev-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .tag-tech {
+  background: var(--n-tag-tech-bg);
+  color: var(--n-tag-tech-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-source,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-dot-sep,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-time,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-read-hint {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-read-hint {
+  opacity: 0;
+  color: var(--n-accent);
+  transition: opacity 140ms ease;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover .news-read-hint,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:focus-visible .news-read-hint {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-arrow {
+  margin-top: 2px;
+  opacity: 0;
+  color: var(--n-ink-faint);
+  transition: opacity 140ms ease;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover .news-arrow {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-footnote {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-empty-desc {
+  font-size: 13px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .news-loading-text {
+  font-size: 13px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .sk-line {
+  background: var(--n-hover);
+}
+
+/* ---------- Footer ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .footer {
+  margin-top: 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-brand {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-muted,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-right {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+
+/* ---------- In-page reader ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-overlay {
+  background: var(--n-overlay);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-dialog {
+  background: var(--n-canvas);
+  border: 1px solid var(--n-border);
+  border-radius: var(--n-radius-lg);
+  box-shadow: var(--n-shadow);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-eyebrow {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-close:hover {
+  background: var(--n-hover);
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content :deep(a) {
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content :deep(blockquote) {
+  border-left-color: var(--n-accent);
+  background: var(--n-surface);
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content :deep(pre) {
+  background: var(--n-surface);
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-state-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-state-desc,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-fallback-summary,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-foot-note,
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-origin {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-origin:hover {
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-spinner {
+  border-top-color: var(--n-accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .panel-head::before {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .page {
+    flex-direction: column;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .sidebar {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--n-border);
+    overflow: visible;
+  }
+  .sidebar-brand {
+    padding: 0;
+  }
+  .sidebar-label {
+    display: none;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 2px;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 180px;
+    scrollbar-width: none;
+  }
+  .sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .sidebar-link {
+    width: auto;
+    white-space: nowrap;
+    padding: 0 8px;
+  }
+  .sidebar-note {
+    display: none;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .shell {
+    margin-left: 0;
+    padding: 0 24px 64px;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .links-grid {
+    grid-template-columns: 1fr;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card {
+    border-right: 0;
+    padding: 0;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card-quote {
+    margin-top: 0;
+    padding-top: 14px;
+  }
+}
+@media (max-width: 640px) {
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .shell {
+    padding: 0 16px 48px;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .topbar {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .brand-sub {
+    display: none;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .hero {
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 0 22px;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .greeting {
+    font-size: 28px;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .hero-clock {
+    width: 100%;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-delete,
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .link-remove {
+    opacity: 1;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .link-arrow,
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .news-arrow {
+    display: none;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .news-list {
+    grid-template-columns: 1fr;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .news-read-hint {
+    opacity: 1;
+  }
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button {
+    height: 28px;
+    padding: 0 8px;
+  }
+}
