@@ -1035,6 +1035,49 @@
   border-top-color: var(--n-accent);
 }
 
+/* ---------- Back to top ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .back-top {
+  right: 28px;
+  bottom: 28px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  gap: 4px;
+  background: var(--n-canvas);
+  border: 1px solid var(--n-border);
+  border-radius: var(--n-radius);
+  color: var(--n-ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(15, 15, 15, 0.08);
+  backdrop-filter: none;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .back-top:hover {
+  background: var(--n-hover);
+  border-color: var(--n-border-strong);
+  color: var(--n-ink-strong);
+  transform: none;
+  box-shadow: 0 4px 12px rgba(15, 15, 15, 0.1);
+}
+:is(html[data-theme="dark"]) .back-top {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+:is(html[data-theme="dark"]) .back-top:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"]) .back-top:focus-visible {
+  outline: 2px solid var(--n-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  :is(html[data-theme="notion"], html[data-theme="dark"]) .back-top {
+    right: 16px;
+    bottom: 16px;
+    height: 40px;
+    padding: 0 12px 0 10px;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   :is(html[data-theme="notion"], html[data-theme="dark"]) .panel-head::before {
