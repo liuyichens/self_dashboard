@@ -9,6 +9,7 @@ export const STORAGE_KEYS = {
   links: 'dashboard.links.v1',
   notes: 'dashboard.notes.v1',
   theme: 'dashboard.theme.v1',
+  themeDarkBase: 'dashboard.themeDarkBase.v1',
 } as const
 
 export const BACKUP_KEY_SET = new Set<string>(Object.values(STORAGE_KEYS))

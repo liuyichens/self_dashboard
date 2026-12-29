@@ -1,7 +1,8 @@
 /* =========================================================
    Design tokens
    warm: 原版暖色（配合 base.css 的暖色样式）
-   notion / dark: Notion 工作区，共用 --n-* 令牌，由 notion-theme.css 消费
+   notion / dark / macos: 共用 --n-* 结构令牌（notion-theme.css 消费）与 --rd-* 阅读器令牌
+   macos-theme.css 在其上叠加磨砂玻璃与系统控件
    ========================================================= */
 :root,
 :root[data-theme="warm"] {
@@ -21,6 +22,12 @@
   --radius: 14px;
   --radius-sm: 10px;
   --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* 统一的动效节奏：快反馈 / 柔和过渡 / 弹性呼应 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 380ms;
   --t-canvas: #fbf7f1;
   --t-surface: #fbf7f1;
   --t-hairline: #e7ddd0;
@@ -29,6 +36,25 @@
   --t-primary: #3f7a67;
   --t-on-primary: #ffffff;
   --t-radius-control: 9999px;
+  /* 页内阅读器：原版暖色（羊皮纸质感） */
+  --rd-overlay: rgba(33, 36, 34, 0.46);
+  --rd-overlay-blur: blur(3px);
+  --rd-surface: #fffdf9;
+  --rd-head: #faf7f2;
+  --rd-border: #ebe2d7;
+  --rd-ink: #333a36;
+  --rd-ink-strong: #26302c;
+  --rd-ink-muted: #7b827d;
+  --rd-ink-faint: #8a918c;
+  --rd-link: #3f7a67;
+  --rd-link-hover: #3f6a5a;
+  --rd-soft: #f8f6f1;
+  --rd-code: #f4f1eb;
+  --rd-track: #e3e9e5;
+  --rd-shadow: 0 24px 60px rgba(28, 24, 18, 0.22);
+  --rd-radius: 16px;
+  --rd-surface-blur: none;
+  --rd-head-blur: none;
 }
 
 /* Notion 官方浅色体系 */
@@ -58,6 +84,8 @@
   --n-tag-ai-ink: #1f5b85;
   --n-tag-dev-bg: #eee8f7;
   --n-tag-dev-ink: #624691;
+  --n-tag-oss-bg: #fbeef2;
+  --n-tag-oss-ink: #8f4a5e;
   --n-tag-tech-bg: #e9f1e5;
   --n-tag-tech-ink: #456d43;
   --n-warn: #c99734;
@@ -67,6 +95,107 @@
   --n-danger-ink: #b3382f;
   --n-radius: 6px;
   --n-radius-lg: 10px;
+  /* 页内阅读器：Notion 扁平文档窗口 */
+  --rd-overlay: rgba(15, 15, 15, 0.45);
+  --rd-overlay-blur: blur(2px);
+  --rd-surface: #ffffff;
+  --rd-head: #ffffff;
+  --rd-border: #e9e9e7;
+  --rd-ink: #37352f;
+  --rd-ink-strong: #1f1e1c;
+  --rd-ink-muted: #787774;
+  --rd-ink-faint: #9b9a97;
+  --rd-link: #2383e2;
+  --rd-link-hover: #1a6fc4;
+  --rd-soft: #f7f7f5;
+  --rd-code: #f7f7f5;
+  --rd-track: #e9e9e7;
+  --rd-shadow: 0 12px 40px rgba(15, 15, 15, 0.14), 0 2px 8px rgba(15, 15, 15, 0.05);
+  --rd-radius: 10px;
+  --rd-surface-blur: none;
+  --rd-head-blur: none;
+}
+
+/* macOS Sequoia 风格：系统蓝 + 磨砂玻璃 + 分组卡片 */
+:root[data-theme="macos"] {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --bg-warm: #ececf1;
+  --paper: #ffffff;
+  --paper-2: #f5f5f7;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --accent: #007aff;
+  --accent-soft: #e8f2ff;
+  --accent-2: #ff9f0a;
+  --danger: #ff3b30;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --t-canvas: #f5f5f7;
+  --t-surface: rgba(255, 255, 255, 0.7);
+  --t-hairline: rgba(0, 0, 0, 0.08);
+  --t-ink: #1d1d1f;
+  --t-ink-faint: #86868b;
+  --t-primary: #007aff;
+  --t-on-primary: #ffffff;
+  --t-radius-control: 8px;
+  --n-canvas: #f5f5f7;
+  --n-sidebar: rgba(255, 255, 255, 0.42);
+  --n-surface: rgba(255, 255, 255, 0.55);
+  --n-callout: #eaf3ff;
+  --n-hover: rgba(0, 0, 0, 0.045);
+  --n-active: rgba(0, 0, 0, 0.08);
+  --n-border: rgba(0, 0, 0, 0.08);
+  --n-border-strong: rgba(0, 0, 0, 0.16);
+  --n-ink: #1d1d1f;
+  --n-ink-strong: #000000;
+  --n-ink-muted: #6e6e73;
+  --n-ink-faint: #86868b;
+  --n-accent: #007aff;
+  --n-accent-hover: #0066d6;
+  --n-accent-soft: #e8f2ff;
+  --n-accent-ink: #0055b3;
+  --n-success: #248a3d;
+  --n-danger: #ff3b30;
+  --n-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.06);
+  --n-overlay: rgba(0, 0, 0, 0.36);
+  --n-tag-ai-bg: #e5f1ff;
+  --n-tag-ai-ink: #0060c7;
+  --n-tag-dev-bg: #efe9ff;
+  --n-tag-dev-ink: #6a3fd1;
+  --n-tag-oss-bg: #ffe9f0;
+  --n-tag-oss-ink: #b52a62;
+  --n-tag-tech-bg: #e6f6ea;
+  --n-tag-tech-ink: #1d7a3a;
+  --n-warn: #c97a00;
+  --n-warn-bg: #fff4de;
+  --n-warn-ink: #8a5300;
+  --n-danger-bg: #ffeceb;
+  --n-danger-ink: #c5271f;
+  --n-radius: 8px;
+  --n-radius-lg: 12px;
+  /* 页内阅读器：macOS 半透明磨砂窗口 */
+  --rd-overlay: rgba(18, 22, 34, 0.22);
+  --rd-overlay-blur: blur(5px) saturate(130%);
+  --rd-surface: rgba(255, 255, 255, 0.62);
+  --rd-head: rgba(255, 255, 255, 0.5);
+  --rd-border: rgba(255, 255, 255, 0.55);
+  --rd-ink: #1d1d1f;
+  --rd-ink-strong: #000000;
+  --rd-ink-muted: #6e6e73;
+  --rd-ink-faint: #86868b;
+  --rd-link: #007aff;
+  --rd-link-hover: #0066d6;
+  --rd-soft: rgba(120, 120, 128, 0.1);
+  --rd-code: rgba(120, 120, 128, 0.12);
+  --rd-track: rgba(120, 120, 128, 0.2);
+  --rd-shadow: 0 30px 80px rgba(0, 0, 0, 0.28), 0 4px 16px rgba(0, 0, 0, 0.1);
+  --rd-radius: 14px;
+  --rd-surface-blur: blur(28px) saturate(180%);
+  --rd-head-blur: blur(20px) saturate(180%);
 }
 
 /* Notion 官方暗色体系（非反色，降低纯黑/纯白对比） */
@@ -96,6 +225,8 @@
   --n-tag-ai-ink: #8cc3e8;
   --n-tag-dev-bg: #2d253c;
   --n-tag-dev-ink: #b9a3e0;
+  --n-tag-oss-bg: #3a252c;
+  --n-tag-oss-ink: #e6a8b8;
   --n-tag-tech-bg: #223026;
   --n-tag-tech-ink: #8fc79a;
   --n-warn: #d9a441;
@@ -105,4 +236,164 @@
   --n-danger-ink: #ff9b92;
   --n-radius: 6px;
   --n-radius-lg: 10px;
+  /* 页内阅读器：Notion 深色文档窗口 */
+  --rd-overlay: rgba(0, 0, 0, 0.68);
+  --rd-overlay-blur: blur(2px);
+  --rd-surface: #191919;
+  --rd-head: #1c1c1c;
+  --rd-border: #2f2f2f;
+  --rd-ink: #d4d4d4;
+  --rd-ink-strong: #f0f0ef;
+  --rd-ink-muted: #9b9b9b;
+  --rd-ink-faint: #8a8a8a;
+  --rd-link: #529cca;
+  --rd-link-hover: #6bb2dd;
+  --rd-soft: #252525;
+  --rd-code: #252525;
+  --rd-track: #343434;
+  --rd-shadow: 0 14px 44px rgba(0, 0, 0, 0.52), 0 2px 10px rgba(0, 0, 0, 0.32);
+  --rd-radius: 10px;
+  --rd-surface-blur: none;
+  --rd-head-blur: none;
+}
+
+/* macOS 暗色：暗色模式跟随 macOS 基底时启用（深色壁纸 + 深色磨砂玻璃） */
+:root[data-theme="dark"][data-dark-base="macos"] {
+  color-scheme: dark;
+  --n-canvas: #1c1c1e;
+  --n-sidebar: rgba(28, 28, 30, 0.55);
+  --n-surface: rgba(44, 44, 46, 0.55);
+  --n-callout: rgba(10, 132, 255, 0.2);
+  --n-hover: rgba(255, 255, 255, 0.08);
+  --n-active: rgba(255, 255, 255, 0.14);
+  --n-border: rgba(255, 255, 255, 0.12);
+  --n-border-strong: rgba(255, 255, 255, 0.22);
+  --n-ink: #f2f2f7;
+  --n-ink-strong: #ffffff;
+  --n-ink-muted: #a1a1a6;
+  --n-ink-faint: #86868b;
+  --n-accent: #0a84ff;
+  --n-accent-hover: #409cff;
+  --n-accent-soft: rgba(10, 132, 255, 0.22);
+  --n-accent-ink: #8ec5ff;
+  --n-success: #30d158;
+  --n-danger: #ff453a;
+  --n-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.3);
+  --n-overlay: rgba(0, 0, 0, 0.5);
+  --n-tag-ai-bg: rgba(10, 132, 255, 0.22);
+  --n-tag-ai-ink: #8ec5ff;
+  --n-tag-dev-bg: rgba(191, 90, 242, 0.22);
+  --n-tag-dev-ink: #d7a8ff;
+  --n-tag-oss-bg: rgba(255, 55, 95, 0.2);
+  --n-tag-oss-ink: #ff9db5;
+  --n-tag-tech-bg: rgba(48, 209, 88, 0.18);
+  --n-tag-tech-ink: #8ee6a8;
+  --n-warn: #ffd60a;
+  --n-warn-bg: rgba(255, 214, 10, 0.18);
+  --n-warn-ink: #ffe066;
+  --n-danger-bg: rgba(255, 69, 58, 0.2);
+  --n-danger-ink: #ff8a80;
+  --n-radius: 8px;
+  --n-radius-lg: 12px;
+  /* 阅读器：macOS 暗色磨砂窗口 */
+  --rd-overlay: rgba(0, 0, 0, 0.42);
+  --rd-overlay-blur: blur(5px) saturate(120%);
+  --rd-surface: rgba(38, 38, 42, 0.64);
+  --rd-head: rgba(48, 48, 54, 0.52);
+  --rd-border: rgba(255, 255, 255, 0.14);
+  --rd-ink: #ececf1;
+  --rd-ink-strong: #ffffff;
+  --rd-ink-muted: #a1a1a6;
+  --rd-ink-faint: #8e8e93;
+  --rd-link: #0a84ff;
+  --rd-link-hover: #409cff;
+  --rd-soft: rgba(255, 255, 255, 0.08);
+  --rd-code: rgba(255, 255, 255, 0.1);
+  --rd-track: rgba(255, 255, 255, 0.2);
+  --rd-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --rd-radius: 14px;
+  --rd-surface-blur: blur(28px) saturate(160%);
+  --rd-head-blur: blur(20px) saturate(160%);
+}
+
+/* AeroCore Pro（lovestu.com 实际应用风格）：浅灰画布 + 白色扁平卡片 + Element 蓝 #409eff */
+:root[data-theme="aero"] {
+  color-scheme: light;
+  --bg: #f5f7fa;
+  --bg-warm: #eef2f7;
+  --paper: #ffffff;
+  --paper-2: #f5f7fa;
+  --ink: #303133;
+  --muted: #606266;
+  --line: #ebeef5;
+  --line-strong: #dcdfe6;
+  --accent: #409eff;
+  --accent-soft: #ecf5ff;
+  --accent-2: #ff7a6b;
+  --danger: #f56c6c;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  --radius: 5px;
+  --radius-sm: 4px;
+  --t-canvas: #f5f7fa;
+  --t-surface: #ffffff;
+  --t-hairline: #ebeef5;
+  --t-ink: #303133;
+  --t-ink-faint: #909399;
+  --t-primary: #409eff;
+  --t-on-primary: #ffffff;
+  --t-radius-control: 5px;
+  --n-canvas: #f5f7fa;
+  --n-sidebar: #ffffff;
+  --n-surface: #ffffff;
+  --n-callout: #ecf5ff;
+  --n-hover: #f2f6fc;
+  --n-active: #e8f3ff;
+  --n-border: #ebeef5;
+  --n-border-strong: #dcdfe6;
+  --n-ink: #303133;
+  --n-ink-strong: #1f2329;
+  --n-ink-muted: #606266;
+  --n-ink-faint: #909399;
+  --n-accent: #409eff;
+  --n-accent-hover: #337ecc;
+  --n-accent-soft: #ecf5ff;
+  --n-accent-ink: #2b7fd6;
+  --n-success: #67c23a;
+  --n-danger: #f56c6c;
+  --n-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --n-overlay: rgba(0, 0, 0, 0.45);
+  --n-tag-ai-bg: #ecf5ff;
+  --n-tag-ai-ink: #409eff;
+  --n-tag-dev-bg: #f3f0ff;
+  --n-tag-dev-ink: #6f42c1;
+  --n-tag-oss-bg: #fef0f0;
+  --n-tag-oss-ink: #f56c6c;
+  --n-tag-tech-bg: #f0f9eb;
+  --n-tag-tech-ink: #529b2e;
+  --n-warn: #e6a23c;
+  --n-warn-bg: #fdf6ec;
+  --n-warn-ink: #b88230;
+  --n-danger-bg: #fef0f0;
+  --n-danger-ink: #f56c6c;
+  --n-radius: 5px;
+  --n-radius-lg: 5px;
+  /* 阅读器：AeroCore 白色扁平弹层 */
+  --rd-overlay: rgba(0, 0, 0, 0.45);
+  --rd-overlay-blur: blur(4px);
+  --rd-surface: #ffffff;
+  --rd-head: #ffffff;
+  --rd-border: #ebeef5;
+  --rd-ink: #303133;
+  --rd-ink-strong: #1f2329;
+  --rd-ink-muted: #606266;
+  --rd-ink-faint: #909399;
+  --rd-link: #409eff;
+  --rd-link-hover: #337ecc;
+  --rd-soft: #f5f7fa;
+  --rd-code: #f5f7fa;
+  --rd-track: #ebeef5;
+  --rd-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --rd-radius: 6px;
+  --rd-surface-blur: none;
+  --rd-head-blur: none;
 }

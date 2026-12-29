@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useNews } from '../../composables/useNews'
+import { isBoilerplateSummary } from '../../utils/news'
 
 const {
   news,
@@ -34,7 +35,7 @@ onMounted(() => {
         </span>
         <div>
           <h2 class="panel-title">热点资讯</h2>
-          <p class="panel-sub">过去 24–48 小时 · 科技 / AI / 开发</p>
+          <p class="panel-sub">过去 24–48 小时 · 科技 / AI / 开发 / 开源</p>
         </div>
       </div>
       <div class="news-head-actions">
@@ -58,6 +59,9 @@ onMounted(() => {
       </button>
       <button class="filter-pill" :class="{ active: newsFilter === 'dev' }" @click="newsFilter = 'dev'">
         <span class="filter-dot dot-dev" aria-hidden="true"></span>开发 <span class="filter-count">{{ newsCounts.dev }}</span>
+      </button>
+      <button class="filter-pill" :class="{ active: newsFilter === 'oss' }" @click="newsFilter = 'oss'">
+        <span class="filter-dot dot-oss" aria-hidden="true"></span>开源 <span class="filter-count">{{ newsCounts.oss }}</span>
       </button>
       <button class="filter-pill" :class="{ active: newsFilter === 'tech' }" @click="newsFilter = 'tech'">
         <span class="filter-dot dot-tech" aria-hidden="true"></span>科技 <span class="filter-count">{{ newsCounts.tech }}</span>
@@ -86,7 +90,7 @@ onMounted(() => {
           <button class="news-link" type="button" @click="openArticle(item)">
             <div class="news-main">
               <p class="news-title">{{ item.title }}</p>
-              <p v-if="item.summary" class="news-summary">{{ item.summary }}</p>
+              <p v-if="item.summary && !isBoilerplateSummary(item.summary)" class="news-summary">{{ item.summary }}</p>
               <div class="news-meta">
                 <span class="news-tag" :class="'tag-' + item.category">{{ categoryLabel(item.category) }}</span>
                 <span class="news-source">{{ item.sourceLabel }}</span>
@@ -95,12 +99,19 @@ onMounted(() => {
                 <span class="news-read-hint">页内阅读</span>
               </div>
             </div>
-            <span class="news-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
           </button>
+          <a
+            class="news-arrow news-origin"
+            :href="item.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="打开原网页"
+            aria-label="打开原网页"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 17L17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
         </li>
       </ul>
 
@@ -109,7 +120,7 @@ onMounted(() => {
         <p class="news-empty-desc">这个分类下暂时没有 48 小时内的热点。</p>
       </div>
     </div>
-    <p class="news-footnote">数据来源：IT之家 / InfoQ / 少数派 / OSCHINA / 奇客Solidot · 48 小时内 · 点击可在页内阅读全文</p>
+    <p class="news-footnote">数据来源：IT之家 / InfoQ / 少数派 / OSCHINA / 奇客Solidot / GitHub Blog / OpenSource.org · 48 小时内 · 点击条目页内阅读全文，点击 ↗ 打开原网页</p>
   </section>
 </template>
 
@@ -184,6 +195,7 @@ onMounted(() => {
 }
 .dot-ai { background: #7aa6c2; }
 .dot-dev { background: #8aa87a; }
+.dot-oss { background: #c48a9b; }
 .dot-tech { background: #d09b73; }
 
 .news-body {
@@ -198,6 +210,7 @@ onMounted(() => {
   gap: 0 20px;
 }
 .news-item {
+  position: relative;
   min-width: 0;
   border-bottom: 1px solid #efe8de;
 }
@@ -287,6 +300,11 @@ onMounted(() => {
   background: #f1f6ee;
   border-color: #dfe9d8;
 }
+.tag-oss {
+  color: #8f4a5e;
+  background: #fbf0f3;
+  border-color: #f0dbe2;
+}
 .tag-tech {
   color: #a06a4a;
   background: #f9f3ee;
@@ -303,14 +321,34 @@ onMounted(() => {
   color: #848a86;
 }
 .news-arrow {
+  position: absolute;
+  right: 6px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
   color: #b7bcba;
-  flex-shrink: 0;
-  margin-top: 2px;
+  text-decoration: none;
   transition: all 160ms ease;
 }
-.news-link:hover .news-arrow {
+.news-item:hover .news-arrow,
+.news-arrow:focus-visible {
   color: #7f968a;
   transform: translate(1px, -1px);
+}
+.news-arrow:hover {
+  background: #edf3f0;
+  color: #3f6a5a;
+}
+.news-origin {
+  opacity: 0.45;
+}
+.news-item:hover .news-origin,
+.news-origin:focus-visible {
+  opacity: 1;
 }
 
 .news-footnote {

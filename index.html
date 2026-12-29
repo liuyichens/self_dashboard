@@ -5,13 +5,17 @@
     <script>
       try {
         var t = JSON.parse(localStorage.getItem('dashboard.theme.v1'))
+        var base = JSON.parse(localStorage.getItem('dashboard.themeDarkBase.v1'))
         if (t === 'auto') {
           t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'notion'
         }
-        document.documentElement.dataset.theme =
-          t === 'warm' || t === 'dark' ? t : 'notion'
+        if (t !== 'macos' && t !== 'aero' && t !== 'warm' && t !== 'dark') t = 'notion'
+        if (!base) base = t === 'macos' ? 'macos' : 'notion'
+        document.documentElement.dataset.theme = t
+        document.documentElement.dataset.darkBase = base === 'macos' ? 'macos' : 'notion'
       } catch (e) {
         document.documentElement.dataset.theme = 'notion'
+        document.documentElement.dataset.darkBase = 'notion'
       }
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

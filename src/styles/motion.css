@@ -1,0 +1,139 @@
+/* =========================================================
+   Motion & micro-interactions
+   统一所有主题下的动效节奏（由 tokens.css 的 --ease-* / --dur-* 驱动）。
+   选择器带 html[data-theme] 前缀，确保覆盖组件 scoped 样式。
+   ========================================================= */
+
+html[data-theme] {
+  scroll-behavior: smooth;
+}
+
+/* 按钮 / 控件：柔和过渡 + 按压缩放反馈 */
+html[data-theme] .btn-primary,
+html[data-theme] .btn-ghost,
+html[data-theme] .btn-ghost-small,
+html[data-theme] .btn-sm,
+html[data-theme] .icon-btn,
+html[data-theme] .filter-pill,
+html[data-theme] .theme-switch button,
+html[data-theme] .sidebar-link,
+html[data-theme] .back-top {
+  transition-property: background-color, background, color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+html[data-theme] .btn-primary:active:not(:disabled),
+html[data-theme] .btn-ghost:active:not(:disabled),
+html[data-theme] .btn-ghost-small:active:not(:disabled),
+html[data-theme] .icon-btn:active,
+html[data-theme] .filter-pill:active,
+html[data-theme] .theme-switch button:active,
+html[data-theme] .back-top:active {
+  transform: scale(0.96);
+  transition-duration: 80ms;
+}
+
+/* 输入框：聚焦描边与阴影渐进 */
+html[data-theme] .text-input,
+html[data-theme] .text-input-sm,
+html[data-theme] .notes-area {
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+
+/* 列表 / 卡片：悬停淡入 + 轻微位移 */
+html[data-theme] .news-link,
+html[data-theme] .weekly-link {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+html[data-theme] .news-link:active,
+html[data-theme] .weekly-link:active {
+  transform: scale(0.995);
+  transition-duration: 80ms;
+}
+html[data-theme] .news-title,
+html[data-theme] .weekly-title,
+html[data-theme] .news-read-hint,
+html[data-theme] .weekly-read-hint,
+html[data-theme] .news-arrow,
+html[data-theme] .weekly-arrow,
+html[data-theme] .news-origin,
+html[data-theme] .weekly-origin {
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+html[data-theme] .todo-item {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+html[data-theme] .todo-check-ui {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+html[data-theme] .todo-check-ui svg {
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
+}
+html[data-theme] .todo-check:active .todo-check-ui {
+  transform: scale(0.9);
+}
+html[data-theme] .todo-text {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+html[data-theme] .link-card {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+html[data-theme] .link-card:hover {
+  transform: translateY(-2px);
+}
+html[data-theme] .link-card:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 进度条：宽度变化更顺滑 */
+html[data-theme] .progress-bar {
+  transition: width var(--dur-slow) var(--ease-out);
+}
+html[data-theme] .pomo-progress-bar {
+  transition: width 400ms linear;
+}
+
+/* 导航定位到区块时留出标题栏空间 */
+html[data-theme] .panel {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] {
+    scroll-behavior: auto;
+  }
+  html[data-theme] *,
+  html[data-theme] *::before,
+  html[data-theme] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

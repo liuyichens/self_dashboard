@@ -1,6 +1,6 @@
 /* =========================================================
-   Notion Workspace — light & dark
-   原版暖色保留 App.vue 基础样式；本文件仅在 notion / dark 下生效
+   Notion Workspace — light & dark (+ macOS 结构层)
+   原版暖色保留 App.vue 基础样式；本文件在 notion / dark / macos 下生效
    ========================================================= */
 
 /* 仅 Notion 工作区使用的结构元素，在暖色主题下隐藏 */
@@ -10,7 +10,7 @@
   display: none;
 }
 
-:is(html[data-theme="notion"], html[data-theme="dark"]) body {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) body {
   font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14px;
   background: var(--n-canvas);
@@ -18,48 +18,49 @@
   line-height: 1.55;
 }
 
-:is(html[data-theme="notion"], html[data-theme="dark"]) ::selection {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) ::selection {
   background: var(--n-accent-soft);
   color: var(--n-accent-ink);
 }
 
-:is(html[data-theme="notion"], html[data-theme="dark"]) button:focus-visible,
-:is(html[data-theme="notion"], html[data-theme="dark"]) a:focus-visible {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) button:focus-visible,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) a:focus-visible {
   outline: 2px solid var(--n-accent);
   outline-offset: 2px;
 }
 
 /* ---------- Shell ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .page {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .page {
   display: flex;
   align-items: stretch;
   min-height: 100vh;
   background: var(--n-canvas);
   overflow: visible;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .ambient {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .ambient {
   display: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .shell {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .shell {
+  --shell-pad-x: clamp(28px, 5vw, 88px);
   position: relative;
   z-index: 1;
   margin: 0 0 0 232px;
-  padding: 0 clamp(28px, 5vw, 88px) 80px;
+  padding: 0 var(--shell-pad-x) 80px;
   max-width: none;
   min-width: 0;
   flex: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .topbar,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .hero,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .grid,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .footer {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .topbar,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .hero,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .grid,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .footer {
   max-width: 920px;
   margin-left: auto;
   margin-right: auto;
 }
 
 /* ---------- Sidebar ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .sidebar {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .sidebar {
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -153,7 +154,7 @@
 }
 
 /* ---------- Breadcrumb topbar ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .topbar {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .topbar {
   align-items: center;
   min-height: 45px;
   padding: 8px 0;
@@ -161,15 +162,23 @@
   border-bottom: 1px solid var(--n-border);
   gap: 12px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .brand {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .brand {
   gap: 8px;
   min-width: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-mark {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .brand-mark {
   display: none;
 }
 /* 顶栏主题切换器：三套主题固定同一位置 */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .theme-switch {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -178,7 +187,7 @@
   border: 0;
   border-radius: var(--n-radius);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .theme-switch button {
   height: 24px;
   padding: 0 10px;
   border: 0;
@@ -190,10 +199,10 @@
   line-height: 1.4;
   transition: background 120ms ease, color 120ms ease;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .theme-switch button:hover {
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button[aria-pressed="true"] {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .theme-switch button[aria-pressed="true"] {
   background: var(--n-canvas);
   color: var(--n-ink-strong);
   box-shadow: 0 1px 2px rgba(15, 15, 15, 0.1);
@@ -201,34 +210,34 @@
 :is(html[data-theme="dark"]) .theme-switch button[aria-pressed="true"] {
   background: var(--n-active);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-name {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .brand-name {
   flex-direction: row;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-title {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .brand-title {
   font-size: 13px;
   font-weight: 500;
   color: var(--n-ink);
   letter-spacing: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-title::before {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .brand-title::before {
   content: "个人空间 / ";
   color: var(--n-ink-faint);
   font-weight: 400;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .brand-sub {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .brand-sub {
   font-size: 12px;
   color: var(--n-ink-faint);
   letter-spacing: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .topbar-right {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .topbar-right {
   display: flex;
   align-items: center;
   padding-top: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .date-pill {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .date-pill {
   padding: 0;
   background: transparent;
   border: 0;
@@ -238,22 +247,22 @@
   color: var(--n-ink-muted);
   white-space: nowrap;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .date-dot {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .date-dot {
   background: var(--n-accent);
 }
 
 /* ---------- Page header ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .hero {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .hero {
   align-items: flex-start;
   gap: 24px;
   padding: 40px 0 30px;
   margin-bottom: 0;
   border-bottom: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .hero-main {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .hero-main {
   flex: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .page-icon {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .page-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -262,7 +271,7 @@
   margin-bottom: 18px;
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .greeting-eyebrow {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .greeting-eyebrow {
   margin: 0 0 6px;
   font-size: 12px;
   font-weight: 600;
@@ -270,25 +279,25 @@
   color: var(--n-accent);
   text-transform: uppercase;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .greeting {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .greeting {
   font-size: 38px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--n-ink-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .greeting-name {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .greeting-name {
   color: var(--n-ink-muted);
   font-weight: 500;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .hero-note {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .hero-note {
   margin: 12px 0 0;
   font-size: 14px;
   line-height: 1.65;
   color: var(--n-ink-muted);
   max-width: 600px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .hero-clock {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .hero-clock {
   display: grid;
   grid-template-columns: auto auto;
   column-gap: 10px;
@@ -299,29 +308,29 @@
   text-align: left;
   flex-shrink: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-glyph {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .clock-glyph {
   display: block;
   grid-row: 1 / span 2;
   color: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-time {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .clock-time {
   justify-content: flex-start;
   gap: 4px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-hhmm {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .clock-hhmm {
   font-size: 22px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--n-ink-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-sec {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .clock-sec {
   font-size: 13px;
   font-weight: 400;
   color: var(--n-ink-muted);
   min-width: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .clock-caption {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .clock-caption {
   margin: 0;
   font-size: 11px;
   letter-spacing: 0;
@@ -330,14 +339,14 @@
 }
 
 /* ---------- Block layout (no cards) ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .grid {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .grid {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0;
   padding-top: 12px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel {
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--n-border);
@@ -347,22 +356,23 @@
   min-height: 0;
   scroll-margin-top: 24px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel:last-child {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel:last-child {
   border-bottom: 0;
   padding-bottom: 16px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-todo    { order: 1; }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary { order: 2; }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-notes   { order: 3; }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-links   { order: 4; }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-news    { order: 5; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-todo    { order: 1; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-summary { order: 2; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-notes   { order: 3; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-links   { order: 4; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-news    { order: 5; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-weekly  { order: 6; }
 
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-head {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-head {
   align-items: center;
   margin-bottom: 14px;
   position: relative;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-head::before {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-head::before {
   content: "⋮⋮";
   position: absolute;
   left: -30px;
@@ -376,38 +386,39 @@
   pointer-events: none;
   user-select: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel:hover > .panel-head::before {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel:hover > .panel-head::before {
   opacity: 0.85;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-title-wrap {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-title-wrap {
   align-items: center;
   gap: 10px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-todo,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-links,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-notes,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-news,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-icon-summary {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-icon,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-icon-todo,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-icon-links,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-icon-notes,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-icon-news,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-icon-weekly,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-icon-summary {
   width: 24px;
   height: 24px;
   background: transparent;
   color: var(--n-ink-muted);
   border-radius: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-title {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-title {
   font-size: 22px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--n-ink-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-sub {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-sub {
   margin: 2px 0 0;
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .meta-badge {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .meta-badge {
   padding: 3px 8px;
   background: var(--n-surface);
   border: 0;
@@ -417,7 +428,7 @@
 }
 
 /* ---------- Controls ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-primary {
   height: 32px;
   padding: 0 12px;
   background: var(--n-accent);
@@ -428,21 +439,21 @@
   font-size: 13px;
   font-weight: 500;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary:hover:not(:disabled) {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-primary:hover:not(:disabled) {
   background: var(--n-accent-hover);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary:active:not(:disabled) {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-primary:active:not(:disabled) {
   transform: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-primary:disabled {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-primary:disabled {
   background: var(--n-active);
   color: var(--n-ink-faint);
   opacity: 1;
   cursor: not-allowed;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost-small,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-sm {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-ghost,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-ghost-small,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-sm {
   height: 28px;
   padding: 0 8px;
   background: transparent;
@@ -453,17 +464,17 @@
   font-size: 13px;
   font-weight: 400;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost:hover:not(:disabled),
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost-small:hover:not(:disabled) {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-ghost:hover:not(:disabled),
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-ghost-small:hover:not(:disabled) {
   background: var(--n-hover);
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .btn-ghost-icon {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .btn-ghost-icon {
   color: var(--n-accent);
   font-size: 15px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input-sm {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .text-input,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .text-input-sm {
   height: 34px;
   padding: 0 10px;
   background: var(--n-surface);
@@ -473,72 +484,72 @@
   color: var(--n-ink);
   font-size: 14px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input::placeholder,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area::placeholder {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .text-input::placeholder,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .notes-area::placeholder {
   color: var(--n-ink-faint);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .text-input:hover {
   border-color: var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input:focus,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .text-input-sm:focus {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .text-input:focus,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .text-input-sm:focus {
   background: var(--n-canvas);
   border-color: var(--n-accent);
   box-shadow: 0 0 0 3px var(--n-accent-soft);
   outline: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .input-icon {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .input-icon {
   left: 10px;
   color: var(--n-ink-faint);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .field-label {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .field-label {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .form-error {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .form-error {
   font-size: 12px;
   color: var(--n-danger);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .icon-btn {
   width: 28px;
   height: 28px;
   color: var(--n-ink-faint);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .icon-btn:hover {
   background: var(--n-hover);
   color: var(--n-ink);
 }
 
 /* ---------- Todo (Notion to-do blocks) ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-input-row {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-input-row {
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-input-row .text-input {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-input-row .text-input {
   padding-left: 34px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-list {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-list {
   min-height: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-list.is-empty {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-list.is-empty {
   min-height: 120px;
   background: var(--n-surface);
   border-radius: var(--n-radius);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item {
   min-height: 36px;
   padding: 6px 4px;
   border-bottom-color: var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item:hover {
   background: var(--n-hover);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-check {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-check {
   align-items: flex-start;
   gap: 10px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-check-ui {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-check-ui {
   width: 16px;
   height: 16px;
   margin-top: 3px;
@@ -546,10 +557,10 @@
   border-radius: 3px;
   background: var(--n-canvas);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-check:hover .todo-check-ui {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-check:hover .todo-check-ui {
   border-color: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-checkbox:checked + .todo-check-ui {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-checkbox:checked + .todo-check-ui {
   background: var(--n-accent);
   border-color: var(--n-accent);
   color: #ffffff;
@@ -557,70 +568,70 @@
 :is(html[data-theme="dark"]) .todo-checkbox:checked + .todo-check-ui {
   color: var(--n-canvas);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-text {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-text {
   font-size: 14px;
   line-height: 1.6;
   color: var(--n-ink);
   padding-top: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.done .todo-text {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item.done .todo-text {
   color: var(--n-ink-faint);
   text-decoration-color: var(--n-border-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-delete {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-delete {
   opacity: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item:hover .todo-delete,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-delete:focus-visible {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item:hover .todo-delete,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-delete:focus-visible {
   opacity: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-footer {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-footer {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-hint {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-hint {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-illu svg circle {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .empty-illu svg circle {
   fill: var(--n-surface);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-illu svg path {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .empty-illu svg path {
   stroke: var(--n-border-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-title {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .empty-title {
   font-size: 15px;
   font-weight: 600;
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .empty-desc {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .empty-desc {
   font-size: 13px;
   color: var(--n-ink-muted);
 }
 
 /* ---------- Todo enhancements: drag, priority, due date ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item {
   min-height: 38px;
   padding: 5px 4px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-drag {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-drag {
   width: 20px;
   height: 28px;
   color: var(--n-ink-faint);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item:hover .todo-drag,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-drag:focus-visible {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item:hover .todo-drag,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-drag:focus-visible {
   opacity: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.is-dragging {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item.is-dragging {
   opacity: 0.4;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.drop-before::before,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-item.drop-after::after {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item.drop-before::before,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-item.drop-after::after {
   background: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-due {
   padding: 1px 7px;
   border-radius: 4px;
   background: var(--n-surface);
@@ -628,33 +639,33 @@
   font-size: 12px;
   line-height: 1.65;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due.today {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-due.today {
   background: var(--n-accent-soft);
   color: var(--n-accent-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due.soon {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-due.soon {
   background: var(--n-warn-bg);
   color: var(--n-warn-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-due.overdue {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-due.overdue {
   background: var(--n-danger-bg);
   color: var(--n-danger-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-high { color: var(--n-danger); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-medium { color: var(--n-warn); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-low { color: var(--n-accent); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag.p-none { color: var(--n-ink-faint); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-date-set.set { color: var(--n-ink-muted); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn.todo-focus:hover,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn.todo-focus.active {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-flag.p-high { color: var(--n-danger); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-flag.p-medium { color: var(--n-warn); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-flag.p-low { color: var(--n-accent); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-flag.p-none { color: var(--n-ink-faint); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-date-set.set { color: var(--n-ink-muted); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .icon-btn.todo-focus:hover,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .icon-btn.todo-focus.active {
   color: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .icon-btn.todo-focus:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .icon-btn.todo-focus:hover {
   background: var(--n-hover);
 }
 
 /* ---------- Pomodoro ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-bar {
   gap: 10px 14px;
   margin-bottom: 14px;
   padding: 12px 14px 15px;
@@ -662,112 +673,112 @@
   border: 0;
   border-radius: var(--n-radius);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-dot {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-dot {
   background: var(--n-accent);
   box-shadow: 0 0 0 4px var(--n-accent-soft);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-bar.pomo-break {
   background: var(--n-surface);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-dot {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-bar.pomo-break .pomo-dot {
   background: var(--n-warn);
   box-shadow: 0 0 0 4px var(--n-warn-bg);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-label {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-label {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-label {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-bar.pomo-break .pomo-label {
   color: var(--n-warn-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-task {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-task {
   font-size: 13px;
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-clock {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-clock {
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--n-ink-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-progress {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-progress {
   height: 3px;
   background: var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-progress-bar {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-progress-bar {
   background: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-progress {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-bar.pomo-break .pomo-progress {
   background: var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .pomo-bar.pomo-break .pomo-progress-bar {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .pomo-bar.pomo-break .pomo-progress-bar {
   background: var(--n-warn);
 }
 
 /* ---------- Todo history ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .todo-history {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-history {
   margin-top: 14px;
   padding-top: 0;
   border-top: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-date {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-date {
   margin: 10px 0 2px;
   font-size: 12px;
   font-weight: 500;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-count {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-count {
   color: var(--n-ink-faint);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-item {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-item {
   padding: 4px 6px;
   border-radius: var(--n-radius);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-item:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-item:hover {
   background: var(--n-hover);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-flag {
   background: var(--n-border-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-high { background: var(--n-danger); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-medium { background: var(--n-warn); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-low { background: var(--n-accent); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-flag.p-none { background: var(--n-border-strong); }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-text {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-flag.p-high { background: var(--n-danger); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-flag.p-medium { background: var(--n-warn); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-flag.p-low { background: var(--n-accent); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-flag.p-none { background: var(--n-border-strong); }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-text {
   font-size: 13px;
   color: var(--n-ink-faint);
   text-decoration-color: var(--n-border-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-btn {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-btn {
   width: 26px;
   height: 26px;
   opacity: 0.6;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .history-item:hover .history-btn {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-item:hover .history-btn {
   opacity: 1;
 }
 
 /* ---------- Summary (Notion callout + quote) ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-summary {
   padding: 20px 24px;
   background: var(--n-callout);
   border: 0;
   border-radius: var(--n-radius);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary .panel-head {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-summary .panel-head {
   margin-bottom: 14px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .panel-summary .panel-head::before {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-summary .panel-head::before {
   display: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .summary-grid {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .summary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-card {
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -775,43 +786,43 @@
   padding: 0 14px 0 0;
   border-right: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card:nth-child(4) {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-card:nth-child(4) {
   border-right: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-label {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-label {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-value {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-value {
   margin: 4px 0;
   align-items: baseline;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-num {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-num {
   font-size: 26px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--n-ink-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-denom {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-denom {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .progress-track {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .progress-track {
   height: 4px;
   background: var(--n-border);
   border-radius: 2px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .progress-bar {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .progress-bar {
   background: var(--n-accent);
   border-radius: 2px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-hint,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .muted-hint {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-hint,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .muted-hint {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card-quote {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-card-quote {
   grid-column: 1 / -1;
   margin-top: 14px;
   padding: 12px 0 0 14px;
@@ -819,73 +830,73 @@
   border-top: 1px solid var(--n-border);
   border-left: 3px solid var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .quote-text {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .quote-text {
   font-size: 14px;
   line-height: 1.65;
   color: var(--n-ink);
 }
 
 /* ---------- Notes (Notion callout block) ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .save-indicator {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .save-indicator {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .save-dot {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .save-dot {
   background: var(--n-success);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .save-indicator.saving .save-dot {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .save-indicator.saving .save-dot {
   background: var(--n-border-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-wrap {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .notes-wrap {
   background: var(--n-surface);
   border: 0;
   border-radius: var(--n-radius);
   box-shadow: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .notes-area {
   background: transparent;
   color: var(--n-ink);
   font-size: 14px;
   line-height: 1.75;
   padding: 16px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .notes-area:hover {
   background: transparent;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-area:focus {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .notes-area:focus {
   background: var(--n-canvas);
   box-shadow: inset 0 0 0 1px var(--n-accent), 0 0 0 3px var(--n-accent-soft);
   outline: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-footer {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .notes-footer {
   border-top-color: var(--n-border);
   padding: 6px 12px 6px 16px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .notes-count {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .notes-count {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
 
 /* ---------- Quick links (Notion bookmark rows) ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-form {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-form {
   background: var(--n-surface);
   border: 0;
   border-radius: var(--n-radius);
   padding: 14px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .links-grid {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .links-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px 20px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-card {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-card {
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--n-border);
   border-radius: 0;
   box-shadow: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-main {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-main {
   gap: 10px;
   padding: 8px 28px 8px 6px;
   border: 0;
@@ -894,14 +905,14 @@
   transform: none;
   box-shadow: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-main:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-main:hover {
   background: var(--n-hover);
   border: 0;
   border-radius: var(--n-radius);
   transform: none;
   box-shadow: none;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-favicon {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-favicon {
   width: 28px;
   height: 28px;
   background-color: var(--n-active) !important;
@@ -912,25 +923,25 @@
   font-size: 12px;
   font-weight: 600;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-name {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-name {
   font-size: 14px;
   font-weight: 500;
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-host {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-host {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-arrow,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-card:hover .link-arrow {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-arrow,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-card:hover .link-arrow {
   opacity: 0;
   color: var(--n-ink-muted);
   transition: opacity 140ms ease;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-main:hover .link-arrow {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-main:hover .link-arrow {
   opacity: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-remove {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-remove {
   top: 6px;
   right: 2px;
   width: 26px;
@@ -938,11 +949,11 @@
   background: transparent;
   opacity: 0;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-card:hover .link-remove,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .link-remove:focus-visible {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-card:hover .link-remove,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-remove:focus-visible {
   opacity: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .links-empty {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .links-empty {
   margin: 0;
   padding: 18px;
   background: var(--n-surface);
@@ -954,18 +965,18 @@
 }
 
 /* ---------- News (Notion database list) ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-updated {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-updated {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-filters {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-filters {
   display: flex;
   align-items: center;
   gap: 2px;
   margin-bottom: 0;
   border-bottom: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .filter-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -980,53 +991,54 @@
   font-size: 13px;
   font-weight: 500;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .filter-pill:hover {
   background: var(--n-hover);
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill.active {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .filter-pill.active {
   background: transparent;
   border-bottom-color: var(--n-accent);
   color: var(--n-ink-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-count {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .filter-count {
   font-size: 12px;
   color: var(--n-ink-faint);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-dot,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .dot-ai,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .dot-dev,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .dot-tech {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .filter-dot,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .dot-ai,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .dot-dev,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .dot-oss,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .dot-tech {
   background: var(--n-border-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .filter-pill.active .filter-dot {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .filter-pill.active .filter-dot {
   background: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-list {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-list {
   display: block;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-item {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-item {
   border-bottom: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-link {
   align-items: flex-start;
   gap: 12px;
   padding: 12px 8px;
   border-radius: var(--n-radius);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-link:hover {
   background: var(--n-hover);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-title {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-title {
   font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover .news-title {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-link:hover .news-title {
   color: var(--n-accent);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-summary {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-summary {
   font-size: 13px;
   line-height: 1.55;
   color: var(--n-ink-muted);
@@ -1035,168 +1047,268 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-meta {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-meta {
   margin-top: 6px;
   gap: 8px;
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-tag {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-tag {
   padding: 1px 7px;
   border: 0;
   border-radius: 3px;
   font-size: 11px;
   font-weight: 600;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .tag-ai {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .tag-ai {
   background: var(--n-tag-ai-bg);
   color: var(--n-tag-ai-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .tag-dev {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .tag-dev {
   background: var(--n-tag-dev-bg);
   color: var(--n-tag-dev-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .tag-tech {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .tag-oss {
+  background: var(--n-tag-oss-bg);
+  color: var(--n-tag-oss-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .tag-tech {
   background: var(--n-tag-tech-bg);
   color: var(--n-tag-tech-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-source,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-dot-sep,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-time,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-read-hint {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-source,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-dot-sep,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-time,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-read-hint {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-read-hint {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-read-hint {
   opacity: 0;
   color: var(--n-accent);
   transition: opacity 140ms ease;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover .news-read-hint,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:focus-visible .news-read-hint {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-link:hover .news-read-hint,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-link:focus-visible .news-read-hint {
   opacity: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-arrow {
-  margin-top: 2px;
-  opacity: 0;
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-arrow {
+  opacity: 0.45;
   color: var(--n-ink-faint);
-  transition: opacity 140ms ease;
+  transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-link:hover .news-arrow {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-item:hover .news-arrow,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-arrow:focus-visible {
   opacity: 1;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-footnote {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-arrow:hover {
+  background: var(--n-hover);
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-footnote {
   margin-top: 10px;
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-empty-title {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-empty-title {
   font-size: 15px;
   font-weight: 600;
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-empty-desc {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-empty-desc {
   font-size: 13px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .news-loading-text {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-loading-text {
   font-size: 13px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .sk-line {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .sk-line {
   background: var(--n-hover);
 }
 
+/* ---------- Weekly news digest ---------- */
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-updated {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-stats {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-stat {
+  background: var(--n-surface);
+  border: 0;
+  border-radius: var(--n-radius);
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-stat strong {
+  color: var(--n-ink-strong);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-stat-wide {
+  background: transparent;
+  padding-left: 4px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-list {
+  display: block;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-item {
+  border-bottom: 1px solid var(--n-border);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-link {
+  gap: 12px;
+  padding: 12px 8px;
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-link:hover {
+  background: var(--n-hover);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-rank {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--n-surface);
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-rank.top {
+  background: var(--n-accent);
+  color: #fff;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-link:hover .weekly-title {
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-summary {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-meta {
+  margin-top: 6px;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-tag {
+  padding: 1px 7px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-source,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-sep,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-date,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-read-hint {
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-read-hint {
+  opacity: 0;
+  color: var(--n-accent);
+  transition: opacity 140ms ease;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-link:hover .weekly-read-hint,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-link:focus-visible .weekly-read-hint {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-arrow {
+  opacity: 0.45;
+  color: var(--n-ink-faint);
+  transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-item:hover .weekly-arrow,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-arrow:focus-visible {
+  opacity: 1;
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-arrow:hover {
+  background: var(--n-hover);
+  color: var(--n-accent);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-footnote {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-empty {
+  background: var(--n-surface);
+  border: 1px dashed var(--n-border);
+  border-radius: var(--n-radius);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--n-ink);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-empty-desc {
+  font-size: 13px;
+  color: var(--n-ink-muted);
+}
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-loading-text {
+  font-size: 13px;
+  color: var(--n-ink-muted);
+}
+
 /* ---------- Footer ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .footer {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .footer {
   flex-wrap: wrap;
   margin-top: 0;
   padding: 20px 0 0;
   border-top: 1px solid var(--n-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-brand {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .footer-brand {
   font-size: 12px;
   font-weight: 600;
   color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-muted,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-right {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .footer-muted,
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .footer-right {
   font-size: 12px;
   color: var(--n-ink-muted);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .footer-action {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .footer-action {
   gap: 5px;
   font-size: 12px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .backup-msg {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .backup-msg {
   margin-right: 6px;
   font-size: 12px;
   color: var(--n-accent);
 }
 
-/* ---------- In-page reader ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-overlay {
-  background: var(--n-overlay);
+/* ---------- In-page reader ----------
+   各主题的颜色/材质由 tokens.css 的 --rd-* 令牌决定，此处只做排版微调，
+   使 Notion（扁平文档）、暗色、macOS（磨砂玻璃）与原版暖色各有独立观感。 */
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .reader-dialog {
+  font-family: inherit;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-dialog {
-  background: var(--n-canvas);
-  border: 1px solid var(--n-border);
-  border-radius: var(--n-radius-lg);
-  box-shadow: var(--n-shadow);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-eyebrow {
-  font-size: 12px;
-  color: var(--n-ink-muted);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-title {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .reader-title {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.35;
-  color: var(--n-ink-strong);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-close:hover {
-  background: var(--n-hover);
-  color: var(--n-ink-strong);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .reader-content {
   font-size: 15px;
   line-height: 1.78;
-  color: var(--n-ink);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content :deep(a) {
-  color: var(--n-accent);
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .reader-content :deep(table),
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .reader-content :deep(td),
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .reader-content :deep(th) {
+  border-color: var(--rd-border);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content :deep(blockquote) {
-  border-left-color: var(--n-accent);
-  background: var(--n-surface);
-  color: var(--n-ink-muted);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-content :deep(pre) {
-  background: var(--n-surface);
-  color: var(--n-ink);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-state-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--n-ink-strong);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-state-desc,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-fallback-summary,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-foot-note,
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-origin {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .reader-foot-note {
   font-size: 12px;
-  color: var(--n-ink-muted);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-origin:hover {
-  color: var(--n-accent);
-}
-:is(html[data-theme="notion"], html[data-theme="dark"]) .reader-spinner {
-  border-top-color: var(--n-accent);
 }
 
 /* ---------- Back to top ---------- */
-:is(html[data-theme="notion"], html[data-theme="dark"]) .back-top {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .back-top {
   right: 28px;
   bottom: 28px;
   height: 32px;
@@ -1212,7 +1324,7 @@
   backdrop-filter: none;
   transition: background 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .back-top:hover {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .back-top:hover {
   background: var(--n-hover);
   border-color: var(--n-border-strong);
   color: var(--n-ink-strong);
@@ -1225,12 +1337,12 @@
 :is(html[data-theme="dark"]) .back-top:hover {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
-:is(html[data-theme="notion"], html[data-theme="dark"]) .back-top:focus-visible {
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .back-top:focus-visible {
   outline: 2px solid var(--n-accent);
   outline-offset: 2px;
 }
 @media (max-width: 640px) {
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .back-top {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .back-top {
     right: 16px;
     bottom: 16px;
     height: 40px;
@@ -1240,15 +1352,15 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .panel-head::before {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-head::before {
     display: none;
   }
 }
 @media (max-width: 900px) {
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .page {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .page {
     flex-direction: column;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .sidebar {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .sidebar {
     position: relative;
     inset: auto;
     width: 100%;
@@ -1287,68 +1399,71 @@
   .sidebar-note {
     display: none;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .shell {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .shell {
     margin-left: 0;
     padding: 0 24px 64px;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .links-grid {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .links-grid {
     grid-template-columns: 1fr;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .summary-grid {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .summary-grid {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-card {
     border-right: 0;
     padding: 0;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .stat-card-quote {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .stat-card-quote {
     margin-top: 0;
     padding-top: 14px;
   }
 }
 @media (max-width: 640px) {
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .shell {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .shell {
+    --shell-pad-x: 16px;
     padding: 0 16px 48px;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .topbar {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .topbar {
     flex-wrap: wrap;
     gap: 4px 12px;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .brand-sub {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .brand-sub {
     display: none;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .hero {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .hero {
     flex-direction: column;
     gap: 16px;
     padding: 28px 0 22px;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .greeting {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .greeting {
     font-size: 28px;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .hero-clock {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .hero-clock {
     width: 100%;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-delete,
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-flag,
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-date-set,
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-focus,
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .todo-drag,
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .history-btn,
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .link-remove {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-delete,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-flag,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-date-set,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-focus,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .todo-drag,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .history-btn,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-remove {
     opacity: 1;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .link-arrow,
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .news-arrow {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .link-arrow,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-arrow,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-arrow {
     display: none;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .news-list {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-list {
     grid-template-columns: 1fr;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .news-read-hint {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .news-read-hint,
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .weekly-read-hint {
     opacity: 1;
   }
-  :is(html[data-theme="notion"], html[data-theme="dark"]) .theme-switch button {
+  :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .theme-switch button {
     height: 28px;
     padding: 0 8px;
   }

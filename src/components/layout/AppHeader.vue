@@ -7,32 +7,38 @@ const { dateLabel } = useClock()
 
 <template>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-          <rect x="3" y="3" width="8" height="8" rx="2.2" fill="#3F7A67" />
-          <rect x="13" y="3" width="8" height="4.5" rx="1.5" fill="#D7C5A6" />
-          <rect x="13" y="9.5" width="8" height="11.5" rx="2.2" fill="#EAE1D5" />
-          <rect x="3" y="13" width="8" height="8" rx="2.2" fill="#C9DAD2" />
-        </svg>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2.2" fill="#3F7A67" />
+            <rect x="13" y="3" width="8" height="4.5" rx="1.5" fill="#D7C5A6" />
+            <rect x="13" y="9.5" width="8" height="11.5" rx="2.2" fill="#EAE1D5" />
+            <rect x="3" y="13" width="8" height="8" rx="2.2" fill="#C9DAD2" />
+          </svg>
+        </div>
+        <div class="brand-name">
+          <span class="brand-title">个人工作台</span>
+          <span class="brand-sub">把重要的事放在一处</span>
+        </div>
       </div>
-      <div class="brand-name">
-        <span class="brand-title">个人工作台</span>
-        <span class="brand-sub">把重要的事放在一处</span>
-      </div>
-    </div>
 
-    <div class="topbar-right">
-      <p class="date-pill">
-        <span class="date-dot" aria-hidden="true"></span>
-        {{ dateLabel }}
-      </p>
-      <ThemeSwitch />
+      <div class="topbar-right">
+        <p class="date-pill">
+          <span class="date-dot" aria-hidden="true"></span>
+          {{ dateLabel }}
+        </p>
+        <ThemeSwitch />
+      </div>
     </div>
   </header>
 </template>
 
 <style scoped>
+/* 原版暖色：保持原有直接布局；Notion / macOS / Aero 下由全局样式改为满宽工具栏 */
+.topbar-inner {
+  display: contents;
+}
 .topbar-right {
   display: flex;
   align-items: center;

@@ -8,6 +8,7 @@ import TodoPanel from './components/todo/TodoPanel.vue'
 import LinksPanel from './components/links/LinksPanel.vue'
 import NotesPanel from './components/notes/NotesPanel.vue'
 import NewsPanel from './components/news/NewsPanel.vue'
+import WeeklyNewsPanel from './components/news/WeeklyNewsPanel.vue'
 import NewsReader from './components/news/NewsReader.vue'
 import SummaryPanel from './components/summary/SummaryPanel.vue'
 </script>
@@ -28,6 +29,7 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
         <LinksPanel />
         <NotesPanel />
         <NewsPanel />
+        <WeeklyNewsPanel />
         <SummaryPanel />
       </main>
 
@@ -90,7 +92,9 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
 }
 
 /* Layout spans & responsive (warm theme) */
+.grid :deep(.panel-todo),
 .grid :deep(.panel-news),
+.grid :deep(.panel-weekly),
 .grid :deep(.panel-summary) {
   grid-column: 1 / -1;
 }
@@ -99,7 +103,9 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
   .grid {
     grid-template-columns: 1fr;
   }
+  .grid :deep(.panel-todo),
   .grid :deep(.panel-news),
+  .grid :deep(.panel-weekly),
   .grid :deep(.panel-summary) {
     grid-column: auto;
   }

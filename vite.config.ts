@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 // @ts-ignore -- plain ESM module shared with Vercel Functions
-import { handleArticle, handleNews } from './lib/news-core.mjs'
+import { handleArticle, handleNews, handleWeeklyNews } from './lib/news-core.mjs'
 
 function devApiPlugin(): Plugin {
   const middleware = async (req: any, res: any, next: any) => {
@@ -11,6 +11,12 @@ function devApiPlugin(): Plugin {
     try {
       if (url.pathname === '/api/news') {
         const data = await handleNews()
+        res.statusCode = 200
+        res.end(JSON.stringify(data))
+        return
+      }
+      if (url.pathname === '/api/weekly-news') {
+        const data = await handleWeeklyNews()
         res.statusCode = 200
         res.end(JSON.stringify(data))
         return

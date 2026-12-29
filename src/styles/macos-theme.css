@@ -1,0 +1,508 @@
+/* =========================================================
+   macOS Sequoia theme
+   在 notion-theme.css 的结构层之上叠加系统级观感：
+   彩色桌面壁纸 + 真实磨砂玻璃（半透明 + backdrop-filter）、
+   红黄绿窗口灯、分组卡片、系统蓝控件、系统级缓动
+   ========================================================= */
+
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) {
+  background: #e9eef7;
+}
+
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--n-ink);
+  /* macOS Sonoma/Sequoia 风格彩色壁纸，让上层玻璃有可模糊的色彩 */
+  background-color: #eef2fa;
+  background-image:
+    radial-gradient(900px 620px at 10% 6%, rgba(0, 122, 255, 0.5) 0%, rgba(0, 122, 255, 0) 62%),
+    radial-gradient(820px 640px at 90% 10%, rgba(175, 82, 222, 0.42) 0%, rgba(175, 82, 222, 0) 60%),
+    radial-gradient(760px 580px at 74% 92%, rgba(255, 149, 0, 0.34) 0%, rgba(255, 149, 0, 0) 62%),
+    radial-gradient(680px 540px at 18% 90%, rgba(48, 209, 178, 0.4) 0%, rgba(48, 209, 178, 0) 62%),
+    linear-gradient(160deg, #dbe8ff 0%, #eef1ff 34%, #fbe8f3 68%, #e4f7f1 100%);
+  background-attachment: fixed;
+}
+
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .page {
+  background: transparent;
+}
+
+/* ---------- Frosted sidebar + traffic lights ---------- */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar {
+  width: 224px;
+  padding: 14px 12px 18px;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: saturate(180%) blur(32px);
+  -webkit-backdrop-filter: saturate(180%) blur(32px);
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.05), inset -1px 0 0 rgba(255, 255, 255, 0.35);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar::before {
+  content: "";
+  display: block;
+  height: 12px;
+  margin: 2px 6px 20px;
+  background:
+    radial-gradient(circle at 7px 6px, #ff5f57 0 5.5px, rgba(0, 0, 0, 0.12) 5.5px 6.2px, transparent 6.2px),
+    radial-gradient(circle at 25px 6px, #febc2e 0 5.5px, rgba(0, 0, 0, 0.12) 5.5px 6.2px, transparent 6.2px),
+    radial-gradient(circle at 43px 6px, #28c840 0 5.5px, rgba(0, 0, 0, 0.12) 5.5px 6.2px, transparent 6.2px);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-brand {
+  padding: 0 6px 16px;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #5eb0ff, #007aff);
+  box-shadow: 0 1px 2px rgba(0, 122, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-workspace strong {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-label {
+  padding: 8px 8px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--n-ink-faint);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-link {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--n-ink);
+  transition: background-color var(--dur-fast, 160ms) var(--ease-out, ease), color var(--dur-fast, 160ms) var(--ease-out, ease), transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-link:active {
+  transform: scale(0.985);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-link::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(0, 122, 255, 0.35);
+  margin-right: 10px;
+  transition: background-color var(--dur-fast, 160ms) ease, transform var(--dur-fast, 160ms) var(--ease-spring, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar-link:hover::before {
+  background: var(--n-accent);
+  transform: scale(1.2);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .shell {
+  margin-left: 224px;
+}
+
+/* ---------- Sticky frosted titlebar ---------- */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: block;
+  min-height: 52px;
+  max-width: none;
+  margin: 0 calc(var(--shell-pad-x, clamp(28px, 5vw, 88px)) * -1);
+  padding: 8px var(--shell-pad-x, clamp(28px, 5vw, 88px));
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .topbar-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .brand-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .brand-title::before {
+  content: none;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .date-pill {
+  color: var(--n-ink-muted);
+}
+
+/* macOS segmented control for theme switch */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .theme-switch {
+  gap: 2px;
+  padding: 2px;
+  background: rgba(120, 120, 128, 0.16);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .theme-switch button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--n-ink-muted);
+  transition: background-color var(--dur-fast, 160ms) var(--ease-out, ease), color var(--dur-fast, 160ms) var(--ease-out, ease), box-shadow var(--dur-fast, 160ms) var(--ease-out, ease), transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .theme-switch button:active {
+  transform: scale(0.96);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .theme-switch button:hover {
+  color: var(--n-ink);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .theme-switch button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--n-ink-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+/* ---------- Hero ---------- */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .hero {
+  padding: 34px 0 26px;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .greeting {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .hero-subtitle,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .hero-note {
+  color: var(--n-ink-muted);
+}
+
+/* ---------- Grouped glass cards ---------- */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 26px;
+  align-items: start;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(31, 41, 55, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  padding: 22px 24px;
+  scroll-margin-top: 72px;
+  transition: box-shadow var(--dur-base, 260ms) var(--ease-out, ease), transform var(--dur-base, 260ms) var(--ease-out, ease), border-color var(--dur-base, 260ms) var(--ease-out, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 16px 40px rgba(31, 41, 55, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transform: translateY(-1px);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel:last-child {
+  padding-bottom: 22px;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-todo,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-news,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-weekly,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-summary {
+  grid-column: 1 / -1;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-head::before {
+  display: none;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-head {
+  margin-bottom: 16px;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-icon,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-icon-todo,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-icon-links,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-icon-notes,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-icon-news,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-icon-weekly,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-icon-summary {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(0, 122, 255, 0.14);
+  color: var(--n-accent);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-sub {
+  font-size: 12px;
+}
+
+/* ---------- Native-feeling controls ---------- */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-primary {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #2f93ff, #007aff);
+  border: 1px solid rgba(0, 86, 204, 0.25);
+  box-shadow: 0 1px 2px rgba(0, 122, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  transition: background var(--dur-fast, 160ms) var(--ease-out, ease), box-shadow var(--dur-fast, 160ms) var(--ease-out, ease), transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #489eff, #006ee6);
+  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-ghost,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-ghost-small,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-sm {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: var(--n-ink);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color var(--dur-fast, 160ms) var(--ease-out, ease), border-color var(--dur-fast, 160ms) var(--ease-out, ease), transform var(--dur-fast, 160ms) var(--ease-out, ease), box-shadow var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-ghost:hover:not(:disabled),
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-ghost-small:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-ghost:active:not(:disabled),
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .btn-ghost-small:active:not(:disabled) {
+  transform: scale(0.97);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .text-input,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .text-input-sm {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color var(--dur-fast, 160ms) var(--ease-out, ease), box-shadow var(--dur-fast, 160ms) var(--ease-out, ease), background-color var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .text-input:focus,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .text-input-sm:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--n-accent);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.18);
+  outline: none;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .news-filters {
+  padding: 3px;
+  background: rgba(120, 120, 128, 0.14);
+  border: 0;
+  border-radius: 9px;
+  width: fit-content;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .filter-pill {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border-bottom: 0;
+  color: var(--n-ink-muted);
+  transition: background-color var(--dur-fast, 160ms) var(--ease-out, ease), color var(--dur-fast, 160ms) var(--ease-out, ease), box-shadow var(--dur-fast, 160ms) var(--ease-out, ease), transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .filter-pill:active {
+  transform: scale(0.97);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .filter-pill:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .filter-pill.active {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  color: var(--n-ink-strong);
+}
+
+/* ---------- Reader window: translucent glass sheet ---------- */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .reader-overlay {
+  background: rgba(18, 22, 34, 0.22);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .reader-dialog {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.26), 0 4px 16px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .reader-head {
+  position: relative;
+  padding: 26px 26px 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+/* 窗口灯 */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .reader-head::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 26px;
+  width: 52px;
+  height: 12px;
+  background:
+    radial-gradient(circle at 6px 6px, #ff5f57 0 5.5px, transparent 6px),
+    radial-gradient(circle at 24px 6px, #febc2e 0 5.5px, transparent 6px),
+    radial-gradient(circle at 42px 6px, #28c840 0 5.5px, transparent 6px);
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .reader-dialog .reader-title {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .reader-foot {
+  background: rgba(255, 255, 255, 0.34);
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 960px) {
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .grid {
+    grid-template-columns: 1fr;
+  }
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-todo,
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-news,
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-weekly,
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-summary {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar {
+    display: none;
+  }
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .shell {
+    margin-left: 0;
+  }
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .theme-switch button {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) *,
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) *::before,
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   macOS Dark（暗色跟随 macOS 基底）
+   深色壁纸 + 深色磨砂玻璃，结构与浅色 macOS 完全一致
+   ========================================================= */
+html[data-theme="dark"][data-dark-base="macos"] {
+  background: #0d0f14;
+}
+html[data-theme="dark"][data-dark-base="macos"] body {
+  background-color: #0d0f14;
+  background-image:
+    radial-gradient(900px 620px at 10% 6%, rgba(10, 132, 255, 0.34) 0%, rgba(10, 132, 255, 0) 62%),
+    radial-gradient(820px 640px at 90% 10%, rgba(150, 80, 230, 0.28) 0%, rgba(150, 80, 230, 0) 60%),
+    radial-gradient(760px 580px at 74% 92%, rgba(255, 149, 0, 0.18) 0%, rgba(255, 149, 0, 0) 62%),
+    radial-gradient(680px 540px at 18% 90%, rgba(48, 209, 178, 0.22) 0%, rgba(48, 209, 178, 0) 62%),
+    linear-gradient(160deg, #10131a 0%, #151925 42%, #191622 72%, #101a19 100%);
+}
+html[data-theme="dark"][data-dark-base="macos"] .sidebar {
+  background: rgba(24, 26, 32, 0.55);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.06);
+}
+html[data-theme="dark"][data-dark-base="macos"] .sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+html[data-theme="dark"][data-dark-base="macos"] .topbar {
+  background: rgba(22, 24, 30, 0.58);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+html[data-theme="dark"][data-dark-base="macos"] .theme-switch {
+  background: rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"][data-dark-base="macos"] .theme-switch button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"][data-dark-base="macos"] .panel {
+  background: rgba(30, 32, 40, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 34px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"][data-dark-base="macos"] .panel:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 44px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"][data-dark-base="macos"] .panel-icon,
+html[data-theme="dark"][data-dark-base="macos"] .panel-icon-todo,
+html[data-theme="dark"][data-dark-base="macos"] .panel-icon-links,
+html[data-theme="dark"][data-dark-base="macos"] .panel-icon-notes,
+html[data-theme="dark"][data-dark-base="macos"] .panel-icon-news,
+html[data-theme="dark"][data-dark-base="macos"] .panel-icon-weekly,
+html[data-theme="dark"][data-dark-base="macos"] .panel-icon-summary {
+  background: rgba(10, 132, 255, 0.2);
+}
+html[data-theme="dark"][data-dark-base="macos"] .btn-ghost,
+html[data-theme="dark"][data-dark-base="macos"] .btn-ghost-small,
+html[data-theme="dark"][data-dark-base="macos"] .btn-sm {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--n-ink);
+}
+html[data-theme="dark"][data-dark-base="macos"] .btn-ghost:hover:not(:disabled),
+html[data-theme="dark"][data-dark-base="macos"] .btn-ghost-small:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+html[data-theme="dark"][data-dark-base="macos"] .text-input,
+html[data-theme="dark"][data-dark-base="macos"] .text-input-sm {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+}
+html[data-theme="dark"][data-dark-base="macos"] .text-input:focus,
+html[data-theme="dark"][data-dark-base="macos"] .text-input-sm:focus {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--n-accent);
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.28);
+}
+html[data-theme="dark"][data-dark-base="macos"] .news-filters {
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"][data-dark-base="macos"] .filter-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"][data-dark-base="macos"] .filter-pill.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+html[data-theme="dark"][data-dark-base="macos"] .reader-overlay {
+  background: rgba(0, 0, 0, 0.42);
+}
+html[data-theme="dark"][data-dark-base="macos"] .reader-dialog {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"][data-dark-base="macos"] .reader-head {
+  background: rgba(48, 48, 54, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"][data-dark-base="macos"] .reader-foot {
+  background: rgba(30, 30, 34, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}

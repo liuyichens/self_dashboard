@@ -37,7 +37,7 @@ async function loadNews(): Promise<void> {
     if (!res.ok) throw new Error(data?.error || '获取资讯失败')
     const items = Array.isArray(data.items) ? (data.items as NewsItem[]) : []
     if (items.length === 0) {
-      newsError.value = '最近 48 小时内暂无匹配的中文科技资讯，稍后再试。'
+      newsError.value = '最近 48 小时内暂无匹配的科技资讯，稍后再试。'
     }
     news.value = items
     newsSources.value = Array.isArray(data.sources) ? data.sources : []
@@ -84,6 +84,7 @@ const newsCounts = computed(() => ({
   all: news.value.length,
   ai: news.value.filter((n) => n.category === 'ai').length,
   dev: news.value.filter((n) => n.category === 'dev').length,
+  oss: news.value.filter((n) => n.category === 'oss').length,
   tech: news.value.filter((n) => n.category === 'tech').length,
 }))
 
@@ -94,7 +95,7 @@ const newsUpdatedLabel = computed(() => {
 })
 
 function categoryLabel(c: NewsCategoryValue): string {
-  const map = { ai: 'AI', dev: '开发', tech: '科技' } as const
+  const map = { ai: 'AI', dev: '开发', oss: '开源', tech: '科技' } as const
   return map[c]
 }
 

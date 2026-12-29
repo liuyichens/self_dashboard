@@ -1,0 +1,604 @@
+/* =========================================================
+   Aero 主题（对照 lovestu.com 实际应用的 AeroCore Pro 风格）
+   #f5f7fa 浅灰画布 + 白色扁平卡片 + #409eff 主题蓝 + 5px 小圆角
+   细边框、轻阴影、紧凑表格化控件，整体安静克制
+   ========================================================= */
+
+html[data-theme="aero"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "HarmonyOS_Regular", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+  background: #f5f7fa;
+  color: var(--n-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="aero"] .page {
+  background: #f5f7fa;
+}
+
+/* ---------- Sidebar ---------- */
+html[data-theme="aero"] .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #ebeef5;
+  box-shadow: none;
+  padding: 14px 10px 16px;
+}
+html[data-theme="aero"] .sidebar-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #409eff, #66b1ff);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+}
+html[data-theme="aero"] .sidebar-workspace strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #303133;
+}
+html[data-theme="aero"] .sidebar-workspace span {
+  font-size: 11px;
+  color: #909399;
+}
+html[data-theme="aero"] .sidebar-label {
+  padding: 10px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #a8abb2;
+}
+html[data-theme="aero"] .sidebar-link {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 5px;
+  color: #606266;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    color var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+html[data-theme="aero"] .sidebar-link::before {
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #dcdfe6;
+  transition: background-color var(--dur-fast, 160ms) ease, transform var(--dur-fast, 160ms) var(--ease-spring, ease);
+}
+html[data-theme="aero"] .sidebar-link:hover {
+  background: #ecf5ff;
+  color: #409eff;
+}
+html[data-theme="aero"] .sidebar-link:hover::before {
+  background: #409eff;
+  transform: scale(1.25);
+}
+html[data-theme="aero"] .sidebar-note {
+  color: #a8abb2;
+  font-size: 11px;
+}
+
+/* ---------- Sticky header (满宽吸顶，细边框，轻毛玻璃) ---------- */
+html[data-theme="aero"] .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: block;
+  min-height: 54px;
+  max-width: none;
+  margin: 0 calc(var(--shell-pad-x, clamp(28px, 5vw, 88px)) * -1);
+  padding: 9px var(--shell-pad-x, clamp(28px, 5vw, 88px));
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid #ebeef5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+html[data-theme="aero"] .topbar-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+html[data-theme="aero"] .brand-name {
+  gap: 8px;
+}
+html[data-theme="aero"] .brand-title {
+  position: relative;
+  padding-left: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #303133;
+}
+/* 品牌蓝点，呼应 AeroCore 蓝橙配色 */
+html[data-theme="aero"] .brand-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #409eff 0 55%, #ff7a6b 55% 100%);
+}
+html[data-theme="aero"] .brand-sub {
+  font-size: 12px;
+  color: #909399;
+}
+html[data-theme="aero"] .date-pill {
+  color: #909399;
+  font-size: 12px;
+}
+html[data-theme="aero"] .date-dot {
+  background: #67c23a;
+  box-shadow: 0 0 0 3px rgba(103, 194, 58, 0.14);
+}
+
+/* AeroCore 风格主题切换：小圆角分段控件 */
+html[data-theme="aero"] .theme-switch {
+  gap: 2px;
+  padding: 3px;
+  background: #f2f4f8;
+  border: 1px solid #ebeef5;
+  border-radius: 6px;
+  box-shadow: none;
+}
+html[data-theme="aero"] .theme-switch button {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #606266;
+  transition:
+    background-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    color var(--dur-fast, 160ms) var(--ease-out, ease),
+    box-shadow var(--dur-fast, 160ms) var(--ease-out, ease),
+    transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+html[data-theme="aero"] .theme-switch button:hover {
+  color: #409eff;
+  background: #ffffff;
+}
+html[data-theme="aero"] .theme-switch button:active {
+  transform: scale(0.97);
+}
+html[data-theme="aero"] .theme-switch button[aria-pressed="true"] {
+  background: #409eff;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(64, 158, 255, 0.3);
+}
+
+/* ---------- Hero ---------- */
+html[data-theme="aero"] .hero {
+  padding: 32px 0 24px;
+}
+html[data-theme="aero"] .greeting {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #303133;
+}
+html[data-theme="aero"] .greeting em,
+html[data-theme="aero"] .greeting span,
+html[data-theme="aero"] .greeting .accent {
+  background: linear-gradient(135deg, #409eff 0%, #ff7a6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+}
+html[data-theme="aero"] .hero-subtitle,
+html[data-theme="aero"] .hero-note {
+  color: #606266;
+}
+html[data-theme="aero"] .hero-clock {
+  background: #ffffff;
+  border: 1px solid #ebeef5;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+html[data-theme="aero"] .clock-time {
+  color: #303133;
+}
+html[data-theme="aero"] .clock-sec {
+  color: #409eff;
+}
+
+/* ---------- Card grid：5px 小圆角、1px 细边框、几乎无阴影 ---------- */
+html[data-theme="aero"] .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 20px;
+  align-items: start;
+}
+html[data-theme="aero"] .panel {
+  background: #ffffff;
+  border: 1px solid #ebeef5;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  padding: 20px;
+  scroll-margin-top: 70px;
+  transition:
+    border-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    box-shadow var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+html[data-theme="aero"] .panel:hover {
+  border-color: #c6e2ff;
+  box-shadow: 0 2px 12px rgba(64, 158, 255, 0.08);
+}
+html[data-theme="aero"] .panel:last-child {
+  padding-bottom: 20px;
+}
+html[data-theme="aero"] .panel-todo,
+html[data-theme="aero"] .panel-news,
+html[data-theme="aero"] .panel-weekly,
+html[data-theme="aero"] .panel-summary {
+  grid-column: 1 / -1;
+}
+html[data-theme="aero"] .panel-head::before {
+  display: none;
+}
+html[data-theme="aero"] .panel-head {
+  margin-bottom: 14px;
+}
+html[data-theme="aero"] .panel-icon,
+html[data-theme="aero"] .panel-icon-todo,
+html[data-theme="aero"] .panel-icon-links,
+html[data-theme="aero"] .panel-icon-notes,
+html[data-theme="aero"] .panel-icon-news,
+html[data-theme="aero"] .panel-icon-weekly,
+html[data-theme="aero"] .panel-icon-summary {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: #ecf5ff;
+  color: #409eff;
+}
+html[data-theme="aero"] .panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #303133;
+}
+html[data-theme="aero"] .panel-sub {
+  font-size: 12px;
+  color: #909399;
+}
+
+/* ---------- Controls（Element 蓝） ---------- */
+html[data-theme="aero"] .btn-primary {
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 5px;
+  background: #409eff;
+  border: 1px solid #409eff;
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    border-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+html[data-theme="aero"] .btn-primary:hover:not(:disabled) {
+  background: #66b1ff;
+  border-color: #66b1ff;
+  box-shadow: none;
+  transform: none;
+}
+html[data-theme="aero"] .btn-primary:active:not(:disabled) {
+  background: #337ecc;
+  border-color: #337ecc;
+  transform: scale(0.98);
+}
+html[data-theme="aero"] .btn-primary:disabled {
+  background: #a0cfff;
+  border-color: #a0cfff;
+  color: #ffffff;
+}
+html[data-theme="aero"] .btn-ghost,
+html[data-theme="aero"] .btn-ghost-small,
+html[data-theme="aero"] .btn-sm {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: none;
+  color: #606266;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    border-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    color var(--dur-fast, 160ms) var(--ease-out, ease),
+    transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+html[data-theme="aero"] .btn-ghost:hover:not(:disabled),
+html[data-theme="aero"] .btn-ghost-small:hover:not(:disabled) {
+  background: #ecf5ff;
+  border-color: #c6e2ff;
+  color: #409eff;
+}
+html[data-theme="aero"] .text-input,
+html[data-theme="aero"] .text-input-sm {
+  background: #ffffff;
+  border: 1px solid #dcdfe6;
+  border-radius: 5px;
+  box-shadow: none;
+  color: #303133;
+}
+html[data-theme="aero"] .text-input::placeholder {
+  color: #a8abb2;
+}
+html[data-theme="aero"] .text-input:hover,
+html[data-theme="aero"] .text-input-sm:hover {
+  border-color: #c0c4cc;
+}
+html[data-theme="aero"] .text-input:focus,
+html[data-theme="aero"] .text-input-sm:focus {
+  border-color: #409eff;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.12);
+  outline: none;
+}
+html[data-theme="aero"] .news-filters,
+html[data-theme="aero"] .weekly-filters {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 14px;
+  background: #f5f7fa;
+  border: 1px solid #ebeef5;
+  border-radius: 6px;
+  box-shadow: none;
+  width: max-content;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+html[data-theme="aero"] .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #606266;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast, 160ms) var(--ease-out, ease),
+    color var(--dur-fast, 160ms) var(--ease-out, ease),
+    transform var(--dur-fast, 160ms) var(--ease-out, ease);
+}
+html[data-theme="aero"] .filter-pill:hover {
+  background: #ffffff;
+  color: #409eff;
+}
+html[data-theme="aero"] .filter-pill:active {
+  transform: scale(0.97);
+}
+html[data-theme="aero"] .filter-pill.active {
+  background: #409eff;
+  border-bottom: 0;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(64, 158, 255, 0.28);
+}
+html[data-theme="aero"] .filter-pill.active .filter-count {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- 列表 / 小卡片：细分割线 + 浅蓝悬停 ---------- */
+html[data-theme="aero"] .news-item,
+html[data-theme="aero"] .weekly-item,
+html[data-theme="aero"] .todo-item {
+  border-bottom-color: #f0f2f5;
+}
+html[data-theme="aero"] .news-link:hover,
+html[data-theme="aero"] .weekly-link:hover {
+  background: #f5f9ff;
+}
+html[data-theme="aero"] .news-title,
+html[data-theme="aero"] .weekly-title {
+  color: #303133;
+  font-weight: 500;
+}
+html[data-theme="aero"] .news-link:hover .news-title,
+html[data-theme="aero"] .weekly-link:hover .weekly-title {
+  color: #409eff;
+}
+html[data-theme="aero"] .news-summary,
+html[data-theme="aero"] .weekly-summary {
+  color: #909399;
+}
+html[data-theme="aero"] .news-meta,
+html[data-theme="aero"] .weekly-meta {
+  color: #a8abb2;
+}
+html[data-theme="aero"] .news-tag,
+html[data-theme="aero"] .weekly-tag {
+  border-radius: 4px;
+  font-weight: 500;
+  padding: 1px 7px;
+}
+html[data-theme="aero"] .news-read-hint,
+html[data-theme="aero"] .weekly-read-hint {
+  border-radius: 4px;
+  background: #ecf5ff;
+  color: #409eff;
+}
+html[data-theme="aero"] .news-arrow,
+html[data-theme="aero"] .weekly-arrow {
+  border-radius: 4px;
+  color: #c0c4cc;
+}
+html[data-theme="aero"] .news-arrow:hover,
+html[data-theme="aero"] .weekly-arrow:hover {
+  background: #ecf5ff;
+  color: #409eff;
+}
+html[data-theme="aero"] .link-card {
+  background: #ffffff;
+  border: 1px solid #ebeef5;
+  border-radius: 5px;
+  box-shadow: none;
+}
+html[data-theme="aero"] .link-card:hover {
+  border-color: #c6e2ff;
+  background: #f5f9ff;
+  box-shadow: 0 2px 8px rgba(64, 158, 255, 0.08);
+}
+html[data-theme="aero"] .todo-checkbox:checked + .todo-check-ui {
+  background: #409eff;
+  border-color: #409eff;
+}
+html[data-theme="aero"] .progress-bar {
+  background: #409eff;
+}
+html[data-theme="aero"] .progress-track {
+  background: #ebeef5;
+}
+html[data-theme="aero"] .todo-text {
+  color: #303133;
+}
+html[data-theme="aero"] .todo-meta,
+html[data-theme="aero"] .todo-due,
+html[data-theme="aero"] .todo-empty {
+  color: #909399;
+}
+
+/* 今日概览小卡 */
+html[data-theme="aero"] .stat-card,
+html[data-theme="aero"] .summary-item {
+  border-color: #ebeef5;
+}
+
+/* ---------- Reader：白底扁平淡蓝色标题栏 ---------- */
+html[data-theme="aero"] .reader-overlay {
+  background: rgba(0, 0, 0, 0.45);
+}
+html[data-theme="aero"] .reader-dialog {
+  border-radius: 6px;
+  border: 1px solid #ebeef5;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+html[data-theme="aero"] .reader-head {
+  background: #ffffff;
+  border-bottom: 1px solid #ebeef5;
+  padding: 20px 26px 16px;
+}
+html[data-theme="aero"] .reader-title,
+html[data-theme="aero"] .reader-dialog .reader-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #303133;
+}
+html[data-theme="aero"] .reader-eyebrow {
+  color: #909399;
+}
+html[data-theme="aero"] .reader-body {
+  padding: 22px 26px 28px;
+}
+html[data-theme="aero"] .reader-content {
+  color: #303133;
+  font-size: 15px;
+  line-height: 1.85;
+}
+html[data-theme="aero"] .reader-content :deep(a) {
+  color: #409eff;
+}
+html[data-theme="aero"] .reader-content :deep(blockquote) {
+  border-left-color: #409eff;
+  background: #f5f7fa;
+  color: #606266;
+}
+html[data-theme="aero"] .reader-content :deep(pre) {
+  background: #f5f7fa;
+  border: 1px solid #ebeef5;
+  border-radius: 5px;
+}
+html[data-theme="aero"] .reader-foot {
+  background: #ffffff;
+  border-top: 1px solid #ebeef5;
+  color: #909399;
+}
+html[data-theme="aero"] .reader-origin,
+html[data-theme="aero"] .reader-fallback-link {
+  color: #409eff;
+  font-weight: 500;
+}
+html[data-theme="aero"] .reader-foot-note {
+  color: #a8abb2;
+}
+html[data-theme="aero"] .reader-state-title {
+  color: #303133;
+}
+html[data-theme="aero"] .reader-state-desc {
+  color: #909399;
+}
+html[data-theme="aero"] .reader-fallback-summary {
+  background: #f5f7fa;
+  border-color: #ebeef5;
+  border-radius: 5px;
+  color: #606266;
+}
+
+/* ---------- Footer / back to top ---------- */
+html[data-theme="aero"] .footer {
+  border-top: 1px solid #ebeef5;
+  color: #909399;
+}
+html[data-theme="aero"] .back-top {
+  background: #ffffff;
+  border: 1px solid #ebeef5;
+  border-radius: 5px;
+  color: #606266;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+html[data-theme="aero"] .back-top:hover {
+  border-color: #409eff;
+  color: #409eff;
+  box-shadow: 0 2px 10px rgba(64, 158, 255, 0.16);
+}
+
+@media (max-width: 960px) {
+  html[data-theme="aero"] .grid {
+    grid-template-columns: 1fr;
+  }
+  html[data-theme="aero"] .panel-todo,
+  html[data-theme="aero"] .panel-news,
+  html[data-theme="aero"] .panel-weekly,
+  html[data-theme="aero"] .panel-summary {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  html[data-theme="aero"] .sidebar {
+    display: none;
+  }
+  html[data-theme="aero"] .shell {
+    margin-left: 0;
+  }
+  html[data-theme="aero"] .grid {
+    gap: 12px;
+  }
+  html[data-theme="aero"] .theme-switch button {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}

@@ -1,5 +1,5 @@
 /* Self Dashboard service worker — offline shell + runtime caching */
-const VERSION = 'v1'
+const VERSION = 'v9'
 const SHELL_CACHE = `dashboard-shell-${VERSION}`
 const ASSET_CACHE = `dashboard-assets-${VERSION}`
 const DATA_CACHE = `dashboard-data-${VERSION}`
@@ -44,7 +44,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return
 
   if (url.pathname.startsWith('/api/')) {
-    if (url.pathname === '/api/news') event.respondWith(networkFirst(req, DATA_CACHE))
+    if (url.pathname === '/api/news' || url.pathname === '/api/weekly-news') {
+      event.respondWith(networkFirst(req, DATA_CACHE))
+    }
     return
   }
 

@@ -25,6 +25,16 @@ body {
   overflow-x: hidden;
 }
 
+/* 弹层打开时锁住背景页面滚动，并补偿滚动条宽度避免布局跳动 */
+html.reader-scroll-lock,
+html.reader-scroll-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.reader-scroll-lock body {
+  padding-right: var(--reader-scrollbar-gap, 0px);
+}
+
 button,
 input,
 textarea {
@@ -101,6 +111,7 @@ a {
 .panel-icon-links { background: #f2ece2; color: #9a7a52; }
 .panel-icon-notes { background: #edf0f2; color: #6b7f8f; }
 .panel-icon-news { background: #f3ece6; color: #a06858; }
+.panel-icon-weekly { background: #f1eee7; color: #8b7257; }
 .panel-icon-summary { background: #eef0ea; color: #72806a; }
 
 .panel-title {

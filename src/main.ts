@@ -3,6 +3,9 @@ import './styles/tokens.css'
 import './styles/base.css'
 import App from './App.vue'
 import './styles/notion-theme.css'
+import './styles/macos-theme.css'
+import './styles/aero-theme.css'
+import './styles/motion.css'
 
 createApp(App).mount('#app')
 

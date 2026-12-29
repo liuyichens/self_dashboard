@@ -68,7 +68,7 @@ const { dailyQuote } = useDailyQuote()
           <span class="stat-num">{{ news.length }}</span>
           <span class="stat-denom">条</span>
         </p>
-        <p class="stat-hint muted-hint">48 小时内科技 / AI / 开发</p>
+        <p class="stat-hint muted-hint">48 小时内科技 / AI / 开发 / 开源</p>
       </div>
 
       <div class="stat-card stat-card-quote">

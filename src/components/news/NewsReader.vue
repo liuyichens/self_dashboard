@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, watch } from 'vue'
 import { useNews } from '../../composables/useNews'
+import { isBoilerplateSummary } from '../../utils/news'
 
 const {
   readerOpen,
@@ -13,29 +14,49 @@ const {
   hoursAgo,
 } = useNews()
 
+const SCROLL_LOCK_CLASS = 'reader-scroll-lock'
+
+function syncScrollLock(open: boolean): void {
+  const root = document.documentElement
+  if (open) {
+    if (!root.classList.contains(SCROLL_LOCK_CLASS)) {
+      const scrollbarGap = Math.max(0, window.innerWidth - root.clientWidth)
+      root.style.setProperty('--reader-scrollbar-gap', `${scrollbarGap}px`)
+      root.classList.add(SCROLL_LOCK_CLASS)
+    }
+  } else {
+    root.classList.remove(SCROLL_LOCK_CLASS)
+    root.style.removeProperty('--reader-scrollbar-gap')
+  }
+}
+
 function onKeydown(e: KeyboardEvent): void {
   if (e.key === 'Escape' && readerOpen.value) closeReader()
 }
+
+watch(readerOpen, syncScrollLock, { immediate: true })
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  syncScrollLock(false)
 })
 </script>
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="readerOpen"
-      class="reader-overlay"
-      role="dialog"
-      aria-modal="true"
-      :aria-label="readerArticle?.title || readerFallback?.title || '资讯阅读'"
-      @click.self="closeReader"
-    >
-      <div class="reader-dialog">
+    <Transition name="reader">
+      <div
+        v-if="readerOpen"
+        class="reader-overlay"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="readerArticle?.title || readerFallback?.title || '资讯阅读'"
+        @click.self="closeReader"
+      >
+        <div class="reader-dialog">
         <div class="reader-head">
           <div class="reader-head-main">
             <p class="reader-eyebrow">
@@ -65,17 +86,43 @@ onBeforeUnmount(() => {
           <div v-else class="reader-state">
             <p class="reader-state-title">正文暂不可用</p>
             <p class="reader-state-desc">{{ readerError }}</p>
-            <p v-if="readerFallback?.summary" class="reader-fallback-summary">{{ readerFallback.summary }}</p>
-            <button class="btn-primary btn-sm" type="button" @click="readerFallback && openArticle(readerFallback)">重试</button>
+            <p
+              v-if="readerFallback?.summary && !isBoilerplateSummary(readerFallback.summary)"
+              class="reader-fallback-summary"
+            >{{ readerFallback.summary }}</p>
+            <a
+              v-else-if="isBoilerplateSummary(readerFallback?.summary) && readerFallback?.url"
+              class="reader-fallback-summary reader-fallback-link"
+              :href="readerFallback.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ readerFallback.summary }}</a>
+            <div class="reader-state-actions">
+              <button class="btn-primary btn-sm" type="button" @click="readerFallback && openArticle(readerFallback)">重试</button>
+              <a
+                v-if="readerFallback?.url"
+                class="btn-ghost btn-sm reader-origin-link"
+                :href="readerFallback.url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >打开原网页</a>
+            </div>
           </div>
         </div>
 
         <div class="reader-foot">
           <span class="reader-foot-note">在页内阅读 · 不跳转原站点</span>
-          <a v-if="readerArticle" class="reader-origin" :href="readerArticle.url" target="_blank" rel="noopener noreferrer">打开原网页</a>
+          <a
+            v-if="readerArticle?.url"
+            class="reader-origin"
+            :href="readerArticle.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >打开原网页</a>
         </div>
       </div>
-    </div>
+      </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -85,8 +132,10 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(33, 36, 34, 0.46);
-  backdrop-filter: blur(3px);
+  overscroll-behavior: contain;
+  background: var(--rd-overlay);
+  backdrop-filter: var(--rd-overlay-blur);
+  -webkit-backdrop-filter: var(--rd-overlay-blur);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,20 +144,54 @@ onBeforeUnmount(() => {
 .reader-dialog {
   width: min(820px, 100%);
   max-height: min(88vh, 900px);
-  background: #fffdf9;
-  border: 1px solid #e6dccf;
-  border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(28, 24, 18, 0.22);
+  background: var(--rd-surface);
+  backdrop-filter: var(--rd-surface-blur);
+  -webkit-backdrop-filter: var(--rd-surface-blur);
+  border: 1px solid var(--rd-border);
+  border-radius: var(--rd-radius);
+  box-shadow: var(--rd-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 .reader-head {
   display: flex;
   align-items: flex-start;
   gap: 16px;
   padding: 22px 26px 18px;
-  border-bottom: 1px solid #ebe2d7;
+  background: var(--rd-head);
+  backdrop-filter: var(--rd-head-blur);
+  -webkit-backdrop-filter: var(--rd-head-blur);
+  border-bottom: 1px solid var(--rd-border);
+}
+
+/* 弹层入场 / 离场：遮罩淡入，窗口柔和上浮 + 轻微回弹 */
+.reader-enter-active,
+.reader-leave-active {
+  transition: opacity var(--dur-base, 260ms) var(--ease-out, ease);
+}
+.reader-enter-from,
+.reader-leave-to {
+  opacity: 0;
+}
+.reader-enter-active .reader-dialog {
+  transition:
+    transform 360ms var(--ease-spring, ease),
+    opacity 240ms var(--ease-out, ease);
+}
+.reader-enter-from .reader-dialog {
+  opacity: 0;
+  transform: translateY(18px) scale(0.965);
+}
+.reader-leave-active .reader-dialog {
+  transition:
+    transform 200ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 160ms ease;
+}
+.reader-leave-to .reader-dialog {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
 }
 .reader-head-main {
   flex: 1;
@@ -117,35 +200,40 @@ onBeforeUnmount(() => {
 .reader-eyebrow {
   margin: 0 0 8px;
   font-size: 12px;
-  color: #858d88;
+  color: var(--rd-ink-muted);
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
 .reader-sep {
-  color: #c2c7c3;
+  color: var(--rd-border);
 }
 .reader-title {
   margin: 0;
   font-size: 22px;
   line-height: 1.45;
   font-weight: 700;
-  color: #2b322f;
+  color: var(--rd-ink-strong);
   letter-spacing: -0.1px;
 }
 .reader-close {
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  opacity: 0.7;
+  color: var(--rd-ink-muted);
+  border-radius: 8px;
+  opacity: 0.75;
 }
 .reader-close:hover {
+  background: var(--rd-soft);
+  color: var(--rd-ink-strong);
   opacity: 1;
 }
 .reader-body {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px 34px 32px;
 }
 .reader-state {
@@ -156,44 +244,76 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 10px;
   text-align: center;
-  color: #7b827d;
+  color: var(--rd-ink-muted);
   font-size: 14px;
 }
 .reader-state-title {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: #4a524e;
+  color: var(--rd-ink-strong);
 }
 .reader-state-desc {
   margin: 0;
   font-size: 13px;
-  color: #8b918d;
+  color: var(--rd-ink-faint);
 }
 .reader-fallback-summary {
   max-width: 620px;
   margin: 6px 0 10px;
   padding: 16px 18px;
-  background: #faf7f2;
-  border: 1px solid #ece3d7;
+  background: var(--rd-soft);
+  border: 1px solid var(--rd-border);
   border-radius: 10px;
   font-size: 14px;
   line-height: 1.85;
-  color: #4e5652;
+  color: var(--rd-ink);
   text-align: left;
+}
+.reader-fallback-link {
+  display: inline-block;
+  color: var(--rd-link);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.reader-fallback-link:hover {
+  background: var(--rd-soft);
+  border-color: var(--rd-link);
+}
+.reader-state-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.reader-origin-link {
+  text-decoration: none;
 }
 .reader-spinner {
   width: 28px;
   height: 28px;
-  border: 2.5px solid #e3e9e5;
-  border-top-color: #5f8d79;
+  border: 2.5px solid var(--rd-track);
+  border-top-color: var(--rd-link);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: reader-spin 0.8s linear infinite;
+}
+@keyframes reader-spin {
+  to { transform: rotate(360deg); }
 }
 .reader-content {
   font-size: 16px;
   line-height: 1.95;
-  color: #333a36;
+  color: var(--rd-ink);
+  animation: reader-content-in var(--dur-base, 260ms) var(--ease-out, ease);
+}
+@keyframes reader-content-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.reader-state {
+  animation: reader-content-in var(--dur-base, 260ms) var(--ease-out, ease);
 }
 .reader-content :deep(p) {
   margin: 0 0 1.2em;
@@ -203,7 +323,7 @@ onBeforeUnmount(() => {
 .reader-content :deep(h3) {
   margin: 1.5em 0 0.7em;
   line-height: 1.45;
-  color: #26302c;
+  color: var(--rd-ink-strong);
 }
 .reader-content :deep(h1) { font-size: 22px; }
 .reader-content :deep(h2) { font-size: 19px; }
@@ -215,16 +335,16 @@ onBeforeUnmount(() => {
   margin: 12px 0;
 }
 .reader-content :deep(a) {
-  color: #3f7a67;
+  color: var(--rd-link);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 .reader-content :deep(blockquote) {
   margin: 1.2em 0;
   padding: 4px 16px;
-  border-left: 3px solid #c8d8cf;
-  background: #f8f6f1;
-  color: #5b655f;
+  border-left: 3px solid var(--rd-link);
+  background: var(--rd-soft);
+  color: var(--rd-ink-muted);
 }
 .reader-content :deep(ul),
 .reader-content :deep(ol) {
@@ -232,7 +352,7 @@ onBeforeUnmount(() => {
   margin: 0 0 1.2em;
 }
 .reader-content :deep(pre) {
-  background: #f4f1eb;
+  background: var(--rd-code);
   padding: 14px;
   border-radius: 8px;
   overflow-x: auto;
@@ -245,7 +365,7 @@ onBeforeUnmount(() => {
 }
 .reader-content :deep(td),
 .reader-content :deep(th) {
-  border: 1px solid #e5dcd0;
+  border: 1px solid var(--rd-border);
   padding: 8px 10px;
 }
 .reader-foot {
@@ -254,18 +374,18 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 26px;
-  border-top: 1px solid #ebe2d7;
-  background: #faf7f2;
+  border-top: 1px solid var(--rd-border);
+  background: var(--rd-head);
   font-size: 12px;
-  color: #8a918c;
+  color: var(--rd-ink-faint);
 }
 .reader-origin {
-  color: #628875;
+  color: var(--rd-link);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 .reader-origin:hover {
-  color: #3f6a5a;
+  color: var(--rd-link-hover);
 }
 
 @media (max-width: 720px) {

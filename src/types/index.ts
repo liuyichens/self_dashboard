@@ -31,7 +31,7 @@ export interface QuickLink {
   color: string
 }
 
-export type NewsCategory = 'all' | 'ai' | 'dev' | 'tech'
+export type NewsCategory = 'all' | 'ai' | 'dev' | 'oss' | 'tech'
 export type NewsCategoryValue = Exclude<NewsCategory, 'all'>
 
 export interface NewsItem {
@@ -55,8 +55,10 @@ export interface Article {
   textContent: string
 }
 
-export type ThemePref = 'notion' | 'warm' | 'dark' | 'auto'
-export type ResolvedTheme = 'notion' | 'warm' | 'dark'
+export type ThemePref = 'notion' | 'macos' | 'aero' | 'warm' | 'dark' | 'auto'
+export type ResolvedTheme = 'notion' | 'macos' | 'aero' | 'warm' | 'dark'
+/** 暗色对应的基底风格：Notion 暗色 / macOS 暗色 */
+export type ThemeDarkBase = 'notion' | 'macos'
 
 export interface ThemeOption {
   value: ThemePref
