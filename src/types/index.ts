@@ -65,3 +65,17 @@ export interface ThemeOption {
   label: string
   title?: string
 }
+
+export interface PagePetState {
+  hunger: number
+  mood: number
+  energy: number
+  affinity: number
+  sleeping: boolean
+  lastTick: number
+}
+
+export interface PetPosition {
+  x: number
+  y: number
+}

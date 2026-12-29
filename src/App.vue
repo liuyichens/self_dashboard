@@ -5,7 +5,9 @@ import PageHero from './components/layout/PageHero.vue'
 import AppFooter from './components/layout/AppFooter.vue'
 import BackToTop from './components/ui/BackToTop.vue'
 import SyncDialog from './components/ui/SyncDialog.vue'
+import PagePet from './components/pet/PagePet.vue'
 import TodoPanel from './components/todo/TodoPanel.vue'
+import PomodoroPanel from './components/todo/PomodoroPanel.vue'
 import LinksPanel from './components/links/LinksPanel.vue'
 import NotesPanel from './components/notes/NotesPanel.vue'
 import NewsPanel from './components/news/NewsPanel.vue'
@@ -27,8 +29,9 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
 
       <main class="grid">
         <TodoPanel />
-        <LinksPanel />
+        <PomodoroPanel />
         <NotesPanel />
+        <LinksPanel />
         <NewsPanel />
         <WeeklyNewsPanel />
         <SummaryPanel />
@@ -38,6 +41,7 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
     </div>
 
     <BackToTop />
+    <PagePet />
     <SyncDialog />
     <NewsReader />
   </div>
@@ -95,6 +99,7 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
 
 /* Layout spans & responsive (warm theme) */
 .grid :deep(.panel-todo),
+.grid :deep(.panel-pomodoro),
 .grid :deep(.panel-news),
 .grid :deep(.panel-weekly),
 .grid :deep(.panel-summary) {
@@ -106,6 +111,7 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
     grid-template-columns: 1fr;
   }
   .grid :deep(.panel-todo),
+  .grid :deep(.panel-pomodoro),
   .grid :deep(.panel-news),
   .grid :deep(.panel-weekly),
   .grid :deep(.panel-summary) {

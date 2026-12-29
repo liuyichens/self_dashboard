@@ -15,6 +15,7 @@ import { scrollToSection } from '../../utils/dom'
     <nav class="sidebar-nav">
       <p class="sidebar-label">页面目录</p>
       <button class="sidebar-link" type="button" @click="scrollToSection('sec-todo')">今日待办</button>
+      <button class="sidebar-link" type="button" @click="scrollToSection('sec-pomodoro')">番茄钟</button>
       <button class="sidebar-link" type="button" @click="scrollToSection('sec-notes')">便签</button>
       <button class="sidebar-link" type="button" @click="scrollToSection('sec-links')">快捷入口</button>
       <button class="sidebar-link" type="button" @click="scrollToSection('sec-news')">热点资讯</button>

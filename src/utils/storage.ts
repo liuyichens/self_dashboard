@@ -6,10 +6,14 @@ export const STORAGE_KEYS = {
   todos: 'dashboard.todos.v1',
   todoArchive: 'dashboard.todoArchive.v1',
   pomodoro: 'dashboard.pomodoro.v1',
+  pomodoroSettings: 'dashboard.pomodoroSettings.v1',
   links: 'dashboard.links.v1',
   notes: 'dashboard.notes.v1',
   theme: 'dashboard.theme.v1',
   themeDarkBase: 'dashboard.themeDarkBase.v1',
+  pet: 'dashboard.pet.v1',
+  petPos: 'dashboard.pet.pos.v1',
+  hourlyReminder: 'dashboard.reminder.hourly.v1',
 } as const
 
 export const BACKUP_KEY_SET = new Set<string>(Object.values(STORAGE_KEYS))

@@ -7,6 +7,31 @@ import { useClock } from './useClock'
 
 export const FOCUS_SECONDS = 25 * 60
 export const BREAK_SECONDS = 5 * 60
+export const FOCUS_MINUTES_RANGE = { min: 1, max: 180, fallback: 25 }
+export const BREAK_MINUTES_RANGE = { min: 1, max: 60, fallback: 5 }
+
+function sanitizeMinutes(value: unknown, range: { min: number; max: number; fallback: number }): number {
+  const n = Math.round(Number(value))
+  if (!Number.isFinite(n) || n <= 0) return range.fallback
+  return Math.min(range.max, Math.max(range.min, n))
+}
+
+const savedSettings = loadJSON<{ focusMinutes?: number; breakMinutes?: number }>(
+  STORAGE_KEYS.pomodoroSettings,
+  {},
+)
+const focusMinutes = ref(sanitizeMinutes(savedSettings?.focusMinutes, FOCUS_MINUTES_RANGE))
+const breakMinutes = ref(sanitizeMinutes(savedSettings?.breakMinutes, BREAK_MINUTES_RANGE))
+
+function setFocusMinutes(value: unknown): void {
+  focusMinutes.value = sanitizeMinutes(value, FOCUS_MINUTES_RANGE)
+}
+function setBreakMinutes(value: unknown): void {
+  breakMinutes.value = sanitizeMinutes(value, BREAK_MINUTES_RANGE)
+}
+watch([focusMinutes, breakMinutes], ([focus, rest]) => {
+  saveJSON(STORAGE_KEYS.pomodoroSettings, { focusMinutes: focus, breakMinutes: rest })
+})
 
 const { now, todayKey } = useClock()
 
@@ -56,11 +81,12 @@ function startFocus(todo?: Todo): void {
     pomoTaskId.value = null
     pomoTaskText.value = '自由专注'
   }
+  const focusSeconds = focusMinutes.value * 60
   pomoPhase.value = 'focus'
   pomoRunning.value = true
-  pomoTotal.value = FOCUS_SECONDS
-  pomoRemain.value = FOCUS_SECONDS
-  pomoEndAt.value = Date.now() + FOCUS_SECONDS * 1000
+  pomoTotal.value = focusSeconds
+  pomoRemain.value = focusSeconds
+  pomoEndAt.value = Date.now() + focusSeconds * 1000
   requestNotifyPermission()
 }
 
@@ -96,12 +122,15 @@ function finishPomoSession(): void {
     pomoCount.value += 1
     persistPomoCount()
     playChime(2)
-    sendNotification('专注完成', `「${pomoTaskText.value}」已完成 25 分钟专注，休息 5 分钟吧。`)
+    const focusMin = Math.round((pomoTotal.value || focusMinutes.value * 60) / 60)
+    const breakMin = breakMinutes.value
+    sendNotification('专注完成', `「${pomoTaskText.value}」已完成 ${focusMin} 分钟专注，休息 ${breakMin} 分钟吧。`)
+    const breakSeconds = breakMin * 60
     pomoPhase.value = 'break'
     pomoRunning.value = true
-    pomoTotal.value = BREAK_SECONDS
-    pomoRemain.value = BREAK_SECONDS
-    pomoEndAt.value = Date.now() + BREAK_SECONDS * 1000
+    pomoTotal.value = breakSeconds
+    pomoRemain.value = breakSeconds
+    pomoEndAt.value = Date.now() + breakSeconds * 1000
   } else {
     playChime(1)
     sendNotification('休息结束', '准备好后，点任意待办的专注按钮开始下一轮。')
@@ -148,6 +177,10 @@ export function usePomodoro() {
     pomoCount,
     pomoRemainLabel,
     pomoPercent,
+    focusMinutes,
+    breakMinutes,
+    setFocusMinutes,
+    setBreakMinutes,
     startFocus,
     togglePomoRun,
     stopPomo,

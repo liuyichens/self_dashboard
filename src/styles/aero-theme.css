@@ -238,6 +238,7 @@ html[data-theme="aero"] .panel:last-child {
   padding-bottom: 20px;
 }
 html[data-theme="aero"] .panel-todo,
+html[data-theme="aero"] .panel-pomodoro,
 html[data-theme="aero"] .panel-news,
 html[data-theme="aero"] .panel-weekly,
 html[data-theme="aero"] .panel-summary {
@@ -580,6 +581,7 @@ html[data-theme="aero"] .back-top:hover {
     grid-template-columns: 1fr;
   }
   html[data-theme="aero"] .panel-todo,
+  html[data-theme="aero"] .panel-pomodoro,
   html[data-theme="aero"] .panel-news,
   html[data-theme="aero"] .panel-weekly,
   html[data-theme="aero"] .panel-summary {

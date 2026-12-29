@@ -114,7 +114,7 @@ onBeforeUnmount(() => {
           <div class="sync-body">
             <template v-if="!connected">
               <p class="sync-desc">
-                生成一个专属同步码，会在云端保存你的待办、归档、便签和快捷入口。在另一台浏览器打开本页并输入同一同步码，即可拉取数据。
+                生成一个专属同步码，会在云端保存你的待办、归档、便签、快捷入口和宠物状态。在另一台浏览器打开本页并输入同一同步码，即可拉取数据。
               </p>
               <div class="sync-primary-row">
                 <button class="btn-primary btn-sm" type="button" :disabled="busy" @click="handleGenerate">

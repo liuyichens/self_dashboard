@@ -8,6 +8,7 @@ const SYNC_DATA_KEYS = [
   STORAGE_KEYS.todoArchive,
   STORAGE_KEYS.links,
   STORAGE_KEYS.notes,
+  STORAGE_KEYS.pet,
 ]
 
 const CODE_KEY = 'dashboard.sync.code.v1'

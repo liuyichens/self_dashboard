@@ -376,12 +376,13 @@
   border-bottom: 0;
   padding-bottom: 16px;
 }
-:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-todo    { order: 1; }
-:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-summary { order: 2; }
-:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-notes   { order: 3; }
-:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-links   { order: 4; }
-:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-news    { order: 5; }
-:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-weekly  { order: 6; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-todo     { order: 1; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-pomodoro { order: 2; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-summary  { order: 3; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-notes    { order: 4; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-links    { order: 5; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-news     { order: 6; }
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-weekly   { order: 7; }
 
 :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .panel-head {
   align-items: center;

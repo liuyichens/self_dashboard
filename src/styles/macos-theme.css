@@ -211,6 +211,7 @@
   padding-bottom: 22px;
 }
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-todo,
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-pomodoro,
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-news,
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-weekly,
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-summary {
@@ -371,6 +372,7 @@
     grid-template-columns: 1fr;
   }
   :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-todo,
+  :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-pomodoro,
   :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-news,
   :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-weekly,
   :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel-summary {
