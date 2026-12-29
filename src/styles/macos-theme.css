@@ -14,7 +14,23 @@
   font-size: 13px;
   letter-spacing: -0.01em;
   color: var(--n-ink);
-  /* macOS Sonoma/Sequoia 风格彩色壁纸，让上层玻璃有可模糊的色彩 */
+  background-color: #eef2fa;
+}
+
+/*
+ * 壁纸用固定定位的伪元素承载（不随滚动重绘）。
+ * 背景本身就是平滑渐变，所以卡片不再使用高开销的大半径 backdrop-filter，
+ * 改为半透明底色 + 轻阴影，视觉保持通透同时避免滚动 / 悬停掉帧。
+ */
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .page {
+  background: transparent;
+}
+:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-color: #eef2fa;
   background-image:
     radial-gradient(900px 620px at 10% 6%, rgba(0, 122, 255, 0.5) 0%, rgba(0, 122, 255, 0) 62%),
@@ -22,20 +38,13 @@
     radial-gradient(760px 580px at 74% 92%, rgba(255, 149, 0, 0.34) 0%, rgba(255, 149, 0, 0) 62%),
     radial-gradient(680px 540px at 18% 90%, rgba(48, 209, 178, 0.4) 0%, rgba(48, 209, 178, 0) 62%),
     linear-gradient(160deg, #dbe8ff 0%, #eef1ff 34%, #fbe8f3 68%, #e4f7f1 100%);
-  background-attachment: fixed;
 }
 
-:is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .page {
-  background: transparent;
-}
-
-/* ---------- Frosted sidebar + traffic lights ---------- */
+/* ---------- Sidebar + traffic lights ---------- */
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .sidebar {
   width: 224px;
   padding: 14px 12px 18px;
-  background: rgba(255, 255, 255, 0.42);
-  backdrop-filter: saturate(180%) blur(32px);
-  -webkit-backdrop-filter: saturate(180%) blur(32px);
+  background: rgba(255, 255, 255, 0.56);
   border-right: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: 1px 0 0 rgba(0, 0, 0, 0.05), inset -1px 0 0 rgba(255, 255, 255, 0.35);
 }
@@ -115,9 +124,9 @@
   max-width: none;
   margin: 0 calc(var(--shell-pad-x, clamp(28px, 5vw, 88px)) * -1);
   padding: 8px var(--shell-pad-x, clamp(28px, 5vw, 88px));
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: saturate(180%) blur(28px);
-  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
 }
@@ -142,8 +151,6 @@
   padding: 2px;
   background: rgba(120, 120, 128, 0.16);
   border-radius: 8px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .theme-switch button {
   height: 26px;
@@ -188,20 +195,17 @@
   align-items: start;
 }
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel {
-  background: rgba(255, 255, 255, 0.52);
-  backdrop-filter: saturate(180%) blur(28px);
-  -webkit-backdrop-filter: saturate(180%) blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(31, 41, 55, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(31, 41, 55, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   padding: 22px 24px;
   scroll-margin-top: 72px;
-  transition: box-shadow var(--dur-base, 260ms) var(--ease-out, ease), transform var(--dur-base, 260ms) var(--ease-out, ease), border-color var(--dur-base, 260ms) var(--ease-out, ease);
+  transition: border-color var(--dur-fast, 160ms) var(--ease-out, ease), background-color var(--dur-fast, 160ms) var(--ease-out, ease);
 }
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel:hover {
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 16px 40px rgba(31, 41, 55, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.75);
 }
 :is(html[data-theme="macos"], html[data-theme="dark"][data-dark-base="macos"]) .panel:last-child {
   padding-bottom: 22px;
@@ -408,6 +412,9 @@ html[data-theme="dark"][data-dark-base="macos"] {
 }
 html[data-theme="dark"][data-dark-base="macos"] body {
   background-color: #0d0f14;
+}
+html[data-theme="dark"][data-dark-base="macos"] .page::before {
+  background-color: #0d0f14;
   background-image:
     radial-gradient(900px 620px at 10% 6%, rgba(10, 132, 255, 0.34) 0%, rgba(10, 132, 255, 0) 62%),
     radial-gradient(820px 640px at 90% 10%, rgba(150, 80, 230, 0.28) 0%, rgba(150, 80, 230, 0) 60%),
@@ -416,7 +423,7 @@ html[data-theme="dark"][data-dark-base="macos"] body {
     linear-gradient(160deg, #10131a 0%, #151925 42%, #191622 72%, #101a19 100%);
 }
 html[data-theme="dark"][data-dark-base="macos"] .sidebar {
-  background: rgba(24, 26, 32, 0.55);
+  background: rgba(24, 26, 32, 0.72);
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 1px 0 0 rgba(0, 0, 0, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.06);
 }
@@ -424,7 +431,7 @@ html[data-theme="dark"][data-dark-base="macos"] .sidebar-link:hover {
   background: rgba(255, 255, 255, 0.09);
 }
 html[data-theme="dark"][data-dark-base="macos"] .topbar {
-  background: rgba(22, 24, 30, 0.58);
+  background: rgba(22, 24, 30, 0.74);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
 }
@@ -437,13 +444,13 @@ html[data-theme="dark"][data-dark-base="macos"] .theme-switch button[aria-presse
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
 }
 html[data-theme="dark"][data-dark-base="macos"] .panel {
-  background: rgba(30, 32, 40, 0.52);
+  background: rgba(30, 32, 40, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 34px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 html[data-theme="dark"][data-dark-base="macos"] .panel:hover {
+  background: rgba(34, 36, 46, 0.76);
   border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 44px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 html[data-theme="dark"][data-dark-base="macos"] .panel-icon,
 html[data-theme="dark"][data-dark-base="macos"] .panel-icon-todo,

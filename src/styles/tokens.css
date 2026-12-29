@@ -179,8 +179,8 @@
   --n-radius-lg: 12px;
   /* 页内阅读器：macOS 半透明磨砂窗口 */
   --rd-overlay: rgba(18, 22, 34, 0.22);
-  --rd-overlay-blur: blur(5px) saturate(130%);
-  --rd-surface: rgba(255, 255, 255, 0.62);
+  --rd-overlay-blur: blur(4px) saturate(120%);
+  --rd-surface: rgba(255, 255, 255, 0.72);
   --rd-head: rgba(255, 255, 255, 0.5);
   --rd-border: rgba(255, 255, 255, 0.55);
   --rd-ink: #1d1d1f;
@@ -194,8 +194,8 @@
   --rd-track: rgba(120, 120, 128, 0.2);
   --rd-shadow: 0 30px 80px rgba(0, 0, 0, 0.28), 0 4px 16px rgba(0, 0, 0, 0.1);
   --rd-radius: 14px;
-  --rd-surface-blur: blur(28px) saturate(180%);
-  --rd-head-blur: blur(20px) saturate(180%);
+  --rd-surface-blur: blur(16px) saturate(140%);
+  --rd-head-blur: blur(12px) saturate(140%);
 }
 
 /* Notion 官方暗色体系（非反色，降低纯黑/纯白对比） */
@@ -298,7 +298,7 @@
   /* 阅读器：macOS 暗色磨砂窗口 */
   --rd-overlay: rgba(0, 0, 0, 0.42);
   --rd-overlay-blur: blur(5px) saturate(120%);
-  --rd-surface: rgba(38, 38, 42, 0.64);
+  --rd-surface: rgba(38, 38, 42, 0.76);
   --rd-head: rgba(48, 48, 54, 0.52);
   --rd-border: rgba(255, 255, 255, 0.14);
   --rd-ink: #ececf1;
@@ -312,8 +312,8 @@
   --rd-track: rgba(255, 255, 255, 0.2);
   --rd-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35);
   --rd-radius: 14px;
-  --rd-surface-blur: blur(28px) saturate(160%);
-  --rd-head-blur: blur(20px) saturate(160%);
+  --rd-surface-blur: blur(16px) saturate(140%);
+  --rd-head-blur: blur(12px) saturate(140%);
 }
 
 /* AeroCore Pro（lovestu.com 实际应用风格）：浅灰画布 + 白色扁平卡片 + Element 蓝 #409eff */
