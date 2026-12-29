@@ -1,5 +1,5 @@
-﻿/* Self Dashboard service worker 鈥?offline shell + runtime caching */
-const VERSION = 'v15'
+/* Self Dashboard service worker — offline shell + runtime caching */
+const VERSION = 'v13'
 const SHELL_CACHE = `dashboard-shell-${VERSION}`
 const ASSET_CACHE = `dashboard-assets-${VERSION}`
 const DATA_CACHE = `dashboard-data-${VERSION}`
@@ -67,7 +67,7 @@ async function networkFirst(req, cacheName) {
   } catch (err) {
     const cached = await cache.match(req)
     if (cached) return cached
-    return new Response(JSON.stringify({ error: '褰撳墠绂荤嚎锛屼笖鏆傛棤缂撳瓨鐨勮祫璁€?, items: [] }), {
+    return new Response(JSON.stringify({ error: '当前离线，且暂无缓存的资讯。', items: [] }), {
       status: 503,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
     })
@@ -107,5 +107,3 @@ self.addEventListener('notificationclick', (event) => {
     }),
   )
 })
-
-
