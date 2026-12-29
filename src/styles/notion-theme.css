@@ -162,6 +162,22 @@
   border-bottom: 1px solid var(--n-border);
   gap: 12px;
 }
+/* Notion / 暗色（Notion 暗色）：满宽吸顶顶栏 */
+:is(html[data-theme="notion"], html[data-theme="dark"]) .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: block;
+  max-width: none;
+  margin: 0 calc(var(--shell-pad-x, clamp(28px, 5vw, 88px)) * -1);
+  padding: 8px var(--shell-pad-x, clamp(28px, 5vw, 88px));
+  background: var(--n-canvas);
+}
+/* 顶栏内层内容仍与正文最大宽度对齐 */
+:is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .topbar-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
 :is(html[data-theme="notion"], html[data-theme="dark"], html[data-theme="macos"], html[data-theme="aero"]) .topbar-inner {
   display: flex;
   align-items: center;

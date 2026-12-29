@@ -1,5 +1,5 @@
 /* Self Dashboard service worker — offline shell + runtime caching */
-const VERSION = 'v11'
+const VERSION = 'v12'
 const SHELL_CACHE = `dashboard-shell-${VERSION}`
 const ASSET_CACHE = `dashboard-assets-${VERSION}`
 const DATA_CACHE = `dashboard-data-${VERSION}`
