@@ -4,6 +4,7 @@ import AppHeader from './components/layout/AppHeader.vue'
 import PageHero from './components/layout/PageHero.vue'
 import AppFooter from './components/layout/AppFooter.vue'
 import BackToTop from './components/ui/BackToTop.vue'
+import SyncDialog from './components/ui/SyncDialog.vue'
 import TodoPanel from './components/todo/TodoPanel.vue'
 import LinksPanel from './components/links/LinksPanel.vue'
 import NotesPanel from './components/notes/NotesPanel.vue'
@@ -37,6 +38,7 @@ import SummaryPanel from './components/summary/SummaryPanel.vue'
     </div>
 
     <BackToTop />
+    <SyncDialog />
     <NewsReader />
   </div>
 </template>

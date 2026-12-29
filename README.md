@@ -14,8 +14,19 @@
 - **上周热点**：按北京时间汇总上周一至周日的热点资讯，按时间精选并均衡各来源，带分类数量统计、分类筛选与排名列表，同样支持页内阅读全文
 - **今日概览**：待办进度、今日专注、快捷入口、资讯数量与每日一句
 - **主题**：默认 Notion 风格，顶栏可切换「Notion」、「macOS」（磨砂玻璃 / 窗口灯 / 系统蓝）、「Aero」（AeroCore 风格浅灰卡片 + 科技蓝蓝紫渐变）与「暗色」（自动沿用最近一次 Notion / macOS 基底，分别呈现 Notion 暗色或 macOS 暗色）；原版暖色（warm）与自动（auto）保留代码与令牌但不在切换器中显示
-- **数据安全**：页脚可导出 / 导入 JSON 备份（覆盖所有 `dashboard.*` 本地数据）
+- **数据安全**：页脚可导出 / 导入 JSON 备份（覆盖所有 `dashboard.*` 本地数据，不包含同步码）
+- **跨浏览器同步**：页脚「同步码」可生成 20 位同步码，自动把待办、归档、便签、快捷入口保存到云端；在另一台浏览器输入同一同步码即可拉取。同步码经 SHA-256 哈希后作为存储键，云端不保存明文同步码；本地仍保留 `localStorage` 离线缓存并自动推送改动
 - **PWA**：可安装到桌面 / 主屏，Service Worker 缓存页面外壳、静态资源与最近一次资讯，离线也能打开
+
+## 跨浏览器同步（轻量同步码）
+
+同步依赖 Vercel KV / Upstash Redis（免费额度足够个人使用）：
+
+1. 在 Vercel 项目 **Storage** 中连接 Upstash Redis（Redis 数据库）到本项目，环境变量会自动注入：`KV_REST_API_URL` / `KV_REST_API_TOKEN`（或 `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`）。
+2. 重新部署后，页脚点击「同步码」即可生成或输入同步码。
+3. 本地 `npm run dev` / `npm run preview` 未配置 Redis 时会自动使用项目根目录 `.sync-dev/` 文件存储（已加入 `.gitignore`），方便本地测试。
+
+接口：`GET /api/sync?code=...` 拉取，`POST /api/sync` 推送，`DELETE /api/sync` 删除云端数据。
 
 ## 本地运行
 
@@ -53,10 +64,11 @@ src/
 │  ├─ usePomodoro.ts       # 番茄钟状态机、标题倒计时、每日统计
 │  ├─ useLinks.ts / useNotes.ts / useNews.ts / useWeeklyNews.ts
 │  ├─ useBackup.ts         # 导出 / 导入备份
+│  ├─ useSync.ts           # 同步码生成 / 云端推送拉取 / 自动同步引擎
 │  └─ useDailyQuote.ts
 ├─ components/
 │  ├─ layout/              # AppSidebar、AppHeader、PageHero、AppFooter
-│  ├─ ui/                  # ThemeSwitch、BackToTop
+│  ├─ ui/                  # ThemeSwitch、BackToTop、SyncDialog
 │  ├─ todo/                # TodoPanel、TodoItem、PomodoroBar、TodoHistory
 │  ├─ links/               # LinksPanel、LinkForm
 │  ├─ notes/               # NotesPanel
@@ -73,8 +85,9 @@ public/
 ├─ sw.js                   # Service Worker（离线外壳 + 运行时缓存）
 ├─ manifest.webmanifest    # PWA 清单
 └─ icons/                  # 192 / 512 / maskable / apple-touch 图标
-api/                       # Vercel Serverless Functions（/api/news、/api/weekly-news、/api/article）
+api/                       # Vercel Serverless Functions（/api/news、/api/weekly-news、/api/article、/api/sync）
 lib/news-core.mjs          # RSS 聚合、过滤、正文提取与清洗
+lib/sync-core.mjs          # 同步码哈希、数据校验、Upstash/Vercel KV REST 适配
 ```
 
 ### 约定

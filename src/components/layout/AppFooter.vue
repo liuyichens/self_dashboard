@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { useBackup } from '../../composables/useBackup'
+import { useSync } from '../../composables/useSync'
 
 const { backupMsg, fileInput, pickBackupFile, exportBackup, onImportFile } = useBackup()
+const { connected, status, openSyncDialog } = useSync()
 </script>
 
 <template>
@@ -9,10 +11,19 @@ const { backupMsg, fileInput, pickBackupFile, exportBackup, onImportFile } = use
     <p class="footer-left">
       <span class="footer-brand">个人工作台</span>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <span class="footer-muted">数据保存在本地浏览器</span>
+      <span class="footer-muted">数据保存在本地浏览器，可用同步码跨浏览器同步</span>
     </p>
     <div class="footer-right">
       <span v-if="backupMsg" class="backup-msg" role="status">{{ backupMsg }}</span>
+      <button
+        class="btn-ghost btn-ghost-small footer-action footer-sync"
+        type="button"
+        :title="connected ? '查看同步码与同步状态' : '生成或输入同步码，在不同浏览器间同步数据'"
+        @click="openSyncDialog"
+      >
+        <span class="footer-sync-dot" :class="`is-${status}`" aria-hidden="true"></span>
+        {{ connected ? '同步' : '同步码' }}
+      </button>
       <button
         class="btn-ghost btn-ghost-small footer-action"
         type="button"
@@ -98,6 +109,30 @@ const { backupMsg, fileInput, pickBackupFile, exportBackup, onImportFile } = use
   margin-right: 6px;
   font-size: 12px;
   color: #3f6a5a;
+}
+.footer-sync {
+  gap: 6px;
+}
+.footer-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b8bdb8;
+  flex-shrink: 0;
+}
+.footer-sync-dot.is-synced {
+  background: #3f9d6b;
+}
+.footer-sync-dot.is-syncing {
+  background: #5e8f7b;
+  animation: footer-sync-pulse 1s ease-in-out infinite;
+}
+.footer-sync-dot.is-error {
+  background: #cf5b4f;
+}
+@keyframes footer-sync-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 @media (max-width: 720px) {

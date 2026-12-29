@@ -34,7 +34,8 @@ function exportBackup(): void {
   const data: Record<string, string> = {}
   for (let i = 0; i < localStorage.length; i += 1) {
     const key = localStorage.key(i)
-    if (key && key.startsWith('dashboard.')) {
+    // 同步码 / 同步元信息属于设备凭证，不写入可分享的备份文件
+    if (key && key.startsWith('dashboard.') && !key.startsWith('dashboard.sync.')) {
       const value = localStorage.getItem(key)
       if (value !== null) data[key] = value
     }
