@@ -24,7 +24,7 @@
 
 1. 在 Vercel 项目 **Storage** 中连接 Upstash Redis（Redis 数据库）到本项目，环境变量会自动注入：`KV_REST_API_URL` / `KV_REST_API_TOKEN`（或 `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`）。
 2. 重新部署后，页脚点击「同步码」即可生成或输入同步码。
-3. 本地 `npm run dev` / `npm run preview` 未配置 Redis 时会自动使用项目根目录 `.sync-dev/` 文件存储（已加入 `.gitignore`），方便本地测试。
+3. 本地 `npm run dev` / `npm run preview` 的 `/api/sync` 会代理到线上 `https://selfdashboard.vercel.app/api/sync`（可用 `SYNC_REMOTE_BASE` 覆盖），因此 localhost 与线上共用同一份云端同步数据。
 
 接口：`GET /api/sync?code=...` 拉取，`POST /api/sync` 推送，`DELETE /api/sync` 删除云端数据。
 
