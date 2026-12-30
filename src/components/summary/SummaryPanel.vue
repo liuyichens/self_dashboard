@@ -1,15 +1,37 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useDailyQuote } from '../../composables/useDailyQuote'
 import { useLinks } from '../../composables/useLinks'
 import { useNews } from '../../composables/useNews'
 import { usePomodoro } from '../../composables/usePomodoro'
 import { useTodos } from '../../composables/useTodos'
+import { dateKey } from '../../utils/date'
 
 const { todos, doneCount, progressPercent, progressHint } = useTodos()
-const { pomoCount } = usePomodoro()
+const { pomoCount, pomoHistory, focusMinutes } = usePomodoro()
 const { links } = useLinks()
-const { news } = useNews()
+const { news, bookmarks } = useNews()
 const { dailyQuote } = useDailyQuote()
+
+const last7Days = computed(() => {
+  const days: { key: string; label: string; count: number; isToday: boolean }[] = []
+  const now = new Date()
+  for (let i = 6; i >= 0; i -= 1) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)
+    const key = dateKey(d)
+    const count = i === 0 ? pomoCount.value : (pomoHistory.value[key] ?? 0)
+    days.push({
+      key,
+      label: i === 0 ? '今' : `${d.getMonth() + 1}/${d.getDate()}`,
+      count,
+      isToday: i === 0,
+    })
+  }
+  return days
+})
+
+const maxDayCount = computed(() => Math.max(1, ...last7Days.value.map((d) => d.count)))
+const total7Days = computed(() => last7Days.value.reduce((sum, d) => sum + d.count, 0))
 </script>
 
 <template>
@@ -49,7 +71,7 @@ const { dailyQuote } = useDailyQuote()
           <span class="stat-denom">个番茄</span>
         </p>
         <p class="stat-hint muted-hint">
-          {{ pomoCount > 0 ? '25 分钟 × ' + pomoCount + ' 次专注' : '点待办右侧 ▶ 开始 25 分钟专注' }}
+          {{ pomoCount > 0 ? `${focusMinutes} 分钟 × ${pomoCount} 次专注` : `点待办右侧 ▶ 开始 ${focusMinutes} 分钟专注` }}
         </p>
       </div>
 
@@ -68,7 +90,29 @@ const { dailyQuote } = useDailyQuote()
           <span class="stat-num">{{ news.length }}</span>
           <span class="stat-denom">条</span>
         </p>
-        <p class="stat-hint muted-hint">48 小时内科技 / AI / 开发 / 开源</p>
+        <p class="stat-hint muted-hint">
+          已收藏 {{ bookmarks.length }} 条稍后读
+        </p>
+      </div>
+
+      <div class="stat-card stat-card-trend">
+        <div class="trend-head">
+          <p class="stat-label">近 7 天专注趋势</p>
+          <span class="trend-total">共 {{ total7Days }} 个番茄</span>
+        </div>
+        <div class="trend-bars" role="img" aria-label="近 7 天番茄钟完成柱状图">
+          <div v-for="day in last7Days" :key="day.key" class="trend-col" :class="{ 'is-today': day.isToday }">
+            <span class="trend-count">{{ day.count || '' }}</span>
+            <div class="trend-track">
+              <div
+                class="trend-fill"
+                :style="{ height: day.count > 0 ? `${Math.max(14, Math.round((day.count / maxDayCount) * 100))}%` : '4px' }"
+                :class="{ 'is-empty': day.count === 0 }"
+              ></div>
+            </div>
+            <span class="trend-day">{{ day.label }}</span>
+          </div>
+        </div>
       </div>
 
       <div class="stat-card stat-card-quote">
@@ -139,6 +183,72 @@ const { dailyQuote } = useDailyQuote()
 }
 .muted-hint {
   color: #858c88;
+}
+.stat-card-trend {
+  grid-column: 1 / -1;
+}
+.trend-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.trend-head .stat-label {
+  margin: 0;
+}
+.trend-total {
+  font-size: 12px;
+  color: #7d8580;
+  font-variant-numeric: tabular-nums;
+}
+.trend-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.trend-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.trend-count {
+  font-size: 11px;
+  color: #6b7670;
+  height: 14px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.trend-track {
+  width: 100%;
+  max-width: 44px;
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--rd-track, #eee9e1);
+  overflow: hidden;
+}
+.trend-fill {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: var(--rd-link, #729f8a);
+  transition: height 260ms ease;
+}
+.trend-fill.is-empty {
+  background: rgba(120, 130, 125, 0.22);
+}
+.trend-col.is-today .trend-day {
+  color: var(--rd-link, #4f7f6d);
+  font-weight: 700;
+}
+.trend-day {
+  font-size: 11px;
+  color: #848c87;
+  font-variant-numeric: tabular-nums;
 }
 .stat-card-quote {
   grid-column: 1 / -1;

@@ -1,14 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { usePagePet } from '../../composables/usePagePet'
-
-const PET_IMAGES = {
-  sit: '/pet/sit.webp',
-  sitBlink: '/pet/sit-blink.webp',
-  paw: '/pet/paw.webp',
-  groom: '/pet/groom.webp',
-  sleep: '/pet/sleep.webp',
-} as const
+import { PET_VARIANT_OPTIONS, usePagePet } from '../../composables/usePagePet'
+import PetPhoto from './PetPhoto.vue'
+import PetPixel from './PetPixel.vue'
+import PetVector from './PetVector.vue'
 
 const {
   state,
@@ -19,6 +14,10 @@ const {
   hearts,
   level,
   statusHint,
+  petVariant,
+  setPetVariant,
+  petHidden,
+  setPetHidden,
   pomoMode,
   pomoActive,
   pomoTitle,
@@ -44,6 +43,7 @@ const petRef = ref<HTMLElement | null>(null)
 const licking = ref(false)
 const lickTarget = ref<'paw' | 'fur'>('paw')
 const blinking = ref(false)
+const dragging = ref(false)
 const tiltX = ref(0)
 const tiltY = ref(0)
 let greetTimer: number | undefined
@@ -64,40 +64,42 @@ let drag: DragState | null = null
 let suppressClickUntil = 0
 
 const pos = computed(() => position.value ?? { x: -999, y: -999 })
-
-const petImage = computed(() => {
-  if (state.value.sleeping) return PET_IMAGES.sleep
-  if (licking.value) return lickTarget.value === 'paw' ? PET_IMAGES.paw : PET_IMAGES.groom
-  return PET_IMAGES.sit
-})
-
-const isSit = computed(() => !state.value.sleeping && !licking.value)
+const isHungry = computed(() => state.value.hunger < 20 && !state.value.sleeping)
 
 const figureClasses = computed(() => ({
   'is-sleeping': state.value.sleeping,
   'is-happy': happy.value,
-  'is-hungry': state.value.hunger < 20 && !state.value.sleeping,
+  'is-hungry': isHungry.value,
   'is-focus': pomoMode.value === 'focus' || pomoMode.value === 'focus-paused',
   'is-break': pomoMode.value === 'break' || pomoMode.value === 'break-paused',
   'is-pomo-paused': pomoMode.value === 'focus-paused' || pomoMode.value === 'break-paused',
-  'is-licking': licking.value,
-  'is-blinking': blinking.value,
+  'is-dragging': dragging.value,
 }))
 const petAriaLabel = computed(() => `页面宠物皮皮九：${statusHint.value}`)
 
 function clampPosition(p: { x: number; y: number }): { x: number; y: number } {
   const size = window.innerWidth <= 720 ? 112 : 136
-  const margin = 10
+  const margin = 12
   const maxX = Math.max(margin, window.innerWidth - size - margin)
-  const maxY = Math.max(56, window.innerHeight - size - 56)
+  const maxY = Math.max(56, window.innerHeight - size - 60)
   return {
     x: Math.min(maxX, Math.max(margin, p.x)),
     y: Math.min(maxY, Math.max(56, p.y)),
   }
 }
 
+function snapToEdge(p: { x: number; y: number }): { x: number; y: number } {
+  const size = window.innerWidth <= 720 ? 112 : 136
+  const margin = 16
+  const snapThreshold = 42
+  let x = p.x
+  if (x < snapThreshold) x = margin
+  else if (window.innerWidth - (x + size) < snapThreshold) x = window.innerWidth - size - margin
+  return clampPosition({ x, y: p.y })
+}
+
 function defaultPosition(): { x: number; y: number } {
-  return clampPosition({ x: window.innerWidth - 156, y: window.innerHeight - 230 })
+  return clampPosition({ x: window.innerWidth - 156, y: window.innerHeight - 236 })
 }
 
 function onResize(): void {
@@ -144,6 +146,7 @@ function scheduleLick(): void {
     const busy =
       state.value.sleeping ||
       panelOpen.value ||
+      petHidden.value ||
       pomoMode.value === 'focus' ||
       pomoMode.value === 'focus-paused'
     if (busy) {
@@ -201,7 +204,10 @@ function onPointerMove(e: PointerEvent): void {
   if (!drag || e.pointerId !== drag.pointerId) return
   const dx = e.clientX - drag.startX
   const dy = e.clientY - drag.startY
-  if (!drag.moved && Math.hypot(dx, dy) > 5) drag.moved = true
+  if (!drag.moved && Math.hypot(dx, dy) > 5) {
+    drag.moved = true
+    dragging.value = true
+  }
   if (drag.moved) {
     setPosition(clampPosition({ x: drag.originX + dx, y: drag.originY + dy }))
   }
@@ -211,10 +217,14 @@ function onPointerUp(): void {
   if (!drag) return
   const moved = drag.moved
   drag = null
+  dragging.value = false
   window.removeEventListener('pointermove', onPointerMove)
   window.removeEventListener('pointerup', onPointerUp)
   window.removeEventListener('pointercancel', onPointerUp)
-  if (moved) suppressClickUntil = Date.now() + 140
+  if (moved) {
+    suppressClickUntil = Date.now() + 140
+    if (position.value) setPosition(snapToEdge(position.value))
+  }
 }
 
 /** 点击区域：头部摸头、前爪舔爪、身体/胸口舔毛、睡觉时点击唤醒 */
@@ -237,10 +247,10 @@ function onPetClick(e: MouseEvent): void {
     return
   }
   if (y > 0.76 && x > 0.27 && x < 0.73) {
-    triggerLick('paw', 3500)
+    triggerLick('paw', 3200)
     return
   }
-  triggerLick('fur', 3500)
+  triggerLick('fur', 3200)
 }
 
 function onFigurePointerMove(e: PointerEvent): void {
@@ -249,8 +259,8 @@ function onFigurePointerMove(e: PointerEvent): void {
   const rect = el.getBoundingClientRect()
   const px = (e.clientX - rect.left) / rect.width - 0.5
   const py = (e.clientY - rect.top) / rect.height - 0.5
-  tiltY.value = Math.max(-7, Math.min(7, px * 14))
-  tiltX.value = Math.max(-5, Math.min(5, -py * 10))
+  tiltY.value = Math.max(-6, Math.min(6, px * 12))
+  tiltX.value = Math.max(-4, Math.min(4, -py * 8))
 }
 
 function onFigurePointerLeave(): void {
@@ -278,11 +288,6 @@ onMounted(() => {
   scheduleLick()
   scheduleBlink()
   greetTimer = window.setTimeout(greet, 1500)
-  // 预加载各动作图片，切换时不闪烁
-  for (const src of Object.values(PET_IMAGES)) {
-    const img = new Image()
-    img.src = src
-  }
   window.addEventListener('resize', onResize)
   document.addEventListener('pointerdown', onDocumentPointerDown)
   window.addEventListener('keydown', onKeydown)
@@ -303,10 +308,31 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <!-- 收起状态：右下角精致猫爪小徽章，随时召回 -->
+  <button
+    v-if="petHidden"
+    class="pet-dock-pill"
+    type="button"
+    aria-label="唤出页面宠物皮皮九"
+    title="唤出皮皮九"
+    @click="setPetHidden(false)"
+  >
+    <span class="pet-dock-dot" v-if="pomoActive" :class="`is-${pomoMode}`"></span>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+      <circle cx="7" cy="9" r="2.1" />
+      <circle cx="11" cy="6.2" r="2.1" />
+      <circle cx="15.4" cy="7.4" r="2.1" />
+      <circle cx="18.2" cy="11.2" r="1.9" />
+      <path d="M12.2 11.4c-3.1 0-5.4 2.2-5.4 4.8 0 1.8 1.3 3.1 3 3.1 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-3.1 0-2.6-2.3-4.8-5.4-4.8Z" />
+    </svg>
+    <span>{{ pomoActive ? pomoRemainLabel : '皮皮九' }}</span>
+  </button>
+
   <div
+    v-else
     ref="petRef"
     class="page-pet"
-    :class="{ 'is-left': pos.x < 270, 'is-below': pos.y < 330 }"
+    :class="{ 'is-left': pos.x < 270, 'is-below': pos.y < 330, 'is-dragging': dragging }"
     :style="{ left: `${pos.x}px`, top: `${pos.y}px` }"
   >
     <Transition name="pet-pop">
@@ -341,41 +367,60 @@ onBeforeUnmount(() => {
         >{{ h.char }}</span>
       </span>
 
-      <span class="pet-stage" aria-hidden="true">
-        <Transition name="pet-fade">
-          <span :key="petImage" class="pet-layer">
-            <img
-              class="pet-img"
-              :class="{ 'is-sleep': state.sleeping }"
-              :src="petImage"
-              alt=""
-              draggable="false"
-            />
-          </span>
-        </Transition>
-
-        <!-- 摇摆的尾巴（取同一张图右侧尾巴区域叠层轻微旋转） -->
-        <img
-          v-if="!state.sleeping"
-          class="pet-tail-layer"
-          :src="petImage"
-          alt=""
-          draggable="false"
+      <Transition name="pet-swap" mode="out-in">
+        <PetVector
+          v-if="petVariant === 'vector'"
+          key="vector"
+          :sleeping="state.sleeping"
+          :happy="happy"
+          :hungry="isHungry"
+          :blinking="blinking"
+          :licking="licking"
+          :lick-target="lickTarget"
+          :dragging="dragging"
+          :pomo-mode="pomoMode"
         />
-
-        <!-- 眨眼 / 开心眯眼：同一只猫真实闭眼帧 -->
-        <img
-          v-if="isSit"
-          class="pet-blink-layer"
-          :class="{ 'is-visible': blinking || happy }"
-          :src="PET_IMAGES.sitBlink"
-          alt=""
-          draggable="false"
+        <PetPixel
+          v-else-if="petVariant === 'pixel'"
+          key="pixel"
+          :sleeping="state.sleeping"
+          :happy="happy"
+          :hungry="isHungry"
+          :blinking="blinking"
+          :licking="licking"
+          :dragging="dragging"
+          :pomo-mode="pomoMode"
         />
-      </span>
+        <PetPhoto
+          v-else
+          key="photo"
+          :sleeping="state.sleeping"
+          :happy="happy"
+          :blinking="blinking"
+          :licking="licking"
+          :lick-target="lickTarget"
+          :dragging="dragging"
+          :pomo-mode="pomoMode"
+        />
+      </Transition>
 
       <span v-if="state.sleeping" class="pet-zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
     </button>
+
+    <!-- 快捷三版本切换条（方便直观对比矢量 / 像素 / 写实） -->
+    <div class="pet-variant-strip" role="group" aria-label="切换桌面宠物风格" @pointerdown.stop>
+      <button
+        v-for="opt in PET_VARIANT_OPTIONS"
+        :key="opt.value"
+        type="button"
+        class="pet-variant-pill"
+        :class="{ 'is-active': petVariant === opt.value }"
+        :title="opt.desc"
+        @click.stop="setPetVariant(opt.value)"
+      >
+        {{ opt.label }}
+      </button>
+    </div>
 
     <button
       class="pet-toggle"
@@ -386,6 +431,14 @@ onBeforeUnmount(() => {
       @click.stop="togglePanel"
     >···</button>
 
+    <button
+      class="pet-hide-btn"
+      type="button"
+      aria-label="收起宠物"
+      title="收起到右下角"
+      @click.stop="setPetHidden(true)"
+    >−</button>
+
     <Transition name="pet-pop">
       <div v-if="panelOpen" class="pet-panel" role="dialog" aria-label="页面宠物状态" @pointerdown.stop>
         <div class="pet-panel-head">
@@ -393,7 +446,36 @@ onBeforeUnmount(() => {
             <span class="pet-name">皮皮九</span>
             <span class="pet-level">Lv.{{ level }}</span>
           </div>
-          <button class="pet-panel-close" type="button" aria-label="关闭宠物状态" @click.stop="closePanel">×</button>
+          <div class="pet-head-actions">
+            <button
+              class="pet-panel-close"
+              type="button"
+              aria-label="收起宠物"
+              title="收起"
+              @click.stop="setPetHidden(true)"
+            >−</button>
+            <button
+              class="pet-panel-close"
+              type="button"
+              aria-label="关闭宠物状态"
+              @click.stop="closePanel"
+            >×</button>
+          </div>
+        </div>
+
+        <!-- 风格切换 -->
+        <div class="pet-variant-row" role="radiogroup" aria-label="宠物形象">
+          <button
+            v-for="opt in PET_VARIANT_OPTIONS"
+            :key="opt.value"
+            type="button"
+            class="pet-variant-btn"
+            :class="{ 'is-active': petVariant === opt.value }"
+            :title="opt.desc"
+            @click="setPetVariant(opt.value)"
+          >
+            {{ opt.label }}
+          </button>
         </div>
 
         <div class="pet-stats">
@@ -448,7 +530,7 @@ onBeforeUnmount(() => {
           <span v-else-if="reminderEnabled && notifyPermission === 'granted'" class="pet-reminder-state">通知已开启</span>
           <span v-else-if="reminderEnabled && notifyPermission === 'denied'" class="pet-reminder-state">通知被禁用</span>
         </div>
-        <p class="pet-drag-hint">点头部摸头 · 点前爪舔爪 · 点身体舔毛</p>
+        <p class="pet-drag-hint">完成待办或番茄钟也会增加好感度</p>
       </div>
     </Transition>
   </div>
@@ -462,7 +544,12 @@ onBeforeUnmount(() => {
   height: 136px;
   user-select: none;
   touch-action: none;
+  transition: left 180ms cubic-bezier(0.22, 1, 0.36, 1), top 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.page-pet.is-dragging {
+  transition: none;
+}
+
 .pet-figure {
   position: relative;
   display: block;
@@ -475,7 +562,6 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   -webkit-tap-highlight-color: transparent;
   transform: perspective(560px) rotateX(0deg) rotateY(0deg);
-  transform-style: preserve-3d;
   transition: transform 220ms var(--ease-out, ease);
 }
 .pet-figure:hover {
@@ -490,143 +576,94 @@ onBeforeUnmount(() => {
   outline-offset: 4px;
   border-radius: 22px;
 }
-/* 所有图片层共用一个动画舞台：呼吸 / 弹跳只作用在舞台外层，
-   眨眼换图时不会因为两层动画不同步而整体抖动 */
-.pet-stage {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 96%;
-  animation: pet-breathe 3.6s ease-in-out infinite;
-}
-.pet-figure.is-sleeping .pet-stage {
-  animation: pet-sleep-breathe 4.8s ease-in-out infinite;
-}
-.pet-figure.is-happy .pet-stage {
-  animation: pet-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
-}
-.pet-figure.is-licking .pet-stage {
-  animation: pet-groom-nod 1.1s ease-in-out infinite;
-}
-.pet-figure.is-focus .pet-stage {
-  animation-duration: 5.2s;
-}
-.pet-figure.is-break .pet-stage {
-  animation: pet-break-sway 4s ease-in-out infinite;
-}
-.pet-figure.is-pomo-paused .pet-stage,
-.pet-figure.is-pomo-paused .pet-tail-layer {
-  animation-play-state: paused;
-}
-.pet-layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-.pet-img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  filter: drop-shadow(0 7px 12px rgba(28, 36, 46, 0.2));
-  transition: filter 220ms ease;
-}
-.pet-figure.is-focus .pet-img,
-.pet-figure.is-focus .pet-blink-layer {
-  filter: drop-shadow(0 7px 12px rgba(28, 36, 46, 0.2)) drop-shadow(0 0 8px rgba(74, 144, 226, 0.28));
-}
 
-/* 当前动作图片切换时的柔和过渡 */
-.pet-fade-enter-active,
-.pet-fade-leave-active {
-  transition:
-    opacity 260ms var(--ease-out, ease),
-    transform 340ms var(--ease-out, ease);
+/* 三风格切换动画 */
+.pet-swap-enter-active,
+.pet-swap-leave-active {
+  transition: opacity 180ms ease, transform 200ms ease;
 }
-.pet-fade-enter-from {
+.pet-swap-enter-from {
   opacity: 0;
-  transform: translateY(7px) scale(0.955);
+  transform: scale(0.92) translateY(4px);
 }
-.pet-fade-leave-to {
+.pet-swap-leave-to {
   opacity: 0;
-  transform: translateY(-5px) scale(1.03);
+  transform: scale(0.92) translateY(-4px);
 }
 
-/* 尾巴叠层：取同一张图右侧尾巴区域，绕尾根轻摆 */
-.pet-tail-layer {
+/* 悬浮在宠物底部的三版本快速切换条 */
+.pet-variant-strip {
   position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  clip-path: polygon(72% 60%, 95% 60%, 97% 90%, 70% 90%, 69% 78%);
-  transform-origin: 72% 78%;
-  animation: pet-tail-sway 3.4s ease-in-out infinite;
-  filter: drop-shadow(0 7px 12px rgba(28, 36, 46, 0.2));
-  z-index: 3;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--rd-border, #ebe2d7);
+  background: var(--rd-surface, #fffdf9);
+  box-shadow: 0 4px 14px rgba(24, 30, 38, 0.1);
+  z-index: 4;
+  white-space: nowrap;
 }
-.pet-tail-layer.is-sleep {
-  animation-duration: 5.2s;
+.pet-variant-pill {
+  border: 0;
+  background: transparent;
+  color: var(--rd-ink-muted, #7b827d);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
 }
-
-/* 眨眼 / 开心眯眼时的眼睑（仅端坐正脸图需要） */
-/* 眨眼贴图：只包含两只闭眼眼睑的透明图层，覆盖在睁眼图上，
-   身体和轮廓始终不动，因此不会整图抖动 */
-.pet-blink-layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  opacity: 0;
-  filter: drop-shadow(0 7px 12px rgba(28, 36, 46, 0.2));
-  z-index: 2;
+.pet-variant-pill:hover {
+  color: var(--rd-ink-strong, #26302c);
 }
-.pet-blink-layer.is-visible {
-  opacity: 1;
+.pet-variant-pill.is-active {
+  background: var(--rd-link, #409eff);
+  color: #fff;
+  font-weight: 600;
 }
 
-@keyframes pet-breathe {
-  0%, 100% { transform: translateY(0) scale(1, 1); }
-  25% { transform: translateY(-1.6px) scale(1.012, 0.992); }
-  50% { transform: translateY(-2.2px) scale(1.016, 0.988); }
-  75% { transform: translateY(-1.2px) scale(1.01, 0.994); }
+/* 收起后的右下角小徽章 */
+.pet-dock-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 59;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rd-border, #ebe2d7);
+  background: var(--rd-surface, #fffdf9);
+  color: var(--rd-ink-muted, #5c6560);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24, 30, 38, 0.12);
+  transition: transform 150ms ease, border-color 150ms ease, color 150ms ease;
 }
-@keyframes pet-tail-sway {
-  0%, 100% { transform: rotate(-3.5deg) translateY(0); }
-  50% { transform: rotate(4.5deg) translateY(-0.6px); }
+.pet-dock-pill:hover {
+  border-color: var(--rd-link, #409eff);
+  color: var(--rd-link, #409eff);
+  transform: translateY(-2px);
 }
-@keyframes pet-sleep-breathe {
-  0%, 100% { transform: translateY(0) scaleY(1); }
-  50% { transform: translateY(1.4px) scaleY(0.985); }
+.pet-dock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4a90e2;
+  animation: pet-pomo-pulse 1.4s ease-in-out infinite;
 }
-@keyframes pet-bounce {
-  0% { transform: translateY(0) scale(1); }
-  40% { transform: translateY(-8px) scale(1.035, 0.97); }
-  70% { transform: translateY(0) scale(0.98, 1.025); }
-  100% { transform: translateY(0) scale(1); }
-}
-@keyframes pet-groom-nod {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(1.5px) rotate(0.8deg); }
-}
-@keyframes pet-break-sway {
-  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
-  50% { transform: translateY(1px) rotate(1.6deg); }
+.pet-dock-dot.is-break {
+  background: #e8a54b;
 }
 
 /* 爱心 */
@@ -668,7 +705,6 @@ onBeforeUnmount(() => {
   pointer-events: none;
   color: var(--rd-ink-muted, #7b827d);
   font-weight: 700;
-  font-style: normal;
   z-index: 3;
 }
 .pet-zzz i { font-style: normal; animation: pet-zzz 2.2s ease-in-out infinite; }
@@ -680,12 +716,11 @@ onBeforeUnmount(() => {
   50% { opacity: 0.9; transform: translateY(-5px); }
 }
 
-.pet-toggle {
+.pet-toggle,
+.pet-hide-btn {
   position: absolute;
-  right: 2px;
-  bottom: 8px;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   border: 1px solid var(--rd-border, #ebe2d7);
   border-radius: 50%;
@@ -693,16 +728,32 @@ onBeforeUnmount(() => {
   color: var(--rd-ink-muted, #7b827d);
   font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(30, 25, 20, 0.12);
-  transition: color var(--dur-fast, 160ms) ease, border-color var(--dur-fast, 160ms) ease, transform var(--dur-fast, 160ms) ease;
+  transition: color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
 }
-.pet-toggle:hover { color: var(--rd-link, #409eff); border-color: var(--rd-link, #409eff); }
-.pet-toggle:active { transform: scale(0.92); }
+.pet-toggle {
+  right: 2px;
+  bottom: 10px;
+}
+.pet-hide-btn {
+  left: 2px;
+  bottom: 10px;
+  opacity: 0;
+  font-size: 13px;
+}
+.page-pet:hover .pet-hide-btn,
+.pet-hide-btn:focus-visible {
+  opacity: 1;
+}
+.pet-toggle:hover,
+.pet-hide-btn:hover {
+  color: var(--rd-link, #409eff);
+  border-color: var(--rd-link, #409eff);
+}
 
 .pet-bubble {
   position: absolute;
@@ -743,6 +794,11 @@ onBeforeUnmount(() => {
   z-index: 3;
 }
 .page-pet.is-left .pet-pomo-badge { right: auto; left: 2px; }
+/* 修复拖到页面顶部时气泡 / 面板 / 专注徽章翻转到底部 */
+.page-pet.is-below .pet-panel { bottom: auto; top: calc(100% + 34px); }
+.page-pet.is-below .pet-bubble { bottom: auto; top: calc(100% + 30px); }
+.page-pet.is-below .pet-pomo-badge { bottom: auto; top: calc(100% + 30px); }
+
 .pet-pomo-dot {
   width: 6px;
   height: 6px;
@@ -765,7 +821,7 @@ onBeforeUnmount(() => {
   position: absolute;
   right: 0;
   bottom: calc(100% + 10px);
-  width: 232px;
+  width: 240px;
   padding: 12px 13px 11px;
   border-radius: 12px;
   border: 1px solid var(--rd-border, #ebe2d7);
@@ -776,14 +832,17 @@ onBeforeUnmount(() => {
   cursor: default;
 }
 .page-pet.is-left .pet-panel { right: auto; left: 0; }
-.page-pet.is-below .pet-panel { bottom: auto; top: calc(100% + 10px); }
-.page-pet.is-below .pet-bubble { bottom: auto; top: calc(100% + 6px); }
 .pet-panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
+}
+.pet-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 .pet-panel-title { display: flex; align-items: baseline; gap: 6px; }
 .pet-name { font-size: 13px; font-weight: 700; color: var(--rd-ink-strong, #26302c); }
@@ -811,6 +870,34 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .pet-panel-close:hover { background: var(--rd-soft, #f8f6f1); color: var(--rd-ink-strong, #26302c); }
+
+.pet-variant-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: var(--rd-soft, #f4f1ec);
+}
+.pet-variant-btn {
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rd-ink-muted, #6f7773);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.pet-variant-btn.is-active {
+  background: var(--rd-surface, #fff);
+  color: var(--rd-link, #409eff);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
 .pet-stats { display: flex; flex-direction: column; gap: 6px; }
 .pet-stat {
   display: grid;
@@ -877,7 +964,7 @@ onBeforeUnmount(() => {
   font-size: 11px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color var(--dur-fast, 150ms) ease, color var(--dur-fast, 150ms) ease, background-color var(--dur-fast, 150ms) ease, transform 80ms ease;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 80ms ease;
 }
 .pet-actions button:hover { border-color: var(--rd-link, #409eff); color: var(--rd-link, #409eff); background: var(--rd-surface, #fffdf9); }
 .pet-actions button:active { transform: scale(0.95); }
@@ -907,7 +994,7 @@ onBeforeUnmount(() => {
 }
 .pet-reminder-btn:hover { border-color: var(--rd-link, #409eff); }
 .pet-reminder-state { font-size: 10px; color: var(--rd-ink-faint, #8a918c); white-space: nowrap; }
-.pet-drag-hint { margin: 8px 0 0; font-size: 10.5px; text-align: center; color: var(--rd-ink-faint, #8a918c); }
+.pet-drag-hint { margin: 8px 0 0; font-size: 10px; text-align: center; color: var(--rd-ink-faint, #8a918c); }
 
 .pet-pop-enter-active,
 .pet-pop-leave-active {
@@ -918,13 +1005,14 @@ onBeforeUnmount(() => {
 
 @media (max-width: 720px) {
   .page-pet { width: 112px; height: 112px; }
-  .pet-panel { width: 214px; }
+  .pet-panel { width: 220px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pet-img,
   .pet-zzz i,
-  .pet-heart {
+  .pet-heart,
+  .pet-pomo-dot,
+  .pet-dock-dot {
     animation: none !important;
   }
 }

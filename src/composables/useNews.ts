@@ -94,6 +94,44 @@ const newsUpdatedLabel = computed(() => {
   return `更新于 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`
 })
 
+const BOOKMARKS_KEY = 'dashboard.bookmarks.v1'
+const bookmarks = ref<NewsItem[]>([])
+try {
+  const raw = localStorage.getItem(BOOKMARKS_KEY)
+  if (raw) {
+    const parsed = JSON.parse(raw)
+    if (Array.isArray(parsed)) bookmarks.value = parsed as NewsItem[]
+  }
+} catch {
+  /* ignore */
+}
+
+function saveBookmarks(): void {
+  try {
+    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks.value))
+  } catch {
+    /* ignore */
+  }
+}
+
+function isBookmarked(url: string | undefined): boolean {
+  if (!url) return false
+  return bookmarks.value.some((b) => b.url === url)
+}
+
+function toggleBookmark(item: NewsItem | null | undefined): boolean {
+  if (!item?.url) return false
+  const idx = bookmarks.value.findIndex((b) => b.url === item.url)
+  if (idx >= 0) {
+    bookmarks.value = bookmarks.value.filter((_, i) => i !== idx)
+    saveBookmarks()
+    return false
+  }
+  bookmarks.value = [item, ...bookmarks.value].slice(0, 100)
+  saveBookmarks()
+  return true
+}
+
 function categoryLabel(c: NewsCategoryValue): string {
   const map = { ai: 'AI', dev: '开发', oss: '开源', tech: '科技' } as const
   return map[c]
@@ -110,6 +148,9 @@ export function useNews() {
     filteredNews,
     newsCounts,
     newsUpdatedLabel,
+    bookmarks,
+    isBookmarked,
+    toggleBookmark,
     loadNews,
     openArticle,
     closeReader,

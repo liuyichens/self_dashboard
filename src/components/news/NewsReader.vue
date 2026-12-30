@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useNews } from '../../composables/useNews'
+import { useNotes } from '../../composables/useNotes'
+import { useTodos } from '../../composables/useTodos'
 import { isBoilerplateSummary } from '../../utils/news'
 
 const {
@@ -9,10 +11,49 @@ const {
   readerError,
   readerArticle,
   readerFallback,
+  isBookmarked,
+  toggleBookmark,
   closeReader,
   openArticle,
   hoursAgo,
 } = useNews()
+const { todoDraft, addTodo } = useTodos()
+const { notes } = useNotes()
+
+const actionHint = ref('')
+let hintTimer: number | undefined
+
+const bookmarked = computed(() => isBookmarked(readerFallback.value?.url || readerArticle.value?.url))
+
+function flashHint(msg: string): void {
+  actionHint.value = msg
+  if (hintTimer) window.clearTimeout(hintTimer)
+  hintTimer = window.setTimeout(() => {
+    actionHint.value = ''
+  }, 2200)
+}
+
+function onToggleBookmark(): void {
+  const saved = toggleBookmark(readerFallback.value)
+  flashHint(saved ? '已加入稍后读收藏' : '已取消收藏')
+}
+
+function onSendToTodo(): void {
+  const title = readerArticle.value?.title || readerFallback.value?.title
+  if (!title) return
+  todoDraft.value = `阅读：${title}`
+  addTodo()
+  flashHint('已转为待办')
+}
+
+function onSendToNote(): void {
+  const title = readerArticle.value?.title || readerFallback.value?.title
+  const url = readerArticle.value?.url || readerFallback.value?.url
+  if (!title) return
+  const line = `- [${title}](${url ?? ''})`
+  notes.value = notes.value.trim() ? `${notes.value.trimEnd()}\n${line}` : line
+  flashHint('已摘录到便签')
+}
 
 const SCROLL_LOCK_CLASS = 'reader-scroll-lock'
 
@@ -41,6 +82,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  if (hintTimer) window.clearTimeout(hintTimer)
   syncScrollLock(false)
 })
 </script>
@@ -111,7 +153,14 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="reader-foot">
-          <span class="reader-foot-note">在页内阅读 · 不跳转原站点</span>
+          <div class="reader-quick-actions">
+            <button type="button" class="reader-action-btn" :class="{ 'is-saved': bookmarked }" @click="onToggleBookmark">
+              {{ bookmarked ? '★ 已收藏' : '☆ 收藏' }}
+            </button>
+            <button type="button" class="reader-action-btn" @click="onSendToTodo">转为待办</button>
+            <button type="button" class="reader-action-btn" @click="onSendToNote">摘录到便签</button>
+            <span v-if="actionHint" class="reader-action-hint">{{ actionHint }}</span>
+          </div>
           <a
             v-if="readerArticle?.url"
             class="reader-origin"
@@ -379,10 +428,42 @@ onBeforeUnmount(() => {
   font-size: 12px;
   color: var(--rd-ink-faint);
 }
+.reader-quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reader-action-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--rd-border);
+  background: var(--rd-surface);
+  color: var(--rd-ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.reader-action-btn:hover {
+  border-color: var(--rd-link);
+  color: var(--rd-link);
+}
+.reader-action-btn.is-saved {
+  border-color: #e5a93c;
+  color: #b7791f;
+  background: rgba(229, 169, 60, 0.1);
+}
+.reader-action-hint {
+  font-size: 12px;
+  color: var(--rd-link);
+}
 .reader-origin {
   color: var(--rd-link);
   text-decoration: underline;
   text-underline-offset: 2px;
+  white-space: nowrap;
 }
 .reader-origin:hover {
   color: var(--rd-link-hover);

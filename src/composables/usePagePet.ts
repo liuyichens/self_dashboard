@@ -1,14 +1,23 @@
 import { computed, ref, watch } from 'vue'
-import type { PagePetState, PetPosition } from '../types'
+import type { PagePetState, PetPosition, PetVariant } from '../types'
 import { sendNotification } from '../utils/notify'
 import { loadJSON, saveJSON, STORAGE_KEYS } from '../utils/storage'
 import { useClock } from './useClock'
 import { usePomodoro } from './usePomodoro'
+import { useTodos } from './useTodos'
 
 const PET_KEY = STORAGE_KEYS.pet
 const POS_KEY = STORAGE_KEYS.petPos
+const VARIANT_KEY = STORAGE_KEYS.petVariant
+const HIDDEN_KEY = STORAGE_KEYS.petHidden
 const REMINDER_KEY = STORAGE_KEYS.hourlyReminder
 const TICK_MS = 20_000
+
+export const PET_VARIANT_OPTIONS: { value: PetVariant; label: string; desc: string }[] = [
+  { value: 'vector', label: '矢量', desc: '扁平卡通 SVG，随主题变色' },
+  { value: 'pixel', label: '像素', desc: '像素风逐帧动画桌宠' },
+  { value: 'photo', label: '写实', desc: '精修写实猫「皮皮九」' },
+]
 
 function clamp(value: number, min = 0, max = 100): number {
   return Math.min(max, Math.max(min, value))
@@ -36,8 +45,36 @@ const HOURLY_REMINDERS = [
 
 const { pomoPhase, pomoRunning, pomoRemainLabel, pomoPercent, pomoTaskText } = usePomodoro()
 const { now } = useClock()
+const { todos, doneCount } = useTodos()
 
 export type PetPomoMode = 'idle' | 'focus' | 'focus-paused' | 'break' | 'break-paused'
+
+function loadInitialVariant(): PetVariant {
+  const raw = loadJSON<unknown>(VARIANT_KEY, 'vector')
+  if (raw === 'vector' || raw === 'pixel' || raw === 'photo') return raw
+  return 'vector'
+}
+
+const petVariant = ref<PetVariant>(loadInitialVariant())
+const petHidden = ref<boolean>(loadJSON<boolean>(HIDDEN_KEY, false))
+
+function setPetVariant(v: PetVariant): void {
+  petVariant.value = v
+  saveJSON(VARIANT_KEY, v)
+  const label = PET_VARIANT_OPTIONS.find((o) => o.value === v)?.label ?? v
+  say(`已切换为「${label}」版皮皮九～`)
+}
+
+function setPetHidden(hidden: boolean): void {
+  petHidden.value = hidden
+  saveJSON(HIDDEN_KEY, hidden)
+  if (hidden) panelOpen.value = false
+  else say('我回来陪你啦！')
+}
+
+function togglePetHidden(): void {
+  setPetHidden(!petHidden.value)
+}
 
 function loadInitialState(): PagePetState {
   const now = Date.now()
@@ -143,10 +180,38 @@ watch([pomoPhase, pomoRunning], ([phase, running], [oldPhase, oldRunning]) => {
     }
     say('开始专注啦，我会安静陪着你。')
   } else if (phase === 'break' && running) {
-    say('专注完成！休息五分钟，看看远处吧。')
+    state.value = {
+      ...state.value,
+      mood: clamp(state.value.mood + 6),
+      affinity: state.value.affinity + 3,
+    }
+    persist()
+    setHappy()
+    addHearts(4)
+    say('专注完成！好感度 +3，休息一下看看远处吧。')
   } else if (phase === 'idle' && oldPhase && oldPhase !== 'idle') {
     say('这一轮结束啦，辛苦你啦。')
   }
+})
+
+// 完成待办时给予宠物庆祝反馈
+const TODO_DONE_LINES = ['又搞定一项！好感度 +2～', '太棒啦，给你撒花！', '效率满满，小鱼干先记账上！']
+let lastDoneCount = doneCount.value
+watch(doneCount, (cur, prev) => {
+  if (cur > prev && cur > lastDoneCount) {
+    state.value = {
+      ...state.value,
+      mood: clamp(state.value.mood + 5),
+      affinity: state.value.affinity + 2,
+    }
+    persist()
+    if (!state.value.sleeping && !petHidden.value) {
+      setHappy()
+      addHearts(3)
+      say(pickOne(TODO_DONE_LINES))
+    }
+  }
+  lastDoneCount = cur
 })
 
 function persist(): void {
@@ -364,16 +429,21 @@ function setPosition(pos: PetPosition): void {
 }
 
 function greet(): void {
-  if (speech.value) return
+  if (speech.value || petHidden.value) return
   if (!lastHourKey) lastHourKey = hourKeyOf(new Date())
   const s = state.value
   const hour = new Date().getHours()
   if (s.sleeping) return
-  if (s.hunger < 20) say(pickOne(HUNGRY_LINES))
-  else if (hour < 6) say('这么晚还没睡呀，我陪你一会儿。')
-  else if (hour < 12) say('早上好，今天也要加油呀！')
-  else if (hour < 18) say('下午好，记得起来活动一下哦。')
-  else say('晚上好，辛苦一天啦。')
+  if (s.hunger < 20) {
+    say(pickOne(HUNGRY_LINES))
+    return
+  }
+  const left = todos.value.filter((t) => !t.done).length
+  const todoTail = left > 0 ? `还有 ${left} 项待办等着我们～` : '今天待办都清空啦！'
+  if (hour < 6) say(`这么晚还没睡呀，我陪你一会儿。`)
+  else if (hour < 12) say(`早上好！${todoTail}`)
+  else if (hour < 18) say(`下午好！${todoTail}`)
+  else say(`晚上好，辛苦一天啦。${left > 0 ? `还剩 ${left} 项。` : ''}`)
 }
 
 function startPetLoop(): void {
@@ -395,6 +465,11 @@ export function usePagePet() {
     hearts,
     level,
     statusHint,
+    petVariant,
+    setPetVariant,
+    petHidden,
+    setPetHidden,
+    togglePetHidden,
     pomoMode,
     pomoActive,
     pomoTitle,

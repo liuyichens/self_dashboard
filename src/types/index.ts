@@ -79,3 +79,6 @@ export interface PetPosition {
   x: number
   y: number
 }
+
+export type PetVariant = 'vector' | 'pixel' | 'photo'
+

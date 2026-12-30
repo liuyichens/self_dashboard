@@ -1,8 +1,19 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useLinks } from '../../composables/useLinks'
 import LinkForm from './LinkForm.vue'
 
 const { links, showLinkForm, removeLink, linkInitial, linkHost } = useLinks()
+const failedIcons = ref<Record<string, boolean>>({})
+
+function faviconUrl(url: string): string {
+  const host = linkHost(url)
+  return `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}`
+}
+
+function onIconError(id: string): void {
+  failedIcons.value = { ...failedIcons.value, [id]: true }
+}
 </script>
 
 <template>
@@ -32,7 +43,15 @@ const { links, showLinkForm, removeLink, linkInitial, linkHost } = useLinks()
       <li v-for="link in links" :key="link.id" class="link-card">
         <a class="link-main" :href="link.url" target="_blank" rel="noopener noreferrer" :title="link.url">
           <span class="link-favicon" :style="{ backgroundColor: link.color }" aria-hidden="true">
-            {{ linkInitial(link.name) }}
+            <img
+              v-if="!failedIcons[link.id]"
+              class="link-favicon-img"
+              :src="faviconUrl(link.url)"
+              alt=""
+              loading="lazy"
+              @error="onIconError(link.id)"
+            />
+            <span v-else>{{ linkInitial(link.name) }}</span>
           </span>
           <span class="link-text">
             <span class="link-name">{{ link.name }}</span>
@@ -97,6 +116,15 @@ const { links, showLinkForm, removeLink, linkInitial, linkHost } = useLinks()
   font-weight: 700;
   flex-shrink: 0;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+  overflow: hidden;
+}
+.link-favicon-img {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 2px;
 }
 .link-text {
   min-width: 0;

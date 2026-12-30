@@ -45,10 +45,18 @@ const pomoTaskText = ref('')
 const pomoDate = ref(dateKey())
 const pomoCount = ref(0)
 
+const pomoHistory = ref<Record<string, number>>(
+  loadJSON<Record<string, number>>(STORAGE_KEYS.pomodoroHistory, {}),
+)
+
 {
   const saved = loadJSON<{ date?: string; count?: number }>(STORAGE_KEYS.pomodoro, { date: '', count: 0 })
   if (saved && saved.date === pomoDate.value && typeof saved.count === 'number' && saved.count > 0) {
     pomoCount.value = Math.floor(saved.count)
+    if (!pomoHistory.value[pomoDate.value]) {
+      pomoHistory.value = { ...pomoHistory.value, [pomoDate.value]: pomoCount.value }
+      saveJSON(STORAGE_KEYS.pomodoroHistory, pomoHistory.value)
+    }
   }
 }
 
@@ -65,12 +73,21 @@ const pomoPercent = computed(() => {
 
 function persistPomoCount(): void {
   saveJSON(STORAGE_KEYS.pomodoro, { date: pomoDate.value, count: pomoCount.value })
+  pomoHistory.value = { ...pomoHistory.value, [pomoDate.value]: pomoCount.value }
+  // 保留最近 60 天记录，避免无限膨胀
+  const keys = Object.keys(pomoHistory.value).sort()
+  if (keys.length > 60) {
+    const trimmed: Record<string, number> = {}
+    for (const k of keys.slice(-60)) trimmed[k] = pomoHistory.value[k]
+    pomoHistory.value = trimmed
+  }
+  saveJSON(STORAGE_KEYS.pomodoroHistory, pomoHistory.value)
 }
 
 function resetPomoDay(): void {
   pomoDate.value = dateKey()
   pomoCount.value = 0
-  persistPomoCount()
+  saveJSON(STORAGE_KEYS.pomodoro, { date: pomoDate.value, count: pomoCount.value })
 }
 
 function startFocus(todo?: Todo): void {
@@ -175,6 +192,7 @@ export function usePomodoro() {
     pomoTaskId,
     pomoTaskText,
     pomoCount,
+    pomoHistory,
     pomoRemainLabel,
     pomoPercent,
     focusMinutes,

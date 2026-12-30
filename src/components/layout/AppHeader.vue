@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { useClock } from '../../composables/useClock'
+import { useCommandPalette } from '../../composables/useCommandPalette'
+import { useSync } from '../../composables/useSync'
 import ThemeSwitch from '../ui/ThemeSwitch.vue'
 
 const { dateLabel } = useClock()
+const { openPalette } = useCommandPalette()
+const { status, statusLabel, connected, openSyncDialog } = useSync()
 </script>
 
 <template>
@@ -24,6 +28,32 @@ const { dateLabel } = useClock()
       </div>
 
       <div class="topbar-right">
+        <button
+          class="cmd-trigger"
+          type="button"
+          title="打开命令面板 (Ctrl/Cmd + K)"
+          @click="openPalette"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <span class="cmd-trigger-text">搜索 / 命令</span>
+          <kbd class="cmd-trigger-kbd">⌘K</kbd>
+        </button>
+
+        <button
+          v-if="connected"
+          class="sync-pill"
+          :class="`is-${status}`"
+          type="button"
+          :title="`云端同步：${statusLabel}（点击设置）`"
+          @click="openSyncDialog"
+        >
+          <span class="sync-pill-dot" aria-hidden="true"></span>
+          <span class="sync-pill-label">{{ statusLabel }}</span>
+        </button>
+
         <p class="date-pill">
           <span class="date-dot" aria-hidden="true"></span>
           {{ dateLabel }}
@@ -42,7 +72,73 @@ const { dateLabel } = useClock()
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rd-border, #e7ddd0);
+  background: var(--rd-surface, #fbf8f3);
+  color: var(--rd-ink-muted, #69716d);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.cmd-trigger:hover {
+  border-color: var(--rd-link, #409eff);
+  color: var(--rd-ink-strong, #26302c);
+}
+.cmd-trigger-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--rd-border, #dfd5c8);
+  color: var(--rd-ink-faint, #8a918c);
+  background: var(--rd-soft, #f3efe9);
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rd-border, #e7ddd0);
+  background: var(--rd-surface, #fbf8f3);
+  color: var(--rd-ink-muted, #69716d);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.sync-pill:hover {
+  border-color: var(--rd-link, #409eff);
+  color: var(--rd-ink-strong, #26302c);
+}
+.sync-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9aa39e;
+}
+.sync-pill.is-synced .sync-pill-dot {
+  background: #4f9d73;
+}
+.sync-pill.is-syncing .sync-pill-dot {
+  background: #4a90e2;
+  animation: sync-pulse 1.1s ease-in-out infinite;
+}
+.sync-pill.is-error .sync-pill-dot {
+  background: #d96b6b;
+}
+@keyframes sync-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 /* Top bar */
 .topbar {
@@ -109,10 +205,20 @@ const { dateLabel } = useClock()
 }
 
 @media (max-width: 720px) {
-    .topbar {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .cmd-trigger-text,
+  .cmd-trigger-kbd {
+    display: none;
+  }
+  .cmd-trigger {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
 }
 </style>
