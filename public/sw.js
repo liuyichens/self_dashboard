@@ -1,5 +1,5 @@
-﻿/* Self Dashboard service worker 鈥?offline shell + runtime caching */
-const VERSION = 'v17'
+/* Self Dashboard service worker 鈥?offline shell + runtime caching */
+const VERSION = 'v18'
 const SHELL_CACHE = `dashboard-shell-${VERSION}`
 const ASSET_CACHE = `dashboard-assets-${VERSION}`
 const DATA_CACHE = `dashboard-data-${VERSION}`
@@ -113,4 +113,3 @@ self.addEventListener('notificationclick', (event) => {
     }),
   )
 })
-

@@ -388,7 +388,6 @@ onBeforeUnmount(() => {
           :hungry="isHungry"
           :blinking="blinking"
           :licking="licking"
-          :lick-target="lickTarget"
           :dragging="dragging"
           :pomo-mode="pomoMode"
         />

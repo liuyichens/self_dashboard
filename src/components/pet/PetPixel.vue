@@ -6,7 +6,6 @@ const PIXEL_IMAGES = {
   sit: '/pet/pixel/sit.webp',
   happy: '/pet/pixel/happy.webp',
   paw: '/pet/pixel/paw.webp',
-  groom: '/pet/pixel/groom.webp',
   sleep: '/pet/pixel/sleep.webp',
 } as const
 
@@ -16,16 +15,14 @@ const props = defineProps<{
   hungry: boolean
   blinking: boolean
   licking: boolean
-  lickTarget: 'paw' | 'fur'
   dragging: boolean
   pomoMode: PetPomoMode
 }>()
 
 const currentSrc = computed(() => {
   if (props.sleeping) return PIXEL_IMAGES.sleep
-  // 与写实版一致：舔爪子用 paw 帧，舔毛用 groom 帧
-  if (props.licking) return props.lickTarget === 'paw' ? PIXEL_IMAGES.paw : PIXEL_IMAGES.groom
   if (props.happy || props.blinking) return PIXEL_IMAGES.happy
+  if (props.licking) return PIXEL_IMAGES.paw
   return PIXEL_IMAGES.sit
 })
 
@@ -50,8 +47,6 @@ onMounted(() => {
       'is-happy': happy,
       'is-hungry': hungry,
       'is-licking': licking,
-      'is-lick-paw': licking && lickTarget === 'paw',
-      'is-lick-fur': licking && lickTarget === 'fur',
       'is-dragging': dragging,
       'is-focus': isFocus,
       'is-break': isBreak,
@@ -83,9 +78,8 @@ onMounted(() => {
 .px-stage.is-happy {
   animation: px-hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
 }
-/* 与写实版一致：舔爪/舔毛都带轻微点头动作；舔爪用 paw 帧，舔毛暂无专用帧则沿用坐姿帧 */
 .px-stage.is-licking {
-  animation: px-groom-nod 1.2s ease-in-out infinite;
+  animation: px-lick 1.1s ease-in-out infinite;
 }
 .px-stage.is-dragging {
   animation: none;
@@ -157,9 +151,9 @@ onMounted(() => {
   72% { transform: translateY(0) scale(0.98, 1.03); }
   100% { transform: translateY(0) scale(1); }
 }
-@keyframes px-groom-nod {
+@keyframes px-lick {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(1.2px) rotate(0.6deg); }
+  50% { transform: translateY(1px) rotate(-1deg); }
 }
 @keyframes px-sway {
   0%, 100% { transform: translateY(0) rotate(-1.4deg); }
